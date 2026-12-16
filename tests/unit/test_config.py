@@ -36,9 +36,15 @@ def test_all_dataset_configs_load_as_provisional():
         "figshare_risk": "https://doi.org/10.6084/m9.figshare.c.3521379",
         "ds005577": "https://openneuro.org/datasets/ds005577",
     }
+    expected_status = {
+        "etdd70": "verified",
+        "ds003126": "verified",
+        "figshare_risk": "provisional_unverified",
+        "ds005577": "verified",
+    }
     for path in dataset_files:
         ds = load_dataset_config(path)
-        assert ds.verification_status == "provisional_unverified"
+        assert ds.verification_status == expected_status[ds.dataset_id]
         assert ds.source_url == expected_urls[ds.dataset_id]
 
 

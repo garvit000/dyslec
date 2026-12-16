@@ -14,7 +14,7 @@ def test_registry_lists_all_four_datasets():
     assert registry.list_ids() == ["ds003126", "ds005577", "etdd70", "figshare_risk"]
     summary = registry.summary_table()
     assert len(summary) == 4
-    assert set(summary["verification_status"]) == {"provisional_unverified"}
+    assert set(summary["verification_status"]) == {"verified", "provisional_unverified"}
 
 
 def test_validate_participant_table_detects_repeated_measures():

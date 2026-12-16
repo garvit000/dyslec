@@ -96,3 +96,66 @@ def check_forbidden_features(
     """Return any forbidden identifier or target-derived columns found in feature_columns."""
     forbidden_set = {col.lower() for col in forbidden_columns}
     return [col for col in feature_columns if col.lower() in forbidden_set]
+
+
+def check_bids_structure(bids_dir: str | Path) -> DatasetValidationResult:
+    """Validate basic BIDS directory layout (dataset_description.json, participants.tsv, sub-*)."""
+    from pathlib import Path
+
+    root = Path(bids_dir)
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not root.exists():
+        return DatasetValidationResult(
+            is_valid=False,
+            n_rows=0,
+            n_participants=0,
+            errors=[f"BIDS directory does not exist: {root}"],
+        )
+
+    for required_file in ("dataset_description.json", "participants.tsv"):
+        if not (root / required_file).exists():
+            errors.append(f"Missing BIDS file: {required_file}")
+
+    subject_dirs = sorted(p for p in root.iterdir() if p.is_dir() and p.name.startswith("sub-"))
+    if not subject_dirs:
+        errors.append("No 'sub-*' participant directories found.")
+
+    if not (root / "derivatives").exists():
+        warnings.append("No 'derivatives/' directory found at BIDS root.")
+
+    return DatasetValidationResult(
+        is_valid=len(errors) == 0,
+        n_rows=len(subject_dirs),
+        n_participants=len(subject_dirs),
+        errors=errors,
+        warnings=warnings,
+    )
+
+
+def check_modality_availability(
+    manifest_df: pd.DataFrame,
+    required_modalities: Iterable[str],
+) -> pd.DataFrame:
+    """Return per-participant availability matrix for required modalities."""
+    req = list(required_modalities)
+    if manifest_df.empty:
+        return pd.DataFrame(columns=["subject_id", *req, "all_required_available"])
+
+    avail = manifest_df[manifest_df["availability_status"] == "available"]
+    pivot = (
+        avail.assign(_present=True)
+        .pivot_table(
+            index="subject_id",
+            columns="modality",
+            values="_present",
+            aggfunc="any",
+            fill_value=False,
+        )
+        .reset_index()
+    )
+    for mod in req:
+        if mod not in pivot.columns:
+            pivot[mod] = False
+    pivot["all_required_available"] = pivot[req].all(axis=1)
+    return pivot[["subject_id", *req, "all_required_available"]]
