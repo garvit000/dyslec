@@ -1,0 +1,19 @@
+experiment_id: "augmentation_ablation"
+description: "Controlled ablation comparing non-augmented training vs strictly in-fold training augmentation."
+models:
+  - "logistic_regression"
+  - "svm"
+  - "random_forest"
+  - "lightgbm"
+  - "xgboost"
+augmentation_variants:
+  - name: "no_augmentation"
+    enabled: false
+    method: null
+    in_fold_only: true
+  - name: "smote_in_fold"
+    enabled: true
+    method: "smote"
+    in_fold_only: true
+primary_metric: "roc_auc"
+record_all_runs: true

@@ -1,0 +1,15 @@
+experiment_id: "control_experiments"
+description: "Research control experiments: dummy baseline, demographic-only baseline, participant-level label permutation, and confound assessment."
+controls:
+  dummy_strategy: "stratified"
+  demographic_only_enabled: true
+  permutation_test:
+    enabled: true
+    n_permutations: 100
+    repeat_model_selection: true
+  confound_assessment:
+    enabled: true
+    check_age_and_site: true
+    check_motion_metrics: true
+primary_metric: "roc_auc"
+record_all_runs: true

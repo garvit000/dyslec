@@ -1,0 +1,22 @@
+experiment_id: "feature_ablation"
+description: "Stage C: Scientifically justified feature-group and in-fold feature-selection ablation."
+models:
+  - "logistic_regression"
+  - "svm"
+  - "random_forest"
+  - "lightgbm"
+  - "xgboost"
+feature_selection_methods:
+  - "none"
+  - "mutual_info"
+  - "l1_regularisation"
+ablation_modes:
+  - "single_group"
+  - "leave_one_group_out"
+  - "all_groups"
+augmentation:
+  enabled: false
+  method: null
+  in_fold_only: true
+primary_metric: "roc_auc"
+record_all_runs: true

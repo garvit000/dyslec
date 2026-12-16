@@ -1,0 +1,20 @@
+experiment_id: "baseline_vs_optimised"
+description: "Stage A (dummy + default baselines) vs Stage B (nested-CV hyperparameter optimisation) across 5 model families."
+models:
+  - "logistic_regression"
+  - "svm"
+  - "random_forest"
+  - "lightgbm"
+  - "xgboost"
+stages:
+  - "stage_a_baseline"
+  - "stage_b_optimised"
+augmentation:
+  enabled: false
+  method: null
+  in_fold_only: true
+optimisation:
+  search_method: "randomized"
+  max_trials_per_model: 25
+primary_metric: "roc_auc"
+record_all_runs: true

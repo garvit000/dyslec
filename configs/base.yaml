@@ -1,0 +1,42 @@
+# Global defaults for Dyslec modular research experiments
+project_name: "dyslec"
+random_seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  outputs_dir: "outputs"
+
+logging:
+  level: "INFO"
+  save_to_file: true
+
+cross_validation:
+  strategy: "nested_stratified_group_kfold"
+  outer_folds: 5
+  inner_folds: 3
+  group_column: "subject_id"
+  save_split_manifests: true
+  save_oof_predictions: true
+
+evaluation:
+  primary_metric: "roc_auc"
+  secondary_metrics:
+    - "balanced_accuracy"
+    - "accuracy"
+    - "precision"
+    - "sensitivity"
+    - "specificity"
+    - "f1"
+    - "pr_auc"
+  compute_confidence_intervals: true
+  compute_calibration: true
+
+augmentation:
+  enabled: false # Disabled by default; only enabled in dedicated ablation configs
+  method: null
+  in_fold_only: true
+
+optimisation:
+  search_method: "randomized" # randomized | grid | optuna
+  max_trials_per_model: 25    # Bounded search budget (~20-30 configurations)
