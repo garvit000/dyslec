@@ -126,6 +126,25 @@ def test_bids_structure_check_with_synthetic_fixture(tmp_path):
     assert bad_res.is_valid is False
 
 
+def test_taran_connectivity_structure_with_synthetic_fixture(tmp_path):
+    from dyslec.datasets import check_taran_connectivity_structure
+    from dyslec.datasets.validator import TARAN_EXPECTED_NETWORKS
+
+    taran_dir = tmp_path / "taran_2024"
+    taran_dir.mkdir()
+    for net in TARAN_EXPECTED_NETWORKS:
+        for grp in ("control", "dyslexia"):
+            (taran_dir / f"{net}_features_{grp}.txt").write_text("0.1 0.2\n", encoding="utf-8")
+
+    res = check_taran_connectivity_structure(taran_dir)
+    assert res.is_valid is True
+    assert res.n_rows == 14
+    assert len(res.warnings) == 3  # missing 2 btw-network zips + .sav in minimal fixture
+
+    bad_res = check_taran_connectivity_structure(tmp_path / "missing_taran")
+    assert bad_res.is_valid is False
+
+
 def test_download_plans_generated_for_all_datasets():
     reg = DatasetRegistry("configs/datasets")
     for ds_id in reg.list_ids():

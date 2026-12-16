@@ -14,6 +14,7 @@ from dyslec.datasets.validator import (
     check_bids_structure,
     check_forbidden_features,
     check_modality_availability,
+    check_taran_connectivity_structure,
     validate_participant_table,
 )
 
@@ -28,6 +29,7 @@ __all__ = [
     "check_bids_structure",
     "check_forbidden_features",
     "check_modality_availability",
+    "check_taran_connectivity_structure",
     "save_manifest_csv",
     "summarize_modality_availability",
     "validate_participant_table",

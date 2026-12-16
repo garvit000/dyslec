@@ -42,8 +42,8 @@ def build_download_plan(cfg: DatasetConfig) -> DownloadPlan:
         cmd = f"curl -L https://ndownloader.figshare.com/files/6861996 -o {target}/Recording_Data.zip"
     elif cfg.dataset_id == "ds003126":
         cmd = f"openneuro-py download --dataset ds003126 --tag {cfg.version} --target-dir {target}"
-    elif cfg.dataset_id == "ds005577":
-        cmd = f"openneuro-py download --dataset ds005577 --target-dir {target}"
+    elif cfg.dataset_id == "taran_2024":
+        cmd = f"git clone {cfg.source_url} {target} && git -C {target} checkout 5e189f714d1409ce5c8a9f9c5f570b31adf58a9d"
     else:
         cmd = f"# Manual download from {cfg.source_url} into {target}"
 

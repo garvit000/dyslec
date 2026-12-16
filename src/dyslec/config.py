@@ -70,7 +70,11 @@ class DatasetConfig(BaseModel):
     cohort_type: Literal["child", "adult", "mixed"]
     modality: str
     source_url: str
-    verification_status: Literal["provisional_unverified", "verified"] = "provisional_unverified"
+    verification_status: Literal[
+        "provisional_unverified",
+        "verified",
+        "blocked_pending_author_clarification",
+    ] = "provisional_unverified"
     license: str = "pending_verification"
     version: str = "pending_verification"
     local_raw_dir: str

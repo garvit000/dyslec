@@ -159,3 +159,56 @@ def check_modality_availability(
             pivot[mod] = False
     pivot["all_required_available"] = pivot[req].all(axis=1)
     return pivot[["subject_id", *req, "all_required_available"]]
+
+
+TARAN_EXPECTED_NETWORKS = (
+    "AUDITORY",
+    "CO",
+    "DAN",
+    "FP",
+    "SSM_hand",
+    "VAN",
+    "VISUAL",
+)
+
+
+def check_taran_connectivity_structure(taran_dir: str | Path) -> DatasetValidationResult:
+    """Validate expected network connectivity files and behavioral data in Taran et al. (2024)."""
+    from pathlib import Path
+
+    root = Path(taran_dir)
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not root.exists():
+        return DatasetValidationResult(
+            is_valid=False,
+            n_rows=0,
+            n_participants=0,
+            errors=[f"Taran dataset directory does not exist: {root}"],
+        )
+
+    found_files = 0
+    for net in TARAN_EXPECTED_NETWORKS:
+        for grp in ("control", "dyslexia"):
+            fname = f"{net}_features_{grp}.txt"
+            if not (root / fname).exists():
+                errors.append(f"Missing within-network connectivity file: {fname}")
+            else:
+                found_files += 1
+
+    for zname in ("DAN_CO_auditory_btw_ntw.zip", "visual_van_ssm_fp_btw_ntw.zip"):
+        if not (root / zname).exists():
+            warnings.append(f"Missing between-network archive: {zname}")
+        else:
+            found_files += 1
+
+    if not (root / "behavioral_data_Sep24.sav").exists():
+        warnings.append("Missing behavioral metadata file: behavioral_data_Sep24.sav")
+
+    return DatasetValidationResult(
+        is_valid=len(errors) == 0,
+        n_rows=found_files,
+        n_participants=0,
+        errors=errors,
+        warnings=warnings,
+    )

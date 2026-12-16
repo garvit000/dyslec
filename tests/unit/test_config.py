@@ -29,18 +29,16 @@ def test_augmentation_rejects_out_of_fold():
 
 def test_all_dataset_configs_load_as_provisional():
     dataset_files = sorted(Path("configs/datasets").glob("*.yaml"))
-    assert len(dataset_files) == 4
+    assert len(dataset_files) == 3
     expected_urls = {
         "etdd70": "https://zenodo.org/records/17513247",
         "ds003126": "https://openneuro.org/datasets/ds003126/versions/1.4.0",
-        "figshare_risk": "https://doi.org/10.6084/m9.figshare.c.3521379",
-        "ds005577": "https://openneuro.org/datasets/ds005577",
+        "taran_2024": "https://github.com/yastrip/ml-dyslexia-cortex",
     }
     expected_status = {
         "etdd70": "verified",
         "ds003126": "verified",
-        "figshare_risk": "provisional_unverified",
-        "ds005577": "verified",
+        "taran_2024": "blocked_pending_author_clarification",
     }
     for path in dataset_files:
         ds = load_dataset_config(path)
