@@ -6,7 +6,7 @@ __pycache__/
 venv/
 .pytest_cache/
 .ipynb_checkpoints/
-
+.agent
 # Datasets — large, downloaded separately (see README)
 model/datasets/**
 # ...but keep the docs/configs that describe each dataset
@@ -27,3 +27,7 @@ model/features.json
 .DS_Store
 __MACOSX/
 Thumbs.db
+
+# Stage 4+ raw/processed data, manifests, and experiment outputs
+data/
+outputs/

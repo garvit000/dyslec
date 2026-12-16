@@ -41,7 +41,7 @@ class ParticipantManifestRecord(BaseModel):
     recording_path: str | None = None
     availability_status: Literal["available", "missing", "pending_download"] = "pending_download"
     quality_control_status: Literal["pass", "fail", "pending"] = "pending"
-    inclusion_status: Literal["included", "excluded", "pending"] = "pending"
+    inclusion_status: Literal["included", "excluded", "pending", "exploratory_spd"] = "pending"
     exclusion_reason: str | None = Field(default=None)
 
 

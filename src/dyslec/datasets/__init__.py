@@ -1,6 +1,12 @@
 """Dataset management, registry, download planning, manifests, and validation interfaces."""
 
-from dyslec.datasets.downloader import DownloadPlan, build_download_plan, verify_file_checksum
+from dyslec.datasets.downloader import (
+    DownloadPlan,
+    build_download_plan,
+    compute_file_checksum,
+    download_file_resumable,
+    verify_file_checksum,
+)
 from dyslec.datasets.manifest import (
     MANIFEST_COLUMNS,
     ParticipantManifestRecord,
