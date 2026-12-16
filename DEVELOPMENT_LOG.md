@@ -7,22 +7,17 @@
 ## 1. Git History Summary
 
 - `81759a2` – `b74856e`: Legacy EEG confusion-classification pipeline, `view_fmri.py`, and dataset placeholders.
-- `0c75484`: `docs: establish scientific direction, literature review, and research questions`.
-- `82a6e08`: `docs: add repository audit, existing architecture, status, and dev log`.
-- `0730faa`: `chore: add pyproject, environments, and configuration schemas`.
-- `0e2de14`: `feat: implement dyslec package foundation and unit tests`.
-- `2bcabb4`: `docs: add system architecture, experiment methodology, and update status/log`.
-- `20f7058`: `feat(datasets): add manifest schema, download planner, BIDS checks, and Stage 3 tests`.
-- `37eccca`: `docs(stage3): add dataset audit, acquisition plan, feasibility, and feature plan`.
-- `ca700d0`: `docs: revise architecture and roadmap for 3 finalised datasets`.
+- `0c75484` – `ca700d0`: Scientific direction, repository audit, 8-layer foundation, and 3-dataset architecture revision.
+- `1aee730` & `19beb3b`: Prompt 3 final dataset verification, licence audit, and MRI readiness.
 
 ---
 
-## 2. Current Session Log (2026-12-17) — Prompt 3: Final Dataset Verification & Acquisition Readiness
+## 2. Current Session Log (2026-12-17) — Prompt 4: Controlled Dataset Acquisition & Validation
 
-- Retired `ds005577.yaml` and `figshare_risk.yaml` from `configs/datasets/`; added `taran_2024.yaml`.
-- Updated `src/dyslec/config.py`, `downloader.py`, `validator.py` (`check_taran_connectivity_structure`), and `tests/unit/` (19 passed, 3 skipped).
-- Verified `taran_2024` commit (`5e189f714d1409ce5c8a9f9c5f570b31adf58a9d`, ~37.6 MB) and `README.md` via GitHub API; marked `BLOCKED_PENDING_AUTHOR_CLARIFICATION` due to `License: None` and restricted pediatric data availability in *Cortex* (2024).
-- Reconfirmed `ds003126` v1.4.0 (`sub-047EPKL012017` run 2 missing events by design; primary binary `dyslexia` vs `TD`, `SpD` separate) and `ETDD70` (148.69 MB, 70 participants, CC-BY-4.0).
-- Created `FINAL_DATASET_VERIFICATION.md`, `FINAL_STORAGE_PLAN.md`, `DATASET_LICENSE_AUDIT.md`, `MRI_PREPROCESSING_READINESS.md`, and updated `dataset_summary.csv`, `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
-- Stopped before downloading datasets, preprocessing, feature extraction, or training; awaiting approval for Prompt 4.
+- Updated `.gitignore` (preserving `.agent`) to exclude `data/` and `outputs/` from Git tracking.
+- Implemented resumable HTTP download + MD5/SHA-256 verification (`src/dyslec/datasets/downloader.py`), `scripts/acquire_etdd70.py`, and `scripts/acquire_ds003126.py`.
+- **Acquired & Validated `ETDD70`:** 6 source files MD5-verified, 4 zip archives passed `testzip()`, 840 real CSVs + 841 `._*` AppleDouble files identified, 70/70 participants (`35/35`) manifested.
+- **Acquired & Validated `ds003126` v1.4.0:** Switched from stale S3 mirror (`v1.1.0`) to exact OpenNeuro CRN `v1.4.0` snapshot; 642 files SHA-256-verified (3.839 GB); 232/232 NIfTI files readable (`0` corrupted); identified **6 BOLD runs** missing `_events.tsv` (`sub-047EPKL011041` run-01, `sub-047EPKL011049` run-02, `sub-047EPKL012017` run-02, `sub-047EPKL012071` runs 01–03).
+- Kept `taran_2024` as `BLOCKED_PENDING_PERMISSION` (not downloaded).
+- Created `DATASET_ACQUISITION_REPORT.md`, `RAW_DATA_VALIDATION_REPORT.md`, `PARTICIPANT_MANIFEST_REPORT.md`, and updated `FINAL_STORAGE_PLAN.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+- Stopped before preprocessing, feature extraction, or model training; awaiting approval for Prompt 5.
