@@ -1,26 +1,23 @@
 # Project Status
 
 **Repository:** `https://github.com/garvit000/dyslec`  
-**Updated:** 2026-12-16  
+**Updated:** 2026-12-17  
 **Research Title:** *Advancing Early Detection of Dyslexia by Leveraging AI and Neuroimaging for Enhanced Diagnosis*
 
 ---
 
-## 1. Current Phase & Milestone Summary
+## 1. Current Phase & Test Summary
 
-- **Phase 1 (Scientific Direction):** Complete (`0c75484`).
-- **Phase 2 (Repository Audit):** Complete (`82a6e08`).
-- **Phase 3A (Architecture & Foundation):** Complete (`0730faa`, `0e2de14`, `2bcabb4`).
-- **Phase 3B (Dataset Verification, Acquisition Planning & Preparation):** Complete & unit-tested (17/17 tests passing).
-- **Next Phase (Pending Approval):** Stage 4 — Download Priority 1 (`ETDD70`, 0.15 GB) and Priority 3 (`Figshare`, 3.57 MB) eye-tracking data + Priority 2 (`ds003126`, 3.84 GB) child MRI upon storage/Docker confirmation.
+- **Completed:** Scientific direction (`0c75484`), repository audit (`82a6e08`), foundation & 5×3 nested CV (`0730faa`, `0e2de14`, `2bcabb4`), Stage 3 verification & planning (`20f7058`, `37eccca`), and revised 3-dataset audit.
+- **Test Results (`python -m pytest tests/unit model/test_model.py -v`):** **18 passed, 3 skipped** (the 3 skips in `model/test_model.py` are expected when `features.json` and `Confused-EEG` CSVs are absent).
 
 ---
 
-## 2. Dataset Verification Summary
+## 2. Finalised 3-Dataset Status
 
-| Dataset | Status | Verified $N$ | Raw Size | Derivatives | Suitability |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `etdd70` | **Verified** | 70 (35/35) | 0.15 GB | Yes (metrics/fixations/saccades) | **Suitable (Priority 1)** |
-| `ds003126` (`v1.4.0`) | **Verified** | 58 (22 TD / 16 SpD / 20 dys) | 3.84 GB | No | **Suitable with WSL2/Docker preprocessing (Priority 2)** |
-| `figshare_risk` | **Provisional** | Pending zip inspection | 0.004 GB | Pending zip inspection | **Provisionally Suitable (Priority 3, reading-risk only)** |
-| `ds005577` (`v1.0.0`) | **Verified** | 70 (35/35) | 42.85 GB | No | **Disk/Compute-Constrained (Priority 4, needs >=150 GB free)** |
+| Dataset | Role | Status | Raw Size | Storage Feasibility (59.59 GB Free) |
+| :--- | :--- | :--- | :--- | :--- |
+| `ds003126` (`v1.4.0`) | Primary Child MRI (fMRI + T1w) | **Verified** (Stage 3 reused) | 3.84 GB | **Feasible** (~24 GB peak with `fMRIPrep` scratch) |
+| `taran_2024` (`ml-dyslexia-cortex`) | Secondary MRI (Resting-State Connectivity) | **API Metadata Checked; Participant/Licence Verification Pending** | ~37.6 MB | **Feasible** (precomputed connectivity `.txt`/`.zip`) |
+| `etdd70` (`zenodo-17513247`) | Complementary Child Eye-Tracking | **Verified** (Stage 3 reused) | 0.15 GB | **Feasible** |
+| Legacy `model/` (`Confused-EEG`) | Preserved Legacy Baseline | **Preserved Separate** | — | — |

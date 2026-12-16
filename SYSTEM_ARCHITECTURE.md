@@ -1,126 +1,55 @@
-# System Architecture
+# System Architecture (Revised for 3 Finalised Datasets)
 
 **Research Title:** *Advancing Early Detection of Dyslexia by Leveraging AI and Neuroimaging for Enhanced Diagnosis*  
-**Version:** 0.2.0 (Revised Architecture & Initial Software Foundation)
+**Version:** 0.3.0 (Revised Prompt 2 Audit)
 
 ---
 
-## 1. Architectural Principles & Research Integrity
+## 1. Finalised Research Datasets (3 Independent Experiments)
 
-1. **Neuroimaging as Central Pillar:** Neuroimaging (`ds003126` child fMRI/sMRI, `ds005577` adult sMRI/dMRI/fMRI) is the central pillar; eye-tracking (`ETDD70`, Figshare reading-risk) serves as complementary behavioural screening.
-2. **Preservation of Legacy `model/` Directory:** `model/` (`train.py`, `run.py`, `test_model.py`, `view_fmri.py`, `dyslexia_model.h5`) is preserved untouched as a separate legacy EEG confusion-classification experiment, not a clinical dyslexia baseline.
-3. **Provisional Dataset Metadata:** All dataset details (participant counts, ages, diagnoses, tasks, acquisition parameters, licences) are marked `provisional_unverified` in `configs/datasets/*.yaml` until verified in Stage 3 against:
-   - `ETDD70`: `https://zenodo.org/records/17513247`
-   - Child MRI (`ds003126`): `https://openneuro.org/datasets/ds003126/versions/1.4.0`
-   - Figshare Reading-Risk: `https://doi.org/10.6084/m9.figshare.c.3521379`
-   - Adult MRI (`ds005577`): `https://openneuro.org/datasets/ds005577`
-4. **No Artificial Multimodal Fusion:** Disjoint participants across separate datasets are never fused into a synthetic multimodal dataset.
-5. **Leakage-Prevention Mechanisms (Not Absolute Claims):** All data-dependent operations (imputation, scaling, clipping, feature selection, augmentation, confound adjustment, calibration, threshold selection, hyperparameter tuning) occur strictly inside training folds, verified by unit tests (`tests/unit/test_splits.py`).
+1. **Primary Neuroimaging — OpenNeuro `ds003126` v1.4.0** (`https://openneuro.org/datasets/ds003126/versions/1.4.0`)
+   - Child task-fMRI (`task-read`) + T1w structural MRI; 58 children (22 TD, 16 SpD, 20 dyslexia); **3.84 GB**; CC0; no `derivatives/` (Stage 3 verification reused).
+2. **Secondary Neuroimaging — Taran et al. (2024)** (`https://github.com/yastrip/ml-dyslexia-cortex`)
+   - Resting-state fMRI functional connectivity features across 7 cortical/attention networks (`AUDITORY`, `CO`, `DAN`, `FP`, `SSM_hand`, `VAN`, `VISUAL`) + between-network archives; **~37.6 MB** (38,495 KB in GitHub API); license unspecified in GitHub API (pending `README.md` / participant count verification).
+3. **Complementary Behavioural Screening — `ETDD70`** (`https://zenodo.org/records/17513247`)
+   - Child eye-tracking (250 Hz, 3 reading tasks); 70 Czech children (35 dyslexic, 35 non-dyslexic); **148.69 MB**; CC-BY-4.0 (Stage 3 verification reused).
+4. **Preserved Legacy Baseline — `model/`**
+   - `model/train.py`, `model/run.py`, `model/test_model.py`, `model/view_fmri.py`, `model/dyslexia_model.h5` (`Confused-EEG` adult cognitive confusion classifier). Preserved separately and never mixed into dyslexia benchmarks.
 
 ---
 
-## 2. Revised 8-Layer System Architecture
+## 2. Independent 8-Layer Pipeline Architecture
 
-```mermaid
-flowchart TB
-    CFG["Central YAML Configs (configs/) & Schemas (dyslec.config)"] --> L1
+Each of the three datasets runs through **independent** preprocessing, feature extraction, 5×3 nested `StratifiedGroupKFold` training, evaluation (`roc_auc` primary), and explainability (SHAP / permutation / ROI-network maps) without ever fusing disjoint participants.
 
-    subgraph L1["Layer 1: Dataset Management (dyslec.datasets)"]
-        D1["DatasetRegistry (Provisional -> Verified)"]
-        D2["DatasetValidator & Forbidden-Feature Guard"]
-        D3["Downloader & Checksum/Version Audit (Stage 3+)"]
-    end
-
-    subgraph L2["Layer 2: Preprocessing & QC (dyslec.preprocessing)"]
-        P1["Neuroimaging: Inspect Derivatives / fMRIPrep / FreeSurfer-ANTs / QSIPrep-FSL-DIPY"]
-        P2["Eye-Tracking: Blink/Artifact QC & Task Alignment"]
-        P3["Confound & Motion QC + Participant Grouping"]
-    end
-
-    subgraph L3["Layer 3: Feature Extraction (dyslec.features)"]
-        F1["fMRI: Task GLM Contrasts & ROI Activation (Connectivity only if justified)"]
-        F2["sMRI: Cortical Thickness, Surface Area, Volumes (+ ICV adjustment)"]
-        F3["dMRI: Justified Multi-Shell / Tensor FA & MD Modelling"]
-        F4["Eye-Tracking: Fixation, Saccade, Regression, Global Groups"]
-    end
-
-    subgraph L4["Layer 4: Machine Learning (dyslec.models)"]
-        M1["Logistic Regression | SVM | Random Forest | LightGBM | XGBoost"]
-    end
-
-    subgraph L5["Layer 5: Experiment Optimisation & Controls (dyslec.experiments)"]
-        E1["ParticipantSplitManager (5x3 Nested StratifiedGroupKFold)"]
-        E2["Stages A-E: Dummy/Default -> Bounded Tuning (20-30 trials) -> Outer Test"]
-        E3["Controls: Permutation Tests, Confounds, Augmentation Ablation (Off by Default)"]
-        E4["ExperimentTracker (Manifest Validation, Config Snapshots, All Runs Recorded)"]
-    end
-
-    subgraph L6["Layer 6: Evaluation & Uncertainty (dyslec.evaluation)"]
-        EV1["Primary: ROC-AUC | Secondary: Acc, Bal-Acc, Prec, Sens, Spec, F1, PR-AUC"]
-        EV2["Participant-Level Aggregation, Calibration, CIs, Confusion Matrices"]
-    end
-
-    subgraph L7["Layer 7: Explainability (dyslec.explainability)"]
-        X1["SHAP, Permutation Importance & Fold Stability"]
-        X2["Distinct Task Activation Maps vs. Model ROI Importance"]
-    end
-
-    subgraph L8["Layer 8: Research Reporting (dyslec.reporting)"]
-        R1["Publication Tables 1-12 (CSV, Markdown, LaTeX)"]
-        R2["Cross-Dataset Findings & Limitations (No Unjustified Meta-Analysis)"]
-    end
-
-    L1 --> L2 --> L3 --> L4
-    L4 <--> L5
-    L5 --> L6 --> L7 --> L8
+```text
+dyslec/
+├── configs/
+│   ├── base.yaml
+│   ├── datasets/
+│   │   ├── ds003126.yaml         # [Exists - Verified] Child task-fMRI + T1w sMRI
+│   │   ├── taran_2024.yaml       # [Modify/Add] Resting-state fMRI connectivity (Taran et al., 2024)
+│   │   └── etdd70.yaml           # [Exists - Verified] Child eye-tracking
+│   └── experiments/              # [Exists] baseline_vs_optimised, feature_ablation, augmentation_ablation, control_experiments
+├── src/dyslec/
+│   ├── config.py                 # [Exists]
+│   ├── logging_utils.py          # [Exists]
+│   ├── datasets/                 # [Exists, extend downloader/validator for taran_2024]
+│   ├── preprocessing/            # [To Implement] ds003126 BIDS/fMRIPrep, taran_2024 network parser, etdd70 cleaner
+│   ├── features/                 # [To Implement] ds003126 GLM/sMRI ROIs, taran_2024 within/between networks, etdd70 groups
+│   ├── models/                   # [To Implement] LR, SVM, RF, LightGBM, XGBoost factory
+│   ├── experiments/              # [Exists: splits.py, tracker.py] + [To Implement: runner.py, augmentation.py, controls.py]
+│   ├── evaluation/               # [To Implement] metrics.py, calibration.py, uncertainty.py
+│   ├── explainability/           # [To Implement] tabular_xai.py, neuro_xai.py
+│   └── reporting/                # [To Implement] Tables 1-12 (CSV/MD/LaTeX), figures.py, synthesis.py
+├── tests/unit/                   # [Exists: 17 tests] + [To Extend for Layers 2-8]
+└── model/                        # [Preserved Untouched] Legacy EEG & view_fmri.py
 ```
 
 ---
 
-## 3. End-to-End Data Flow Diagram
+## 3. Required Modifications from Previous Foundation
 
-```mermaid
-flowchart LR
-    RAW["Raw Data (data/raw/<dataset>/)"] --> REG["Layer 1: Registry + Version/License/QC Check"]
-    REG --> PREP["Layer 2: Modality Preprocessing (Verified Derivatives or Containerised MRI Tools)"]
-    PREP --> FEAT["Layer 3: Feature Extraction + Group Tagging -> data/processed/<dataset>/"]
-    FEAT --> OUTER["Layer 5: Outer 5-Fold StratifiedGroupKFold (by subject_id)"]
-
-    OUTER -->|Train Fold Only| INNER["Inner 3-Fold StratifiedGroupKFold + In-Fold Pipeline (Impute/Scale/Select/Optional Augment)"]
-    INNER -->|Stage A/B/C| FIT["Fit Selected Model on Outer Train Fold"]
-    OUTER -->|Untouched Outer Test Participants| EVAL["Layer 6: Out-of-Fold Evaluation (ROC-AUC, Sens, Spec, Calibration, CIs)"]
-    FIT --> EVAL
-    FIT --> XAI["Layer 7: Held-Out SHAP, Permutation, ROI Maps (Separate from Activation Maps)"]
-
-    EVAL --> TRACK["ExperimentTracker: outputs/<exp>/<dataset>/<run_id>/ (All Runs + Split Manifests)"]
-    XAI --> TRACK
-    TRACK --> REP["Layer 8: Tables 1-12 (CSV/MD/LaTeX) + Synthesis"]
-```
-
----
-
-## 4. Neuroimaging Preprocessing Standards
-
-- **Functional MRI (`ds003126`, `ds005577`):** Inspect existing preprocessed derivatives first; use `fMRIPrep` where raw preprocessing is required. Include motion correction, registration, confound regression, QC metrics, and task-specific GLM contrasts before ROI-level activation extraction. Functional connectivity is used only when justified by acquisition and task design.
-- **Structural MRI:** Use validated morphometric tools (`FreeSurfer` / `ANTs`) or verified derivatives; extract cortical thickness, surface area, and regional volumes with intracranial volume (ICV) adjustment where appropriate.
-- **Diffusion MRI (`ds005577`):** Verify diffusion acquisition parameters (`b`-shells, phase-encoding) first; apply `QSIPrep` / `FSL` / `DIPY` motion and distortion correction and justified multi-shell modelling (never fitting conventional DTI tensors indiscriminately to high-$b$-value shells).
-- **Reproducible Environment:** `environments/neuroimaging.Dockerfile` and `environments/README.md` document containerised MRI tooling and disk/RAM estimates prior to execution.
-
----
-
-## 5. Implemented Foundation Files (Stage 1–2)
-
-| File | Status | Responsibility |
-| :--- | :--- | :--- |
-| `pyproject.toml` | Implemented | Package build + separated dependency groups (`core`, `ml`, `eyetracking`, `neuroimaging`, `dl`, `dev`) |
-| `configs/base.yaml` | Implemented | Global defaults: 5x3 nested CV, `roc_auc` primary metric, augmentation disabled by default, 25-trial search budget |
-| `configs/datasets/*.yaml` | Implemented | Provisional manifests for `etdd70`, `figshare_risk`, `ds003126`, `ds005577` |
-| `configs/experiments/*.yaml` | Implemented | Configs for `baseline_vs_optimised`, `feature_ablation`, `augmentation_ablation`, `control_experiments` |
-| `src/dyslec/config.py` | Implemented & Tested | Pydantic schemas + YAML loaders enforcing `in_fold_only=True` |
-| `src/dyslec/logging_utils.py` | Implemented | Structured console and file logger |
-| `src/dyslec/datasets/registry.py` | Implemented & Tested | Dataset manifest registry and provisional status reporting |
-| `src/dyslec/datasets/validator.py` | Implemented & Tested | Participant/label consistency checks and forbidden-feature guard |
-| `src/dyslec/experiments/splits.py` | Implemented & Tested | `ParticipantSplitManager` (5x3 `StratifiedGroupKFold`, overlap check, split manifest JSON) |
-| `src/dyslec/experiments/tracker.py` | Implemented & Tested | `ExperimentTracker` (config snapshots, git commit, manifest validation, failed/completed recording) |
-| `environments/*` | Implemented | Neuroimaging Dockerfile reference and compute/disk requirements |
-| `tests/unit/*.py` | Implemented & Passing | 12 unit tests covering configs, registry/validator, nested splits, and tracker |
+- **Dataset Configs & Registry:** Replace `ds005577.yaml` and `figshare_risk.yaml` with `taran_2024.yaml` (and update `test_config.py` / `test_registry_and_validator.py` assertions accordingly).
+- **Downloader & Validator:** Add `git clone` / GitHub archive download plan and `.txt`/`.zip`/`.sav` resting-state connectivity schema validation for `taran_2024`.
+- **Reused Stage 3 Work:** All Zenodo (`etdd70`) and OpenNeuro (`ds003126` v1.4.0) metadata verifications, `ParticipantSplitManager` (5×3 nested CV), `ExperimentTracker`, `ParticipantManifestRecord`, and `environments/neuroimaging.Dockerfile` are reused directly without repetition.

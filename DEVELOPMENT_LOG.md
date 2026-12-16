@@ -12,17 +12,14 @@
 - `0730faa`: `chore: add pyproject, environments, and configuration schemas`.
 - `0e2de14`: `feat: implement dyslec package foundation and unit tests`.
 - `2bcabb4`: `docs: add system architecture, experiment methodology, and update status/log`.
+- `20f7058`: `feat(datasets): add manifest schema, download planner, BIDS checks, and Stage 3 tests`.
+- `37eccca`: `docs(stage3): add dataset audit, acquisition plan, feasibility, and feature plan`.
 
 ---
 
-## 2. Current Session Log (2026-12-16) — Stage 3: Dataset Verification & Preparation
+## 2. Current Session Log (2026-12-17) — Revised 3-Dataset Audit
 
-### Actions Taken
-- **System & Environment Audit:** Verified Windows 11, 12 logical CPUs, 15.70 GB RAM, RTX 4050 (6 GB VRAM), **59.59 GB free disk**, Python 3.13.12, WSL2 available, Docker not installed.
-- **Official API Metadata Verification:** Queried Zenodo (`17513247`), Figshare (`3521379`), OpenNeuro GraphQL (`ds003126` v1.4.0, `ds005577` v1.0.0), and downloaded lightweight metadata (`participants.tsv`, `README`, `dyslexia_class_label.csv`) into `data/metadata/` without downloading large datasets.
-- **Code Extensions:** Added `src/dyslec/datasets/manifest.py`, `src/dyslec/datasets/downloader.py`, and extended `src/dyslec/datasets/validator.py` (`check_bids_structure`, `check_modality_availability`).
-- **Updated Configs & Deliverables:** Updated `configs/datasets/*.yaml`; created `DATASET_AUDIT.md`, `DATASET_DOCUMENTATION.md`, `DATA_ACQUISITION_PLAN.md`, `COMPUTATIONAL_FEASIBILITY.md`, `FEATURE_EXTRACTION_PLAN.md`, `dataset_summary.csv`; updated `PROJECT_STATUS.md` and `DEVELOPMENT_LOG.md`.
-
-### Verification
-- Ran `python -m pytest tests/unit -v`: **17 passed in 3.16s** (all synthetic/unit tests).
-- No bulk downloads, preprocessing, feature extraction, or model training executed.
+- Finalised dataset scope to 3 datasets: `ds003126` v1.4.0 (reusing Stage 3 verification), `Taran et al. (2024)` (`yastrip/ml-dyslexia-cortex`, ~37.6 MB verified via GitHub API), and `ETDD70` (reusing Stage 3 verification).
+- Ran full repository test suite (`python -m pytest tests/unit model/test_model.py -v`): **18 passed, 3 skipped in 8.89s**.
+- Updated `SYSTEM_ARCHITECTURE.md`, `PROJECT_STATUS.md`, and `DEVELOPMENT_LOG.md`.
+- Stopped without downloading datasets, running MRI preprocessing, or training models; awaiting approval.
