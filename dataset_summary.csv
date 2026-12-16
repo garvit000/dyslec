@@ -1,0 +1,5 @@
+dataset_id,display_name,cohort_type,modality,verification_status,version,license,n_participants,class_distribution,raw_size_gb,has_derivatives,source_url
+etdd70,ETDD70 Child Eye-Tracking Dataset,child,eye_tracking,verified,zenodo-17513247,cc-by-4.0,70,"35 dyslexic; 35 non-dyslexic",0.15,yes_precomputed_metrics,https://zenodo.org/records/17513247
+ds003126,OpenNeuro ds003126 Child Neuroimaging,child,neuroimaging_fmri_smri,verified,1.4.0,CC0,58,"22 TD; 16 SpD; 20 dyslexia",3.84,no,https://openneuro.org/datasets/ds003126/versions/1.4.0
+figshare_risk,Figshare Eye-Tracking Reading-Risk Dataset,child,eye_tracking,provisional_unverified,10.6084/m9.figshare.c.3521379.v1,unspecified_in_api,pending_zip_inspection,pending_zip_inspection,0.01,pending_zip_inspection,https://doi.org/10.6084/m9.figshare.c.3521379
+ds005577,OpenNeuro ds005577 Adult Neuroimaging,adult,neuroimaging_fmri_smri_dmri,verified,1.0.0,CC0,70,"35 dyslexia; 35 control",42.85,no,https://openneuro.org/datasets/ds005577

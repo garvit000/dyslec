@@ -8,23 +8,19 @@
 
 ## 1. Current Phase & Milestone Summary
 
-- **Phase 1 (Scientific Direction):** Complete & committed (`0c75484`).
-- **Phase 2 (Repository Audit):** Complete & committed (`82a6e08`).
-- **Phase 3A (Revised Architecture & Initial Software Foundation):** Complete & unit-tested (12/12 tests passing).
-- **Next Phase (Pending Approval):** Prompt 3 — Dataset Verification and Preparation (verify licences, versions, participant counts, modalities, and derivatives for `ETDD70`, `ds003126`, `Figshare`, and `ds005577`).
+- **Phase 1 (Scientific Direction):** Complete (`0c75484`).
+- **Phase 2 (Repository Audit):** Complete (`82a6e08`).
+- **Phase 3A (Architecture & Foundation):** Complete (`0730faa`, `0e2de14`, `2bcabb4`).
+- **Phase 3B (Dataset Verification, Acquisition Planning & Preparation):** Complete & unit-tested (17/17 tests passing).
+- **Next Phase (Pending Approval):** Stage 4 — Download Priority 1 (`ETDD70`, 0.15 GB) and Priority 3 (`Figshare`, 3.57 MB) eye-tracking data + Priority 2 (`ds003126`, 3.84 GB) child MRI upon storage/Docker confirmation.
 
 ---
 
-## 2. Implemented vs. Remaining Components
+## 2. Dataset Verification Summary
 
-| Component | Status | Details |
-| :--- | :--- | :--- |
-| **Legacy `model/` Directory** | **Preserved Untouched** | EEG confusion pipeline & `view_fmri.py` retained as separate legacy baseline |
-| **`pyproject.toml` & `environments/`** | **Implemented** | Separate dependency groups (`ml`, `eyetracking`, `neuroimaging`, `dl`, `dev`) + MRI container reference |
-| **`configs/` (Base, Datasets, Experiments)** | **Implemented** | 5x3 nested CV, `roc_auc` primary metric, augmentation off by default, provisional dataset manifests |
-| **`src/dyslec/config.py` & `logging_utils.py`** | **Implemented & Tested** | Pydantic config validation + structured logging |
-| **`src/dyslec/datasets/` (`registry.py`, `validator.py`)** | **Implemented & Tested** | Provisional dataset registry + participant/label/forbidden-feature validation |
-| **`src/dyslec/experiments/` (`splits.py`, `tracker.py`)** | **Implemented & Tested** | 5x3 `StratifiedGroupKFold` split manager + run manifest tracker |
-| **Dataset Download & Verification (Stage 3)** | **Pending Approval** | Verify actual metadata/licences/derivatives before large downloads |
-| **Preprocessing & Feature Extraction (Layers 2–3)** | **Pending Stage 3** | MRI (fMRI/sMRI/dMRI) & eye-tracking (`ETDD70`/Figshare) modules |
-| **ML, Optimisation, Evaluation, XAI, Reporting (Layers 4–8)** | **Pending Stage 3** | Model factory, nested-CV runner, controls, SHAP/ROI maps, Tables 1–12 |
+| Dataset | Status | Verified $N$ | Raw Size | Derivatives | Suitability |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `etdd70` | **Verified** | 70 (35/35) | 0.15 GB | Yes (metrics/fixations/saccades) | **Suitable (Priority 1)** |
+| `ds003126` (`v1.4.0`) | **Verified** | 58 (22 TD / 16 SpD / 20 dys) | 3.84 GB | No | **Suitable with WSL2/Docker preprocessing (Priority 2)** |
+| `figshare_risk` | **Provisional** | Pending zip inspection | 0.004 GB | Pending zip inspection | **Provisionally Suitable (Priority 3, reading-risk only)** |
+| `ds005577` (`v1.0.0`) | **Verified** | 70 (35/35) | 42.85 GB | No | **Disk/Compute-Constrained (Priority 4, needs >=150 GB free)** |
