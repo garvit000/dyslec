@@ -4,40 +4,31 @@
 
 ---
 
-## 1. Git History Summary (Existing Repository)
+## 1. Git History Summary
 
-| Commit | Summary | Key Changes |
-| :--- | :--- | :--- |
-| `81759a2` | `fix issues` | Added original Kaggle notebook export (`eeg-analysis-of-confusion-for-dyslexia-diagnosis.py`) and initial `model/train.py` |
-| `3eb188e` | `Model file` | Committed initial `model/dyslexia_model.h5` (12,435,968 bytes) |
-| `f6134fe` | `update run module` | Expanded `model/run.py` inference CLI and `model/test_model.py` |
-| `11fbf34` | `fix oneDNN error` | Added `TF_ENABLE_ONEDNN_OPTS=0` handling in `model/run.py` |
-| `8141d8d` | `Don't ignore requirements file` | Updated `.gitignore` to track `model/requirements.txt` |
-| `03db655` | `Add requirements file` | Added `model/requirements.txt` |
-| `645720c` | `Update readme with usage instructions` | Expanded `README.md` with usage instructions |
-| `3abd269` | `update the model` | Updated `model/dyslexia_model.h5` (12,434,336 bytes) |
-| `4ad1a78` | `feat: restore training pipeline and reproduce baseline model` | Restored training pipeline; renamed `model/model.py` → `model/view_fmri.py` |
-| `b74856e` | `Fix broken tests, scaler persistence, and plotting` | Fixed `train.py` to fit `StandardScaler` on training split only, persist `scaler.joblib` & `features.json`, fix plotting axes, update `run.py` custom layer shims and `test_model.py`, and document `SubjectID`/`VideoID` caveat in `README.md` |
+- `81759a2` – `b74856e`: Legacy EEG confusion-classification pipeline, `view_fmri.py`, and dataset placeholders.
+- `0c75484`: `docs: establish scientific direction, literature review, and research questions`.
+- `82a6e08`: `docs: add repository audit, existing architecture, status, and dev log`.
 
 ---
 
-## 2. Current Research Session Log (2026-12-16)
+## 2. Current Session Log (2026-12-16) — Architecture Revision & Foundation
 
-### Phase 1: Scientific Direction & Literature Grounding
-- Inspected repository layout and dataset documentation (`README.md`, `model/datasets/eye-tracking/README.md`, `model/datasets/hand-writing/data.yaml`, `model/view_fmri.py`).
-- Verified academic literature and DOIs for `ETDD70`, OpenNeuro `ds003126`, `Confused-EEG`, eye-tracking ML benchmarks, neuroimaging ML benchmarks, data leakage, augmentation, and XAI.
-- Created scientific direction deliverables (without modifying any existing source files):
-  - `RESEARCH_OBJECTIVES.md`
-  - `RESEARCH_GAP.md`
-  - `LITERATURE_REVIEW.md`
-  - `RESEARCH_QUESTIONS.md`
-  - `PROPOSED_CONTRIBUTIONS.md`
+### Architecture Review Corrections Applied
+- Preserved `model/` untouched and kept `.gitignore` modifications intact.
+- Marked all 4 datasets (`ETDD70` Zenodo `17513247`, `ds003126` v1.4.0, `Figshare` `10.6084/m9.figshare.c.3521379`, `ds005577`) as `provisional_unverified`.
+- Strengthened neuroimaging preprocessing specifications (derivative inspection, `fMRIPrep`, `FreeSurfer`/`ANTs`, `QSIPrep`/`FSL`/`DIPY`, ICV/confound handling, justified diffusion modelling).
+- Standardised 5×3 participant-level nested CV (`StratifiedGroupKFold`), Stages A–E iterative optimisation (~20–30 trials), disabled-by-default augmentation, research control experiments, `roc_auc` primary metric, and Tables 1–12 (CSV/MD/LaTeX).
 
-### Phase 2: Complete Repository Audit (Current)
-- Inspected all remaining source files (`model/train.py`, `model/run.py`, `model/test_model.py`, `model/eeg-analysis-of-confusion-for-dyslexia-diagnosis.py`, `model/requirements.txt`, `.gitignore`, `model/dyslexia_model.h5` metadata, and git log).
-- Created audit and status deliverables (without modifying any existing source files):
-  - `PROJECT_STATUS.md`
-  - `EXISTING_ARCHITECTURE.md`
-  - `DEVELOPMENT_LOG.md`
-  - `REPOSITORY_AUDIT.md`
-- **Next Step:** Awaiting user approval before implementing any code changes or new experiments.
+### Initial Software Foundation Created
+- `pyproject.toml`, `environments/neuroimaging.Dockerfile`, `environments/README.md`
+- `configs/base.yaml`, `configs/datasets/{etdd70,figshare_risk,ds003126,ds005577}.yaml`, `configs/experiments/{baseline_vs_optimised,feature_ablation,augmentation_ablation,control_experiments}.yaml`
+- `src/dyslec/{__init__,config,logging_utils}.py`
+- `src/dyslec/datasets/{__init__,registry,validator}.py`
+- `src/dyslec/experiments/{__init__,splits,tracker}.py`
+- `tests/unit/{test_config,test_registry_and_validator,test_splits,test_tracker}.py`
+- Updated `SYSTEM_ARCHITECTURE.md`, `EXPERIMENT_METHODOLOGY.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`
+
+### Verification
+- Ran `python -m pytest tests/unit -v`: **12 passed in 1.78s** (Python 3.13.12, pytest 9.1.1).
+- No large datasets downloaded, no MRI preprocessing run, and no real models trained.
