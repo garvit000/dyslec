@@ -6,10 +6,9 @@
 
 ---
 
-## 1. Independent Execution Tracks (Roadmap)
+## 1. Three-Track Status Summary
 
-- **Track A (`ETDD70` Complementary Child Eye-Tracking):** **READY FOR FEATURE EXTRACTION.** Preprocessed (`70/70` eligible, `12` Parquet files, `125.35 MB`), audited for zero-encoded blinks (`< 8%` max per subject), plan documented in `ETDD70_FEATURE_EXTRACTION_PLAN.md`. Can proceed independently (locally or on Colab).
-- **Track B (`ds003126` Primary Child Neuroimaging):** **PORTABLE RUNNERS READY; AWAITING HPC/CLOUD ENV.** Local `fMRIPrep` is not approved (`15.70 GB` RAM, `51.53 GB` free, no Docker/Linux distro). Portable Docker/Apptainer pilot (`sub-047EPKL011005`) and resumable batch scripts are ready (`HPC_EXECUTION_GUIDE.md`, `CLOUD_EXECUTION_GUIDE.md`). Primary cohorts: `41` task-fMRI (`22 TD`, `19 DL`), `42` sMRI (`22 TD`, `20 DL`), `16` exploratory `SpD`.
-- **Track C (`taran_2024` Resting-State Connectivity):** **BLOCKED_PENDING_PERMISSION.** Retained in architecture with guarded stub; awaiting author permission clarification.
-
-*(Separate modality-specific experiments are never misrepresented as participant-level multimodal fusion; neuroimaging remains the primary research contribution.)*
+- **Track A (`ETDD70` Complementary Child Eye-Tracking):** **Stage 6A Feature Extraction & Leakage Audit COMPLETE.** Extracted `70`-participant leak-free feature tables (`33` per task, `99` combined 3-task, `103` with contrasts, `12` separate QC/pupil). Ready for **Prompt 7A** (`configs/experiments/etdd70_prompt7a_template.yaml`).
+- **Track B (`ds003126` Primary Child Neuroimaging):** **Awaiting HPC / Cloud Environment.** Portable Docker/Apptainer pilot (`sub-047EPKL011005`) and batch runners ready (`41` task-fMRI, `42` sMRI, `16` exploratory `SpD`).
+- **Track C (`taran_2024` Resting-State Connectivity):** **BLOCKED_PENDING_PERMISSION.** Guarded stub preserved.
+- **Legacy `model/` (`Confused-EEG`):** Preserved untouched.
