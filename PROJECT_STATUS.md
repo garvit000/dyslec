@@ -6,10 +6,10 @@
 
 ---
 
-## 1. Stage 5 Summary
+## 1. Independent Execution Tracks (Roadmap)
 
-- **ETDD70 Preprocessing (Executed Locally):** **70 / 70** participants eligible (`35 dyslexic`, `35 non-dyslexic`); `840` real CSVs processed into `12` per-task Parquet files (`125.35 MB`); `841` AppleDouble (`._*`) artifacts verified & excluded; `0` duplicates, `0` invalid rows, `0.0%` missing gaze.
-- **ds003126 Eligibility Audit (Metadata Only):** **42** primary sMRI (`22 TD`, `20 DL`), **41** primary task-fMRI (`22 TD`, `19 DL`), **16** exploratory `SpD`, **168 / 174** eligible BOLD runs (`6` missing `_events.tsv`).
-- **Taran et al. (2024):** Maintained as `BLOCKED_PENDING_PERMISSION` (guarded stub implemented).
-- **Remaining Windows Free Storage:** **51.53 GB** / 475.65 GB.
-- **MRI Pilot & Preprocessing:** Planned (`configs/experiments/mri_pilot.yaml`, `sub-047EPKL011005`); awaiting environment selection (HPC vs. WSL2+Docker) and explicit approval before installing Docker/FreeSurfer or executing pilot.
+- **Track A (`ETDD70` Complementary Child Eye-Tracking):** **READY FOR FEATURE EXTRACTION.** Preprocessed (`70/70` eligible, `12` Parquet files, `125.35 MB`), audited for zero-encoded blinks (`< 8%` max per subject), plan documented in `ETDD70_FEATURE_EXTRACTION_PLAN.md`. Can proceed independently (locally or on Colab).
+- **Track B (`ds003126` Primary Child Neuroimaging):** **PORTABLE RUNNERS READY; AWAITING HPC/CLOUD ENV.** Local `fMRIPrep` is not approved (`15.70 GB` RAM, `51.53 GB` free, no Docker/Linux distro). Portable Docker/Apptainer pilot (`sub-047EPKL011005`) and resumable batch scripts are ready (`HPC_EXECUTION_GUIDE.md`, `CLOUD_EXECUTION_GUIDE.md`). Primary cohorts: `41` task-fMRI (`22 TD`, `19 DL`), `42` sMRI (`22 TD`, `20 DL`), `16` exploratory `SpD`.
+- **Track C (`taran_2024` Resting-State Connectivity):** **BLOCKED_PENDING_PERMISSION.** Retained in architecture with guarded stub; awaiting author permission clarification.
+
+*(Separate modality-specific experiments are never misrepresented as participant-level multimodal fusion; neuroimaging remains the primary research contribution.)*
