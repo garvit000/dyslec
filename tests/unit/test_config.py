@@ -48,7 +48,7 @@ def test_all_dataset_configs_load_as_provisional():
 
 def test_all_experiment_configs_load():
     exp_files = sorted(Path("configs/experiments").glob("*.yaml"))
-    assert len(exp_files) == 5
+    assert len(exp_files) == 6
     for path in exp_files:
         exp = load_experiment_config(path)
         assert exp.primary_metric == "roc_auc"

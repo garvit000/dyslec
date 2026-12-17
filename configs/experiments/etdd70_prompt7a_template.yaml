@@ -1,0 +1,28 @@
+experiment_id: "etdd70_track_a_ml_template"
+description: "Prepared configuration template for Prompt 7A (Track A ETDD70). Do NOT execute during Prompt 6A."
+status: "template_ready_awaiting_prompt7a_approval"
+dataset_id: "etdd70"
+feature_sets:
+  - "T1_Syllables"
+  - "T4_Meaningful_Text"
+  - "T5_Pseudo_Text"
+  - "combined_3task"
+  - "combined_3task_with_contrasts"
+models:
+  - "dummy"
+  - "logistic_regression"
+  - "svm"
+  - "random_forest"
+  - "lightgbm"
+  - "xgboost"
+cross_validation:
+  strategy: "nested_stratified_group_kfold"
+  outer_folds: 5
+  inner_folds: 3
+  group_column: "subject_id"
+  random_seed: 42
+augmentation:
+  enabled: false
+  in_fold_only: true
+primary_metric: "roc_auc"
+record_all_runs: true

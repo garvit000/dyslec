@@ -1,0 +1,37 @@
+dataset_id: "etdd70"
+processed_dir: "data/processed/etdd70"
+manifest_path: "data/manifests/etdd70_participant_manifest.csv"
+output_features_dir: "data/processed/etdd70/features"
+output_reports_dir: "outputs/features/etdd70"
+tasks:
+  T1_Syllables:
+    prefix: "T1"
+    n_subline_aois: 90
+  T4_Meaningful_Text:
+    prefix: "T4"
+    n_subline_aois: 100
+  T5_Pseudo_Text:
+    prefix: "T5"
+    n_subline_aois: 102
+forbidden_columns:
+  - "subject_id"
+  - "sid"
+  - "class_id"
+  - "stimfile"
+  - "trialid"
+  - "label"
+  - "original_label"
+  - "mapped_label"
+  - "aoi"
+  - "content"
+  - "eye"
+  - "eye_used"
+  - "task"
+feature_groups:
+  - "fixation"
+  - "saccade"
+  - "reading_aoi"
+compute_task_contrasts: true
+separate_qc_pupil_table: true
+impute_missing_values: false # Strictly preserve NaNs; any imputation must occur inside CV training folds
+scale_features: false        # Strictly no dataset-wide scaling
