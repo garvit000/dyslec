@@ -1,0 +1,12 @@
+environment_id: "colab"
+platform: "google_colab"
+raw_data_dir: "/content/drive/MyDrive/dyslec/data/raw"
+processed_data_dir: "/content/drive/MyDrive/dyslec/data/processed"
+manifests_dir: "/content/drive/MyDrive/dyslec/data/manifests"
+outputs_dir: "/content/drive/MyDrive/dyslec/outputs"
+temp_work_dir: "/content/tmp_work"
+min_free_disk_gb: 10.0
+max_cpus: 2
+max_ram_gb: 12.0
+allow_cloud_upload: false # Requires explicit dataset license check & user approval before uploading participant data
+notes: "Google Colab execution for eye-tracking/extracted-feature ML & hyperparameter tuning. Do NOT upload participant MRI or restricted data without approval."

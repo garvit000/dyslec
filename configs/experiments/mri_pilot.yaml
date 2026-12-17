@@ -1,0 +1,23 @@
+experiment_id: "mri_pilot_ds003126"
+description: "Single-participant fMRIPrep pilot configuration for ds003126 v1.4.0 (sub-047EPKL011005)."
+status: "planned_awaiting_approval"
+dataset_id: "ds003126"
+dataset_version: "1.4.0"
+selected_participant: "sub-047EPKL011005"
+selection_rationale: "Selected strictly on technical completeness (1 T1w + 3 valid BOLD runs with matching _events.tsv), not expected classification performance."
+execution:
+  environment: "local_windows"
+  container_image: "nipreps/fmriprep:24.1.1"
+  nthreads: 4
+  omp_nthreads: 2
+  mem_mb: 12000
+  min_free_disk_gb_before_start: 20.0
+  clean_work_dir_after_qc: true
+measurements_to_record:
+  - "wall_clock_runtime_sec"
+  - "peak_ram_gb"
+  - "peak_temp_work_gb"
+  - "permanent_derivatives_gb"
+  - "docker_image_disk_gb"
+  - "qc_mean_fd_mm"
+  - "qc_registration_pass"

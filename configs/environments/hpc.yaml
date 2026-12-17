@@ -1,0 +1,12 @@
+environment_id: "hpc"
+platform: "linux_hpc_slurm_apptainer"
+raw_data_dir: "/scratch/dyslec/data/raw"
+processed_data_dir: "/scratch/dyslec/data/processed"
+manifests_dir: "/scratch/dyslec/data/manifests"
+outputs_dir: "/scratch/dyslec/outputs"
+temp_work_dir: "/scratch/dyslec/fmriprep_work"
+min_free_disk_gb: 50.0
+max_cpus: 16
+max_ram_gb: 48.0
+allow_cloud_upload: false
+notes: "Recommended environment for full ds003126 fMRIPrep/FreeSurfer cohort preprocessing via Singularity/Apptainer."

@@ -97,6 +97,21 @@ class ExperimentConfig(BaseModel):
     extra: dict[str, Any] = Field(default_factory=dict)
 
 
+class ExecutionEnvironmentConfig(BaseModel):
+    environment_id: str
+    platform: str
+    raw_data_dir: str
+    processed_data_dir: str
+    manifests_dir: str
+    outputs_dir: str
+    temp_work_dir: str
+    min_free_disk_gb: float = Field(default=15.0, ge=1.0)
+    max_cpus: int = Field(default=4, ge=1)
+    max_ram_gb: float = Field(default=12.0, ge=1.0)
+    allow_cloud_upload: bool = False
+    notes: str = ""
+
+
 def _read_yaml(path: str | Path) -> dict[str, Any]:
     file_path = Path(path)
     if not file_path.exists():
@@ -126,3 +141,13 @@ def load_experiment_config(path: str | Path) -> ExperimentConfig:
     core = {k: v for k, v in raw.items() if k in known_keys}
     core["extra"] = extra
     return ExperimentConfig(**core)
+
+
+def load_environment_config(path: str | Path) -> ExecutionEnvironmentConfig:
+    """Load and validate an execution environment configuration file."""
+    return ExecutionEnvironmentConfig(**_read_yaml(path))
+
+
+def load_yaml_dict(path: str | Path) -> dict[str, Any]:
+    """Load an arbitrary YAML dictionary cleanly."""
+    return _read_yaml(path)

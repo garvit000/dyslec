@@ -1,0 +1,26 @@
+dataset_id: "ds003126"
+dataset_version: "1.4.0"
+raw_bids_dir: "data/raw/ds003126"
+derivatives_dir: "data/processed/ds003126/fmriprep"
+qc_output_dir: "outputs/preprocessing/ds003126"
+participant_manifest_path: "data/manifests/ds003126_participant_manifest.csv"
+participant_eligibility_path: "data/manifests/ds003126_participant_eligibility.csv"
+run_eligibility_path: "data/manifests/ds003126_run_eligibility.csv"
+primary_groups:
+  - "DL"
+  - "TD"
+exploratory_groups:
+  - "SpD"
+qc_thresholds:
+  max_mean_fd_mm: 0.5
+  max_fd_outliers_pct: 25.0
+  min_valid_bold_runs: 1
+  require_events_tsv: true
+fmriprep:
+  pinned_version: "24.1.1"
+  output_spaces:
+    - "MNI152NLin2009cAsym:res-2"
+  nthreads: 4
+  omp_nthreads: 2
+  mem_mb: 12000
+  fs_no_reconall_pilot: false

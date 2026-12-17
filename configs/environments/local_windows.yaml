@@ -1,0 +1,12 @@
+environment_id: "local_windows"
+platform: "windows_11_wsl2"
+raw_data_dir: "data/raw"
+processed_data_dir: "data/processed"
+manifests_dir: "data/manifests"
+outputs_dir: "outputs"
+temp_work_dir: "data/tmp_work"
+min_free_disk_gb: 15.0
+max_cpus: 4
+max_ram_gb: 12.0
+allow_cloud_upload: false
+notes: "Local Windows 11 host (15.70 GB RAM, 12 logical CPUs). Reserve >=15 GB free disk for Windows, WSL2 virtual disk, and Docker overhead."

@@ -1,0 +1,20 @@
+dataset_id: "etdd70"
+raw_data_dir: "data/raw/etdd70/data"
+labels_csv: "data/raw/etdd70/dyslexia_class_label.csv"
+processed_dir: "data/processed/etdd70"
+qc_output_dir: "outputs/preprocessing/etdd70"
+manifest_path: "data/manifests/etdd70_participant_manifest.csv"
+exclude_prefixes:
+  - "._"
+tasks:
+  - "T1_Syllables"
+  - "T4_Meaningful_Text"
+  - "T5_Pseudo_Text"
+qc_thresholds:
+  min_tasks_required: 3
+  max_raw_missing_gaze_pct: 50.0
+  min_fixation_duration_ms: 0.0
+  min_saccade_duration_ms: 0.0
+preserve_author_metrics: true
+remove_outliers: false # Do not arbitrarily remove outliers without scientific justification
+resume: true
