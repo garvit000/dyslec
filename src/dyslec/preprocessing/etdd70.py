@@ -66,11 +66,22 @@ class ETDD70Preprocessor(BasePreprocessor):
             missing_gaze_pct = (
                 float(df[gaze_cols].isna().any(axis=1).mean() * 100.0) if (gaze_cols and n_rows > 0) else 0.0
             )
+            # ETDD70 encodes blinks/tracking loss as 0.0 coordinates rather than NaN
+            zero_both_pct = 0.0
+            if len(gaze_cols) == 4 and n_rows > 0:
+                zero_both_mask = (
+                    (df["gaze_x_left"] == 0)
+                    & (df["gaze_y_left"] == 0)
+                    & (df["gaze_x_right"] == 0)
+                    & (df["gaze_y_right"] == 0)
+                )
+                zero_both_pct = float(zero_both_mask.mean() * 100.0)
             non_monotonic = int((df["time"].diff().dropna() <= 0).sum()) if "time" in df.columns else 0
             pupil_cols = [c for c in ("pupil_left", "pupil_right") if c in df.columns]
             neg_pupil = int((df[pupil_cols] < 0).any(axis=1).sum()) if pupil_cols else 0
             invalid_count = non_monotonic + neg_pupil
             extra["missing_gaze_pct"] = round(missing_gaze_pct, 4)
+            extra["zero_gaze_both_pct"] = round(zero_both_pct, 4)
             extra["non_monotonic_timestamps"] = non_monotonic
             extra["negative_pupil_rows"] = neg_pupil
         elif file_type in {"fixations", "saccades"}:

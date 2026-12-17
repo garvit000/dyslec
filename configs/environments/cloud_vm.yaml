@@ -1,0 +1,12 @@
+environment_id: "cloud_vm"
+platform: "linux_cloud_vm_docker"
+raw_data_dir: "/mnt/data/dyslec/data/raw"
+processed_data_dir: "/mnt/data/dyslec/data/processed"
+manifests_dir: "/mnt/data/dyslec/data/manifests"
+outputs_dir: "/mnt/data/dyslec/outputs"
+temp_work_dir: "/mnt/scratch/fmriprep_work"
+min_free_disk_gb: 30.0
+max_cpus: 8
+max_ram_gb: 32.0
+allow_cloud_upload: false # Do not upload data to cloud VM without explicit approval & licence check
+notes: "Dedicated Linux Cloud VM (e.g., 8 vCPU, 32 GB RAM, 120+ GB SSD) for containerised fMRIPrep execution."
