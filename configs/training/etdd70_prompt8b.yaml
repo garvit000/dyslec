@@ -1,0 +1,64 @@
+experiment_id: "etdd70_prompt8b"
+description: "Prompt 8B: Simple interpretable baselines, 7-combination task ablation, fold-local feature reduction, robustness/calibration/learning-curve analysis, and paired statistical evaluation."
+dataset_id: "etdd70"
+random_seed: 42
+n_jobs: 1
+
+paths:
+  features_dir: "data/processed/etdd70/features"
+  labels_file: "data/processed/etdd70/features/etdd70_labels.parquet"
+  qc_pupil_file: "data/processed/etdd70/features/etdd70_qc_pupil_separate.parquet"
+  prompt7a_run_dir: "outputs/experiments/etdd70_prompt7a/etdd70/etdd70_prompt7a_main"
+  outputs_dir: "outputs/experiments/etdd70_prompt8b"
+
+baselines:
+  A1_t4_core_4:
+    - "T4_mean_fix_dur_ms"
+    - "T4_reading_speed_aoi_per_sec"
+    - "T4_backward_sacc_prop"
+    - "T4_mean_sacc_ampl_px"
+  A2_t4_classic_8:
+    - "T4_mean_fix_dur_ms"
+    - "T4_n_fix_trial"
+    - "T4_dwell_time_trial_ms"
+    - "T4_reading_speed_aoi_per_sec"
+    - "T4_n_regress_trial"
+    - "T4_backward_sacc_prop"
+    - "T4_ratio_progress_regress"
+    - "T4_mean_sacc_ampl_px"
+  A3_3task_classic_24_suffixes:
+    - "mean_fix_dur_ms"
+    - "n_fix_trial"
+    - "dwell_time_trial_ms"
+    - "reading_speed_aoi_per_sec"
+    - "n_regress_trial"
+    - "backward_sacc_prop"
+    - "ratio_progress_regress"
+    - "mean_sacc_ampl_px"
+
+task_ablation:
+  candidate_models:
+    - "logistic_regression"
+    - "svm"
+    - "random_forest"
+    - "xgboost"
+    - "lightgbm"
+  randomized_n_iter: 24
+
+feature_reduction:
+  k_values: [5, 10, 15, 25]
+  selection_methods: ["f_classif", "mutual_info", "l1_logreg"]
+  downstream_models: ["logistic_regression", "svm", "random_forest"]
+  randomized_n_iter: 16
+
+robustness:
+  corr_thresholds: [null, 0.99, 0.98, 0.95, 0.90]
+  scalers: ["standard", "robust", "minmax", "none"]
+  imputers: ["median", "mean", "knn"]
+  mcar_stress_fraction: 0.05
+  learning_curve_train_sizes: [16, 24, 32, 40, 48, 56]
+  calibration_methods: ["none", "sigmoid", "isotonic"]
+
+statistics:
+  n_bootstrap: 2000
+  n_permutations: 5000
