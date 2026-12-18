@@ -24,3 +24,14 @@
 - Manually cross-checked extracted features for subjects `1003` and `1009` against source Parquet files with exact agreement.
 - Created `ETDD70_FEATURE_EXTRACTION_REPORT.md`, `FEATURE_DICTIONARY.md`, `FEATURE_LEAKAGE_AUDIT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
 - Stopped before model training or hyperparameter tuning; awaiting approval for **Prompt 7A**.
+
+---
+
+## 3. Prompt 7A Session Log (2026-12-18) — ETDD70 Model Training & Nested CV
+
+- Installed `pyarrow==25.0.1` and `nibabel==5.4.2` in active Python 3.10 environment and re-acquired/preprocessed/extracted the `70`-participant `ETDD70` feature tables locally (`35` dyslexic, `35` non-dyslexic).
+- Implemented `src/dyslec/experiments/{models,metrics,plotting,etdd70_runner}.py`, `configs/training/etdd70_prompt7a.yaml`, `scripts/train_etdd70.py`, and `tests/unit/test_etdd70_training.py`.
+- Executed `train_etdd70.py` locally (`415.15 s` / `6.92 min`, `10.536 MB` experiment artifacts, `13.35 GB` free disk remaining): `30 / 30` configurations + `E4` nested model selection completed with `0` failures (`3,025` candidate evaluations, `150` saved fold pipelines).
+- Primary `E4_combined_3task` (`99` features): `nested_model_selection` achieved `0.8345 ± 0.1517` outer balanced accuracy (`0.8759` pooled ROC-AUC); `logistic_regression` achieved `0.8762 ± 0.0877` (`0.9184` pooled ROC-AUC, `+0.0488` train-outer gap), outperforming tree ensembles (`0.7538–0.7948`, `+0.1623` to `+0.1967` gaps).
+- Created `ETDD70_MODEL_TRAINING_REPORT.md`, `NESTED_CV_VALIDATION_REPORT.md`, `MODEL_COMPARISON_REPORT.md`, `OVERFITTING_AND_LEAKAGE_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+- Stopped before SHAP analysis, label permutation testing, or final research claims; awaiting approval for **Prompt 8A**.
