@@ -1,0 +1,96 @@
+experiment_id: "etdd70_prompt7a"
+description: "Prompt 7A: ETDD70 participant-level nested CV (5x3), hyperparameter optimisation, and E4 inner-CV model selection."
+status: "active"
+dataset_id: "etdd70"
+random_seed: 42
+n_jobs_search: 2
+max_estimated_runtime_minutes: 30.0
+resume: true
+
+paths:
+  features_dir: "data/processed/etdd70/features"
+  labels_file: "data/processed/etdd70/features/etdd70_labels.parquet"
+  qc_pupil_file: "data/processed/etdd70/features/etdd70_qc_pupil_separate.parquet"
+  outputs_dir: "outputs/experiments"
+
+cohort_assertions:
+  expected_participants: 70
+  expected_positive_count: 35
+  expected_negative_count: 35
+  positive_class_label: "dyslexic"
+  positive_class_value: 1
+  forbidden_columns:
+    - "subject_id"
+    - "sid"
+    - "class_id"
+    - "stimfile"
+    - "trialid"
+    - "label"
+    - "original_label"
+    - "mapped_label"
+    - "aoi"
+    - "content"
+    - "eye"
+    - "eye_used"
+    - "task"
+
+feature_sets:
+  - key: "E1_T1_Syllables"
+    name: "T1_Syllables"
+    file: "etdd70_features_T1_Syllables.parquet"
+    expected_features: 33
+    role: "secondary"
+  - key: "E2_T4_Meaningful_Text"
+    name: "T4_Meaningful_Text"
+    file: "etdd70_features_T4_Meaningful_Text.parquet"
+    expected_features: 33
+    role: "secondary"
+  - key: "E3_T5_Pseudo_Text"
+    name: "T5_Pseudo_Text"
+    file: "etdd70_features_T5_Pseudo_Text.parquet"
+    expected_features: 33
+    role: "secondary"
+  - key: "E4_combined_3task"
+    name: "combined_3task"
+    file: "etdd70_features_combined_3task.parquet"
+    expected_features: 99
+    role: "primary"
+  - key: "E5_combined_with_contrasts"
+    name: "combined_with_contrasts"
+    file: "etdd70_features_combined_with_contrasts.parquet"
+    expected_features: 103
+    role: "secondary"
+
+models:
+  - "dummy"
+  - "logistic_regression"
+  - "svm"
+  - "random_forest"
+  - "xgboost"
+  - "lightgbm"
+
+model_selection:
+  enabled: true
+  primary_feature_set_key: "E4_combined_3task"
+  candidate_models:
+    - "logistic_regression"
+    - "svm"
+    - "random_forest"
+    - "xgboost"
+    - "lightgbm"
+
+cross_validation:
+  strategy: "nested_stratified_group_kfold"
+  outer_folds: 5
+  inner_folds: 3
+  group_column: "subject_id"
+  random_seed: 42
+
+optimisation:
+  primary_metric: "balanced_accuracy"
+  secondary_metrics:
+    - "f1"
+    - "roc_auc"
+    - "sensitivity"
+    - "specificity"
+  randomized_n_iter: 24
