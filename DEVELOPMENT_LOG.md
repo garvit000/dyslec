@@ -35,3 +35,17 @@
 - Primary `E4_combined_3task` (`99` features): `nested_model_selection` achieved `0.8345 ± 0.1517` outer balanced accuracy (`0.8759` pooled ROC-AUC); `logistic_regression` achieved `0.8762 ± 0.0877` (`0.9184` pooled ROC-AUC, `+0.0488` train-outer gap), outperforming tree ensembles (`0.7538–0.7948`, `+0.1623` to `+0.1967` gaps).
 - Created `ETDD70_MODEL_TRAINING_REPORT.md`, `NESTED_CV_VALIDATION_REPORT.md`, `MODEL_COMPARISON_REPORT.md`, `OVERFITTING_AND_LEAKAGE_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
 - Stopped before SHAP analysis, label permutation testing, or final research claims; awaiting approval for **Prompt 8A**.
+
+---
+
+## 4. Prompt 8B Session Log (2026-12-18) — Advanced Evaluation, Ablation, Feature Reduction & Robustness
+
+- Verified repository state: Prompt 7A outputs intact (`ced438a7efbd80ef`, `8d307d66bce9949c`, `9b88fd9af24a25ab`, `5a7aeb765c9ccaf9`); Prompt 8A (SHAP & label permutation) not yet executed.
+- Implemented `src/dyslec/experiments/prompt8b/{__init__,core,experiments_ab,experiment_c,experiment_d,stats_and_plots,runner}.py`, `configs/training/etdd70_prompt8b.yaml`, `scripts/run_etdd70_prompt8b.py`, and `tests/unit/test_etdd70_prompt8b.py`.
+- Executed Experiments A–D serially (`n_jobs=1`) on identical Prompt 7A outer splits (`outputs/experiments/etdd70_prompt8b/`, `1.446 MB` total new outputs, `17.38 GB` free disk remaining):
+  - **Exp A (Baselines):** `4`-feature `T4` core (`0.8581 ± 0.0854` fixed `C=1`) and `24`-feature 3-task classic (`0.8794 ± 0.0904` tuned LR) matched `99`-feature `E4` `LogisticRegression` (`0.8714` pooled bal acc, `p_mcnemar=1.000`).
+  - **Exp B (7-Way Task Ablation):** `T4`-containing combinations (`T4` `0.8470`, `T1+T4` `0.8544`, `T4+T5` `0.8526`, `T1+T4+T5` `0.8345` nested selection) outperformed `T4`-absent sets (`T1` `0.7990`, `T5` `0.8101`, `T1+T5` `0.7972`).
+  - **Exp C (In-Fold Feature Reduction):** Compact `K=5–15` sets (`f_classif k=5` `0.8619`, `l1_logreg k=15` `0.8637`) matched full `E4`, with stability rising from `Jaccard 0.250–0.579` (`K<=15`) to `0.631–0.717` (`K=25`).
+  - **Exp D (Robustness & Calibration):** `StandardScaler`/`MinMaxScaler` proved critical (`scaler=none` dropped LR to `0.7540`); `E4` `LogisticRegression` achieved best Brier (`0.1184`) without extra in-fold calibration (`0.1340–0.1358`).
+  - **Statistical Evaluation:** `E4` nested selection (`p_mcnemar_holm=0.0081`) and `E4` `LogisticRegression` (`p_mcnemar_holm=0.0012`) significantly outperformed `DummyClassifier`, while no ML-vs-ML or ablation comparison survived Holm–Bonferroni correction at `N=70`.
+- Created `ETDD70_BASELINE_COMPARISON_REPORT.md`, `ETDD70_TASK_ABLATION_REPORT.md`, `ETDD70_FEATURE_REDUCTION_REPORT.md`, `ETDD70_ROBUSTNESS_REPORT.md`, `ETDD70_STATISTICAL_EVALUATION_REPORT.md`, `ETDD70_PROMPT8B_FINAL_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
