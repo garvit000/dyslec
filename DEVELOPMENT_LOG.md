@@ -49,3 +49,15 @@
   - **Exp D (Robustness & Calibration):** `StandardScaler`/`MinMaxScaler` proved critical (`scaler=none` dropped LR to `0.7540`); `E4` `LogisticRegression` achieved best Brier (`0.1184`) without extra in-fold calibration (`0.1340–0.1358`).
   - **Statistical Evaluation:** `E4` nested selection (`p_mcnemar_holm=0.0081`) and `E4` `LogisticRegression` (`p_mcnemar_holm=0.0012`) significantly outperformed `DummyClassifier`, while no ML-vs-ML or ablation comparison survived Holm–Bonferroni correction at `N=70`.
 - Created `ETDD70_BASELINE_COMPARISON_REPORT.md`, `ETDD70_TASK_ABLATION_REPORT.md`, `ETDD70_FEATURE_REDUCTION_REPORT.md`, `ETDD70_ROBUSTNESS_REPORT.md`, `ETDD70_STATISTICAL_EVALUATION_REPORT.md`, `ETDD70_PROMPT8B_FINAL_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 5. Prompt 8A Session Log (2026-12-19) — SHAP Explainability, Stability & Label Permutation Pilot
+
+- Implemented `src/dyslec/experiments/prompt8a/{__init__,shap_eval,stability,permutation_test,runner}.py`, `configs/training/etdd70_prompt8a.yaml`, `scripts/run_etdd70_prompt8a.py`, and `tests/unit/test_etdd70_prompt8a.py`.
+- Executed Experiments A & B serially (`n_jobs=1`, `668.944 s`) on untouched Prompt 7A `E4` pipelines:
+  - **Exp A (SHAP):** `T4_Meaningful_Text` contributed largest mean normalized `|SHAP|` share (`0.3808 ± 0.1613` primary nested selection; `0.3889 ± 0.1501` fixed `LogisticRegression`). Top consistent contributors included `T4_reading_speed_aoi_per_sec`, `T4_backward_sacc_prop`, `T1_reading_speed_aoi_per_sec`, `T4_subline_mean_revisits`, and `T5_median_fix_dur_ms`.
+  - **Exp B (Stability & Held-Out Perm Imp):** Cross-fold Spearman stability `0.4318` (fixed LR) and `0.3572` (nested selection); SHAP vs held-out balanced-accuracy permutation drop agreement `ρ=0.6788` (fixed LR) and `ρ=0.5044` (nested selection); documented `7` collinear clusters (`|r| >= 0.90`).
+- Executed Experiment C (`20`-permutation pilot of full `5×3` nested model selection, `20/20` valid, `0` failed, `79,494.5 s` wall-clock including host sleep): null mean `0.4830 ± 0.0599` (max `0.6093`) vs observed `0.8345` (`0/20` ≥ observed, pilot `p=0.0476`; no significance claimed from `N=20` pilot; `1,000` serial permutations infeasible locally).
+- Verified Prompt 7A and Prompt 8B SHA-256 checksums unchanged (`1.188 MB` outputs, `14.48 GB` free disk remaining).
+- Created `ETDD70_EXPLAINABILITY_REPORT.md`, `ETDD70_FEATURE_IMPORTANCE_STABILITY.md`, `ETDD70_PERMUTATION_TEST_REPORT.md`, `ETDD70_PROMPT8A_VALIDATION_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
