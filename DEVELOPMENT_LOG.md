@@ -71,3 +71,14 @@
 - Reconciled `E4` `LogisticRegression` ROC-AUC (`0.938350 ± 0.080622` fold-mean vs. `0.918367` pooled OOF) as exact expected aggregation behavior across heterogeneous fold probability scales (Fold 4 `L1 C=0.1` compression).
 - Verified all Prompt 7A, 8A, and 8B output SHA-256 checksums unchanged and ran full `pytest -v` (`46 passed in 70.83s`; legacy `model/test_model.py` NOT RUN due to missing optional `tensorflow`).
 - Created `ETDD70_FINAL_RESEARCH_RESULTS.md`, `ETDD70_PROMPT8C_FINAL_AUDIT.md`, `ETDD70_PUBLICATION_READINESS_CHECKLIST.md`, `DYSLEC_PROJECT_HEALTH_AND_ARCHITECTURE_AUDIT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 7. Prompt 9A Session Log (2026-12-19) — ds003126 MRI Verification, Backend Audit & HPC/Cloud Plan
+
+- Audited repository state (`e85f229`), verified all Prompt 7A/8A/8B/8C commits and SHA-256 digests intact, and froze ETDD70.
+- Verified local environment (`11.78 GB` free disk, `Docker 28.4.0` / `WSL2` access denied locally, `fmriprep`/`freesurfer`/`fsl`/`ants`/`nilearn`/`pybids`/`dipy` absent) and recorded `data/raw/ds003126/` as absent in the local clone (`NOT RUN` for local file-level BIDS/checksum checks; historical `v1.4.0` records preserved separately from verified local facts).
+- Hardened `StorageManager.get_free_disk_gb` (handles nonexistent scratch paths) and `select_eligible_participants` (`modality="smri"|"task_fmri"`), plus added `tests/unit/test_ds003126_readiness.py` (`beca358`).
+- Verified full regression suite (`48 passed`) with zero ETDD70 changes.
+- Created `DS003126_DATASET_AUDIT.md`, `DS003126_ENVIRONMENT_READINESS.md`, `DS003126_PREPROCESSING_PLAN.md`, `DS003126_FEATURE_EXTRACTION_PLAN.md`, `DS003126_EXPERIMENTAL_DESIGN.md`, `DYSLEC_MRI_BACKEND_INTEGRATION_AUDIT.md`, `DS003126_PROMPT9A_VALIDATION_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+- Stopped before downloading `ds003126`, running `fMRIPrep`, or extracting MRI features; awaiting approval for Prompt 9B on HPC/cloud.

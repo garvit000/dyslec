@@ -8,11 +8,9 @@
 
 ## 1. Three-Track Status Summary
 
-- **Track A (`ETDD70` Complementary Child Eye-Tracking):** **ALL STAGES THROUGH PROMPT 8C COMPLETE & AUDITED.**
-  - **Prompt 7A:** `E4` nested model selection `0.8345 ± 0.1517` Bal. Acc (`0.8286` pooled, `0.9050` fold-mean ROC-AUC); `E4` fixed `LogisticRegression` `0.8762 ± 0.0877` (`0.9384` fold-mean / `0.9184` pooled ROC-AUC).
-  - **Prompt 8B:** Simple baselines (`0.827–0.879`), `7`-way task ablation (`T4` primary driver), fold-local feature reduction, robustness/calibration, `2,000`-resample bootstrap CIs & Holm–Bonferroni tests (`p=0.0081` vs. dummy).
-  - **Prompt 8A:** Held-out SHAP (`T4` share `38.1–38.9%`), `30`-repeat permutation importance & stability, `20`-permutation full nested pilot (`0/20` ≥ `0.8345`, null mean `0.4830 ± 0.0599`, pilot `p=0.0476`; `1,000` perms deferred to HPC/cloud).
-  - **Prompt 8C:** Full architecture, dependency (`pyarrow>=14.0` added to `pyproject.toml`), artifact immutability, ROC-AUC reconciliation, and `46 / 46` regression test audit **PASSED**.
-- **Track B (`ds003126` Primary Child Neuroimaging):** **Awaiting HPC / Cloud Environment.** Portable Docker/Apptainer pilot (`sub-047EPKL011005`) and batch runners verified ready (`dry_run` tested). No Docker or FreeSurfer installed locally.
+- **Track A (`ETDD70` Complementary Child Eye-Tracking):** **FROZEN & VALIDATED (Prompts 7A, 8A, 8B, 8C Complete).** `E4` nested model selection `0.8345 ± 0.1517` Bal. Acc (`0.8286` pooled, `0.9050` fold-mean ROC-AUC); fixed `E4` `LogisticRegression` `0.8762 ± 0.0877`; `T4` primary contributor (`38.1–38.9%` SHAP share); `20`-perm pilot `p=0.0476` (confirmatory `1,000` perms deferred to HPC/cloud).
+- **Track B (`ds003126` Primary Child Neuroimaging):** **Prompt 9A Verification, Backend Audit & Execution Planning COMPLETE; Awaiting Approved HPC / Cloud Environment for Prompt 9B Pilot.**
+  - Local clone lacks `data/raw/ds003126/`, `FreeSurfer`, `fMRIPrep`, and sufficient disk (`11.78 GB` free).
+  - Backend runners (`fmriprep_runner.py`, `StorageManager`, `ds003126.py`), preprocessing/feature/experimental designs, and multimodal independence audit (`0` participant correspondence with `ETDD70`) are verified and tested (`48 / 48` tests pass).
 - **Track C (`taran_2024` Resting-State Connectivity):** **BLOCKED_PENDING_PERMISSION.** Guarded stub preserved.
 - **Legacy `model/` (`Confused-EEG`):** Preserved untouched.
