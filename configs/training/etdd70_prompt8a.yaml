@@ -1,0 +1,34 @@
+experiment_id: "etdd70_prompt8a"
+description: "Prompt 8A: ETDD70 SHAP explainability, cross-fold feature stability & held-out permutation importance, and participant-level label permutation test."
+dataset_id: "etdd70"
+random_seed: 42
+n_jobs: 1
+
+paths:
+  features_dir: "data/processed/etdd70/features"
+  labels_file: "data/processed/etdd70/features/etdd70_labels.parquet"
+  qc_pupil_file: "data/processed/etdd70/features/etdd70_qc_pupil_separate.parquet"
+  prompt7a_run_dir: "outputs/experiments/etdd70_prompt7a/etdd70/etdd70_prompt7a_main"
+  prompt8b_dir: "outputs/experiments/etdd70_prompt8b"
+  outputs_dir: "outputs/experiments/etdd70_prompt8a"
+
+shap:
+  top_k_display: 15
+
+stability:
+  permutation_repeats: 30
+  top_k_values: [10, 15, 20]
+  collinearity_cluster_threshold: 0.90
+
+label_permutation:
+  pilot_permutations: 20
+  target_permutations: 1000
+  candidate_models:
+    - "logistic_regression"
+    - "svm"
+    - "random_forest"
+    - "xgboost"
+    - "lightgbm"
+  randomized_n_iter: 24
+  min_train_class_count: 3
+  min_test_class_count: 1
