@@ -43,7 +43,10 @@ class StorageManager:
 
     def get_free_disk_gb(self, path: str | Path = ".") -> float:
         """Return available disk space in GiB for the volume containing path."""
-        usage = shutil.disk_usage(Path(path))
+        target = Path(path).resolve()
+        while not target.exists() and target != target.parent:
+            target = target.parent
+        usage = shutil.disk_usage(target)
         return usage.free / (1024**3)
 
     def ensure_disk_reserve(self, path: str | Path = ".", required_gb: float | None = None) -> float:

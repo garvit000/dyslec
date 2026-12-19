@@ -125,12 +125,20 @@ def select_eligible_participants(
     eligibility_csv: str | Path,
     include_exploratory_spd: bool = False,
     limit: int | None = None,
+    modality: Literal["smri", "task_fmri"] = "smri",
 ) -> list[str]:
     """Select eligible participants from ds003126_participant_eligibility.csv."""
     df = pd.read_csv(eligibility_csv)
-    mask = df["eligible_primary_smri"].fillna(False).astype(bool)
-    if include_exploratory_spd and "eligible_exploratory_spd_smri" in df.columns:
-        mask = mask | df["eligible_exploratory_spd_smri"].fillna(False).astype(bool)
+    if modality == "task_fmri":
+        pri_col, spd_col = "eligible_primary_task_fmri", "eligible_exploratory_spd_task_fmri"
+    elif modality == "smri":
+        pri_col, spd_col = "eligible_primary_smri", "eligible_exploratory_spd_smri"
+    else:
+        raise ValueError(f"Unsupported modality '{modality}'. Expected 'smri' or 'task_fmri'.")
+
+    mask = df[pri_col].fillna(False).astype(bool)
+    if include_exploratory_spd and spd_col in df.columns:
+        mask = mask | df[spd_col].fillna(False).astype(bool)
     subjects = df.loc[mask, "subject_id"].astype(str).tolist()
     return subjects[:limit] if limit is not None else subjects
 
