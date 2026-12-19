@@ -61,3 +61,13 @@
 - Executed Experiment C (`20`-permutation pilot of full `5×3` nested model selection, `20/20` valid, `0` failed, `79,494.5 s` wall-clock including host sleep): null mean `0.4830 ± 0.0599` (max `0.6093`) vs observed `0.8345` (`0/20` ≥ observed, pilot `p=0.0476`; no significance claimed from `N=20` pilot; `1,000` serial permutations infeasible locally).
 - Verified Prompt 7A and Prompt 8B SHA-256 checksums unchanged (`1.188 MB` outputs, `14.48 GB` free disk remaining).
 - Created `ETDD70_EXPLAINABILITY_REPORT.md`, `ETDD70_FEATURE_IMPORTANCE_STABILITY.md`, `ETDD70_PERMUTATION_TEST_REPORT.md`, `ETDD70_PROMPT8A_VALIDATION_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 6. Prompt 8C Session Log (2026-12-19) — Project-Wide System Audit & Publication Readiness
+
+- Completed full preservation-first audit across `src/dyslec/` (`35` modules, `0` circular imports), `configs/`, `scripts/` (`58` Python files `py_compile` OK), `data/`, and `outputs/`.
+- Fixed missing core dependency `"pyarrow>=14.0"` in `pyproject.toml` (`f03db67`) and added `tests/unit/test_project_health_audit.py` (`6b6a3e3`).
+- Reconciled `E4` `LogisticRegression` ROC-AUC (`0.938350 ± 0.080622` fold-mean vs. `0.918367` pooled OOF) as exact expected aggregation behavior across heterogeneous fold probability scales (Fold 4 `L1 C=0.1` compression).
+- Verified all Prompt 7A, 8A, and 8B output SHA-256 checksums unchanged and ran full `pytest -v` (`46 passed in 70.83s`; legacy `model/test_model.py` NOT RUN due to missing optional `tensorflow`).
+- Created `ETDD70_FINAL_RESEARCH_RESULTS.md`, `ETDD70_PROMPT8C_FINAL_AUDIT.md`, `ETDD70_PUBLICATION_READINESS_CHECKLIST.md`, `DYSLEC_PROJECT_HEALTH_AND_ARCHITECTURE_AUDIT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
