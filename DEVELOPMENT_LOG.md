@@ -82,3 +82,14 @@
 - Verified full regression suite (`48 passed`) with zero ETDD70 changes.
 - Created `DS003126_DATASET_AUDIT.md`, `DS003126_ENVIRONMENT_READINESS.md`, `DS003126_PREPROCESSING_PLAN.md`, `DS003126_FEATURE_EXTRACTION_PLAN.md`, `DS003126_EXPERIMENTAL_DESIGN.md`, `DYSLEC_MRI_BACKEND_INTEGRATION_AUDIT.md`, `DS003126_PROMPT9A_VALIDATION_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
 - Stopped before downloading `ds003126`, running `fMRIPrep`, or extracting MRI features; awaiting approval for Prompt 9B on HPC/cloud.
+
+---
+
+## 8. Prompt 9B Session Log (2026-12-20) — Google Colab Workspace, Gated Acquisition & Container Feasibility Audit
+
+- Verified Prompt 8C (`f03db67`, `6b6a3e3`, `e85f229`) and Prompt 9A (`beca358`, `1823ced`) commits intact and confirmed all ETDD70 output SHA-256 checksums unchanged (`7A_results=ced438a7efbd80ef`, `7A_splits=8d307d66bce9949c`, `8A_perm=b2e4bc3aa3f12d1e`, `8A_shap=f45d2b93e810d3c3`, `8B_boot=1299b647716258a8`, `8B_paired=73db5abbd389fb92`).
+- Implemented `src/dyslec/preprocessing/colab_mri.py` (runtime/Drive/local storage budget assessment, dataset discovery, SHA-256 manifest verification, dynamic recount + 6 missing-events BOLD runs audit, non-privileged `Docker`/`Apptainer`/`Singularity` container feasibility gate, redacted FreeSurfer license validation, deterministic pilot selection, and post-run derivative/confounds/checksum validation).
+- Updated `scripts/acquire_ds003126.py` with explicit `confirm_download=False` safety gate (`CONFIRM_DATASET_DOWNLOAD`) and Colab path flags, plus optional path overrides in `scripts/audit_ds003126_cohort.py`.
+- Created 15-section reproducible notebook `notebooks/mri/DS003126_Colab_Environment_and_Preprocessing_Pilot.ipynb` (`19a4e0d`) and added `tests/unit/test_colab_mri_pilot.py` (`54 passed in 68.19s` across full `pytest -q`).
+- Local runtime & container probe recorded `11.62 GB` free disk, `7.70 GB` RAM, `Docker 28.4.0` daemon inaccessible (`BLOCKED`), `apptainer`/`singularity`/`fmriprep`/`bids-validator` unavailable, and raw `ds003126` absent locally (`NOT RUN` for live Colab execution and `fMRIPrep` pilot).
+- Created `DS003126_COLAB_ENVIRONMENT_REPORT.md`, `DS003126_COLAB_DATASET_VERIFICATION_REPORT.md`, `DS003126_COLAB_BIDS_VALIDATION_REPORT.md`, `DS003126_COLAB_CONTAINER_READINESS_REPORT.md`, `DS003126_COLAB_PILOT_REPORT.md`, `DS003126_COLAB_EXECUTION_GUIDE.md`, `DS003126_PROMPT9B_VALIDATION_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
