@@ -1,0 +1,12 @@
+environment_id: "kaggle"
+platform: "kaggle_notebooks"
+raw_data_dir: "/kaggle/tmp/dyslec/raw"
+processed_data_dir: "/kaggle/working/dyslec/processed"
+manifests_dir: "/kaggle/working/dyslec/manifests"
+outputs_dir: "/kaggle/working/dyslec/outputs"
+temp_work_dir: "/kaggle/tmp/dyslec/work"
+min_free_disk_gb: 15.0
+max_cpus: 4
+max_ram_gb: 29.0
+allow_cloud_upload: false # Preserve dataset privacy/licence; private notebook outputs only (<=20 GB working cap)
+notes: "Kaggle zero-budget primary workspace: ephemeral raw/scratch in /kaggle/tmp (~12h limit), validated manifests/derivatives/features in /kaggle/working (20 GB output cap). Nested Docker/Apptainer unavailable on standard Kaggle kernels; use NSG or Apptainer HPC for full fMRIPrep if blocked."
