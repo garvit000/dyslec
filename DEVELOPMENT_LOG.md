@@ -112,3 +112,13 @@
 - Implemented `configs/environments/kaggle.yaml`, `src/dyslec/preprocessing/kaggle_mri.py` (`run_kaggle_runtime_diagnostics`, `assess_kaggle_storage_budget`, `verify_openneuro_confirmation_gate`, `ResumableCohortBatchManager`), `4` modular Kaggle notebooks (`notebooks/mri/Kaggle_Runtime_Diagnostics.ipynb`, `DS003126_Kaggle_Real_Data_Pilot.ipynb`, `DS003126_Kaggle_Batch_Processing.ipynb`, `DS003126_Kaggle_Feature_Extraction.ipynb`), and `tests/unit/test_kaggle_mri_pipeline.py` (`60dc907`).
 - Verified full regression suite **`61 passed in 81.24s`** (`0` failures, `0` skipped) and ETDD70 SHA-256 digests unchanged (`ced438a7efbd80ef`, `8d307d66bce9949c`, `b2e4bc3aa3f12d1e`, `f45d2b93e810d3c3`, `1299b647716258a8`, `73db5abbd389fb92`).
 - Created `DS003126_KAGGLE_RUNTIME_FEASIBILITY.md`, `DS003126_CLOUD_STORAGE_STRATEGY.md`, `DS003126_FMRIPREP_COMPATIBILITY_REPORT.md`, `DS003126_REAL_DATA_PILOT_PLAN.md`, `DS003126_BATCH_RECOVERY_DESIGN.md`, `DS003126_ZERO_BUDGET_EXECUTION_PLAN.md`, `DS003126_UPDATED_EXECUTION_BLOCKERS.md`, `DS003126_REVISED_PROMPT9C_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 11. Prompt 9E Session Log (2026-12-20) — Antigravity-Only Execution Controller & MRI Pipeline Bridge
+
+- Audited live environment (`antigravity_controller.py doctor`): GitHub `git.EXE` (`VERIFIED_AND_WORKING`, ahead of `origin/main`), `requests 2.33.1` & `nibabel 5.4.2` present, `gh` / `kaggle` CLI / `nilearn` / `pybids` absent, Kaggle/NSG credentials unconfigured (`AUTHENTICATION_REQUIRED`), local Docker daemon inaccessible (`BLOCKED`, `12.07 GB` free disk), ETDD70 SHA-256 digests intact (`match=True`).
+- Implemented `src/dyslec/automation/` (`AntigravityExecutionController`, `GitHubSyncClient`, `KaggleAPIClient` CLI+REST, `NSGRestClient` CIPRES REST+XML) and `scripts/antigravity_controller.py` (`doctor`, `verify-etdd70`, `push-github`).
+- Implemented BOLD-to-ROI masking (`extract_masked_roi_timeseries`) and `S2` GM probability fallback (`extract_volumetric_gm_roi_summaries`) in `src/dyslec/features/mri_roi_masker.py`, wired cleanly into `TaskFMRIFeatureExtractor` and `mri_schemas.py` (`smri_gmprob_`).
+- Added integration/mocked lifecycle tests (`tests/unit/test_prompt9e_automation_and_masker.py`); full suite **`64 passed in 71.28s`** (`0` failures, `0` skipped) and `compileall` exit `0`.
+- Created `PROMPT_9E_EXECUTION_REPORT.md`, `ANTIGRAVITY_EXECUTION_CONTROLLER.md`, `EXTERNAL_SERVICE_INTEGRATION_REPORT.md`, `MRI_PIPELINE_READINESS.md`, `AUTOMATION_AND_AUTHENTICATION_STATUS.md`, `NEXT_EXECUTION_PLAN.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
