@@ -93,3 +93,12 @@
 - Created 15-section reproducible notebook `notebooks/mri/DS003126_Colab_Environment_and_Preprocessing_Pilot.ipynb` (`19a4e0d`) and added `tests/unit/test_colab_mri_pilot.py` (`54 passed in 68.19s` across full `pytest -q`).
 - Local runtime & container probe recorded `11.62 GB` free disk, `7.70 GB` RAM, `Docker 28.4.0` daemon inaccessible (`BLOCKED`), `apptainer`/`singularity`/`fmriprep`/`bids-validator` unavailable, and raw `ds003126` absent locally (`NOT RUN` for live Colab execution and `fMRIPrep` pilot).
 - Created `DS003126_COLAB_ENVIRONMENT_REPORT.md`, `DS003126_COLAB_DATASET_VERIFICATION_REPORT.md`, `DS003126_COLAB_BIDS_VALIDATION_REPORT.md`, `DS003126_COLAB_CONTAINER_READINESS_REPORT.md`, `DS003126_COLAB_PILOT_REPORT.md`, `DS003126_COLAB_EXECUTION_GUIDE.md`, `DS003126_PROMPT9B_VALIDATION_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 9. Prompt 9C Session Log (2026-12-20) — Offline MRI Pipeline Implementation & Synthetic Validation
+
+- Implemented `src/dyslec/preprocessing/mri_qc.py` (`MRIQualityController`), `src/dyslec/features/mri_schemas.py` (`validate_mri_feature_table`, `combine_smri_and_fmri_tables`, `SYNTHETIC_PROVENANCE_TAG` isolation), `src/dyslec/features/mri_structural.py` (`StructuralMRIFeatureExtractor` + fold-local `ETIVResidualizer`), `src/dyslec/features/mri_task_fmri.py` (`TaskFMRIFeatureExtractor` + events/confounds/design/contrast/fixed-effects pooling), and `src/dyslec/experiments/mri_interface.py` (`MRIMLExperimentInterface` rejecting `SYNTHETIC_TEST_ONLY` by default via `SyntheticDataGuardError`).
+- Added deterministic `SYNTHETIC_TEST_ONLY` software fixtures (`tests/fixtures/synthetic_mri.py`, seed `90210`) and comprehensive unit/integration checks (`tests/unit/test_mri_offline_pipeline.py`) committed in `c2553a5`.
+- Verified `python -m compileall -q src scripts tests` exit `0`, full regression suite **`57 passed in 95.43s`** (`0` failures, `0` skipped), and ETDD70 SHA-256 digests unchanged (`7A_results=ced438a7efbd80ef`, `7A_splits=8d307d66bce9949c`, `8A_perm=b2e4bc3aa3f12d1e`, `8A_shap=f45d2b93e810d3c3`, `8B_boot=1299b647716258a8`, `8B_paired=73db5abbd389fb92`).
+- Created `DS003126_PROMPT9C_OFFLINE_IMPLEMENTATION_REPORT.md`, `DS003126_STRUCTURAL_FEATURE_PIPELINE.md`, `DS003126_TASK_FMRI_PIPELINE.md`, `DS003126_MRI_QC_FRAMEWORK.md`, `DS003126_MRI_FEATURE_SCHEMA.md`, `DS003126_SYNTHETIC_VALIDATION_REPORT.md`, `DS003126_MRI_REMAINING_BLOCKERS.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`. No real MRI data processed and no MRI scientific results generated.
