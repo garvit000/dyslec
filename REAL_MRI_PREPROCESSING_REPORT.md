@@ -1,4 +1,4 @@
-# Real MRI Preprocessing Report (`ds003126` v1.4.0 — Prompts 10–10B)
+# Real MRI Preprocessing Report (`ds003126` v1.4.0 — Prompts 10–10C)
 
 **Updated:** 2026-12-20 | **Derivatives Ledger:** [REAL_MRI_DERIVATIVES_MANIFEST.csv](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/REAL_MRI_DERIVATIVES_MANIFEST.csv)
 
@@ -9,7 +9,7 @@
 | Pipeline Stage | Status | Exact Explanation |
 | :--- | :---: | :--- |
 | **Brainlife `app-fmriprep` App & Container Audit (`5c61c69f14027a01b14adcb3`)** | **`VERIFIED`** | Live API + `brainlife/app-fmriprep/master/main` verified: `docker://nipreps/fmriprep:24.1.1` on `quartz @ IU` / `slurm147` (`ppn=16`, `walltime=9h`, `vmem=28gb`, `72.13%` service success rate); legacy FreeSurfer `58c56d92e13a50849b258801` is deprecated by `5fe1056057aacd480f2f8e48` (`Freesurfer 7.1.1`). |
-| **Anatomical & Functional Preprocessing (`T1w` + `BOLD` via Brainlife/HPC)** | **`NOT_EXECUTED`** (`BLOCKED`) | Cannot submit real `ds003126` jobs without `bl` CLI login (`~/.config/brainlife.io/.jwt` / `BRAINLIFE_JWT`), verified academic compute quota, and explicit external upload/submit approvals. **0 participants processed; 0 derivatives generated.** |
+| **Anatomical & Functional Preprocessing (`T1w` + `BOLD` via Brainlife Pilot)** | **`NOT_EXECUTED`** (`BLOCKED`) | Held cleanly at Prompt 10C gate (`MRI_PROCESSING_LOGS/prompt10c_execution.jsonl`): `bl` CLI absent, JWT absent, account eligibility unverified, and explicit `confirm_external_upload` / `confirm_job_submit` flags false. **0 participants processed; 0 derivatives generated.** |
 
 ---
 

@@ -1,19 +1,19 @@
-# Real MRI Acquisition Report (`ds003126` v1.4.0 — Prompts 10–10B)
+# Real MRI Acquisition Report (`ds003126` v1.4.0 — Prompts 10–10C)
 
 **Research Title:** *Advancing Early Detection of Dyslexia by Leveraging AI and Neuroimaging for Enhanced Diagnosis*  
-**Updated:** 2026-12-20 | **Execution Scripts:** [run_prompt10_pipeline.py](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/scripts/run_prompt10_pipeline.py), [prompt10b_mri.py](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/src/dyslec/preprocessing/prompt10b_mri.py) | **Audit Logs:** `MRI_PROCESSING_LOGS/`
+**Updated:** 2026-12-20 | **Execution Scripts:** [run_prompt10_pipeline.py](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/scripts/run_prompt10_pipeline.py), [run_prompt10c_pilot.py](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/scripts/run_prompt10c_pilot.py) | **Audit Logs:** `MRI_PROCESSING_LOGS/`
 
 ---
 
-## 1. Live Infrastructure & OpenNeuro Verification (Updated Prompt 10B)
+## 1. Live Infrastructure & OpenNeuro Verification (Updated Prompt 10C)
 
 | Stage / Item | Status | Verified Facts Recorded on `2026-12-20` |
 | :--- | :---: | :--- |
-| **GitHub Synchronization (`origin/main`)** | **`EXECUTED`** | Synchronized local `main` (`7f264b5`) to `origin/main` via `HTTP/1.1` push (`ahead=0, behind=0`). |
-| **Brainlife Auth & Remote Compute (`app-fmriprep`)** | **`BLOCKED`** | Live Brainlife Warehouse confirmed `5c61c69f14027a01b14adcb3` (`fMRIPrep - Volume Output`, `nipreps/fmriprep:24.1.1`) and `5fe1056057aacd480f2f8e48` (`Freesurfer 7.1.1`), but `bl` CLI and `~/.config/brainlife.io/.jwt` / `BRAINLIFE_JWT` are absent (`AUTHENTICATION_REQUIRED`). |
-| **Kaggle & NSG-R Auth / Local Container Runtime** | **`BLOCKED`** | `kaggle` & `nsg` credentials unconfigured (`AUTHENTICATION_REQUIRED`); local Docker daemon inaccessible / `Apptainer`/`FreeSurfer`/`ANTs`/`nilearn` absent. |
-| **Live OpenNeuro `ds003126` Metadata & File-Tree Revalidation** | **`VERIFIED`** | Re-verified in Prompt 10B (`prompt10b_execution.jsonl`): CRN GraphQL + `dataset_description.json` + `participants.tsv` + `task-read_bold.json` + all `58` subject trees (`MRI_PARTICIPANT_MANIFEST.csv`). |
-| **Bulk / Pilot `.nii.gz` File Download & External Upload** | **`NOT_EXECUTED`** | Intentionally paused via `confirm_external_upload=False` because Brainlife authentication (`bl login`) and explicit upload approval are missing. **0 files transferred.** |
+| **GitHub Synchronization (`origin/main`)** | **`EXECUTED`** | Synchronized local history through `7f264b5` to `origin/main` via `HTTP/1.1` push; `b52c2d4` and Prompt 10C work verified locally on `main`. |
+| **Brainlife Auth, Quota & Compute (`app-fmriprep`)** | **`BLOCKED`** | Live app `5c61c69f14027a01b14adcb3` (`nipreps/fmriprep:24.1.1`) verified active, but `bl` CLI is not installed (`npm` present), JWT is absent, and authenticated account eligibility returned `AUTHENTICATION_REQUIRED`. |
+| **Storage & Transfer Headroom** | **`VERIFIED`** | Local disk free space confirmed at **`12.79 GB`** (`storage_ok=True`) vs `68.36 MB` (`11` files) for pilot `sub-047EPKL011005`. |
+| **Live OpenNeuro `ds003126` Metadata & File-Tree Revalidation** | **`VERIFIED`** | Re-verified in Prompt 10C (`prompt10c_execution.jsonl`): CRN GraphQL + `dataset_description.json` + `participants.tsv` + `task-read_bold.json` + all `58` subject trees (`MRI_PARTICIPANT_MANIFEST.csv`). |
+| **Bulk / Pilot `.nii.gz` File Download & External Upload** | **`NOT_EXECUTED`** | Held cleanly at `confirm_external_upload=False` (and `confirm_job_submit=False`) awaiting Brainlife login and explicit user confirmation. **0 files transferred.** |
 
 ---
 

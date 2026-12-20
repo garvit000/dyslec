@@ -162,3 +162,12 @@
 - Inspected live Brainlife apps and `brainlife/app-fmriprep` entrypoint: verified `5c61c69f14027a01b14adcb3` (`fMRIPrep - Volume Output`, `nipreps/fmriprep:24.1.1` on `quartz @ IU`/`slurm147`), caught legacy `58c56d92e13a50849b258801` deprecation in favor of `5fe1056057aacd480f2f8e48` (`Freesurfer 7.1.1`), and implemented `BrainlifeClient.build_fmriprep_job_config()` enforcing `aroma=False`.
 - Implemented `src/dyslec/preprocessing/prompt10b_mri.py` (`run_prompt10b_readiness_and_pilot_gate`) and `tests/unit/test_prompt10b_brainlife.py`; ran live readiness probe generating `MRI_PROCESSING_LOGS/prompt10b_execution.jsonl`, refreshing `MRI_PARTICIPANT_MANIFEST.csv`, and recording `derivatives_generated=False` / `status=BLOCKED` in `REAL_MRI_DERIVATIVES_MANIFEST.csv`.
 - Created `PROMPT_10B_FINAL_EXECUTION_REPORT.md` and updated `REAL_MRI_ACQUISITION_REPORT.md`, `REAL_MRI_PREPROCESSING_REPORT.md`, `REAL_MRI_QC_REPORT.md`, `REAL_MRI_PILOT_SUMMARY.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 16. Prompt 10C Session Log (2026-12-20) — Brainlife Account Eligibility Check & Pilot Execution Gate
+
+- Verified `b52c2d4` on `main` and all `6` frozen `ETDD70` SHA-256 digests (`match=True`).
+- Extended `BrainlifeClient` (`inspect_account_eligibility()`, `run_bl_cli()`) and built `src/dyslec/preprocessing/prompt10c_mri.py` + `scripts/run_prompt10c_pilot.py` + `tests/unit/test_prompt10c_pilot.py`.
+- Ran `scripts/run_prompt10c_pilot.py`: re-verified `sub-047EPKL011005` (`11` files, `68.36 MB`), `12.79 GB` free local storage (`storage_ok=True`), `app-fmriprep` (`5c61c69f14027a01b14adcb3`, `aroma=False`), and preserved QC thresholds (`mean FD <= 0.5 mm`, outliers `<= 25%`); stopped safely at `BLOCKED` (`MRI_PROCESSING_LOGS/prompt10c_execution.jsonl`) because `bl` CLI, Brainlife JWT, account eligibility, `--project-id`, and explicit upload/job authorizations are not yet provided.
+- Created `PROMPT_10C_PILOT_EXECUTION_REPORT.md` and updated `REAL_MRI_ACQUISITION_REPORT.md`, `REAL_MRI_PREPROCESSING_REPORT.md`, `REAL_MRI_QC_REPORT.md`, `REAL_MRI_PILOT_SUMMARY.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.

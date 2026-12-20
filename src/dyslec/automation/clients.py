@@ -570,3 +570,62 @@ class BrainlifeClient:
         resp.raise_for_status()
         return resp.json().get("apps", [])
 
+    def inspect_account_eligibility(self, jwt_path: str | Path | None = None) -> dict[str, Any]:
+        """Check authenticated Brainlife user profile, projects, and academic resource eligibility."""
+        jwt = self._load_jwt(jwt_path)
+        bl_cli = shutil.which("bl")
+        if jwt is None:
+            return {
+                "eligible": False,
+                "status": "AUTHENTICATION_REQUIRED",
+                "bl_cli_installed": bl_cli is not None,
+                "projects_count": 0,
+                "resources_accessible": [],
+                "reason": "Missing Brainlife JWT (~/.config/brainlife.io/.jwt or BRAINLIFE_JWT).",
+            }
+
+        headers = {"Authorization": f"Bearer {jwt}"}
+        user_resp = requests.get(f"{self.BASE_URL}/auth/user", headers=headers, timeout=self.timeout_sec)
+        if user_resp.status_code != 200:
+            return {
+                "eligible": False,
+                "status": "AUTHENTICATION_REQUIRED",
+                "bl_cli_installed": bl_cli is not None,
+                "http_status": user_resp.status_code,
+                "projects_count": 0,
+                "resources_accessible": [],
+                "reason": "Brainlife JWT rejected by /auth/user.",
+            }
+        user = user_resp.json()
+        proj_resp = requests.get(f"{self.BASE_URL}/warehouse/project", headers=headers, timeout=self.timeout_sec)
+        projects = proj_resp.json().get("projects", []) if proj_resp.status_code == 200 else []
+        res_resp = requests.get(f"{self.BASE_URL}/amaretti/resource", headers=headers, timeout=self.timeout_sec)
+        resources = res_resp.json().get("resources", []) if res_resp.status_code == 200 else []
+        resource_names = [r.get("name") for r in resources if isinstance(r, dict) and r.get("name")]
+        return {
+            "eligible": bool(user.get("username")) and len(resource_names) > 0,
+            "status": "VERIFIED" if user.get("username") and resource_names else "BLOCKED",
+            "bl_cli_installed": bl_cli is not None,
+            "username": user.get("username"),
+            "projects_count": len(projects),
+            "resources_accessible": resource_names,
+            "quota_note": "Brainlife/Amaretti free academic allocation verified via authenticated resource list."
+            if resource_names
+            else "No accessible Brainlife compute resources found for authenticated account.",
+        }
+
+    def run_bl_cli(self, args: list[str], timeout_sec: int = 300) -> subprocess.CompletedProcess[str]:
+        """Execute an authenticated Brainlife CLI command safely (no shell injection)."""
+        bl_cli = shutil.which("bl")
+        if not bl_cli:
+            raise FileNotFoundError("Brainlife CLI ('bl') is not installed. Run 'npm install -g brainlife'.")
+        if not self._load_jwt():
+            raise PermissionError("Brainlife authentication missing. Run 'bl login --ttl 7'.")
+        return subprocess.run(
+            [bl_cli, *args],
+            capture_output=True,
+            text=True,
+            timeout=timeout_sec,
+            check=False,
+        )
+
