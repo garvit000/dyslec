@@ -1,6 +1,7 @@
 """Participant-level feature extraction modules."""
 
 from dyslec.features.etdd70 import ETDD70FeatureExtractor
+from dyslec.features.mri_roi_masker import extract_masked_roi_timeseries, extract_volumetric_gm_roi_summaries
 from dyslec.features.mri_schemas import (
     COMBINED_METADATA_COLUMNS,
     FMRI_METADATA_COLUMNS,
@@ -44,6 +45,8 @@ __all__ = [
     "aggregate_valid_runs_fixed_effects",
     "build_validated_design_matrix",
     "combine_smri_and_fmri_tables",
+    "extract_masked_roi_timeseries",
+    "extract_volumetric_gm_roi_summaries",
     "fit_roi_glm_and_contrast",
     "parse_aparc_stats_file",
     "parse_aseg_stats_file",

@@ -58,6 +58,7 @@ FEATURE_UNITS_BY_PREFIX: dict[str, str] = {
     "smri_ct_": "mm",
     "smri_area_": "mm2",
     "smri_subcort_": "mm3",
+    "smri_gmprob_": "gm_probability",
     "smri_etiv_mm3": "mm3",
     "fmri_": "contrast_beta_or_z",
 }

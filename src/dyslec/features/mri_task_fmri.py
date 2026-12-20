@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import gamma
 
+from dyslec.features.mri_roi_masker import extract_masked_roi_timeseries
 from dyslec.features.mri_schemas import (
     FMRI_METADATA_COLUMNS,
     REAL_PROVENANCE_TAG,
@@ -280,11 +281,27 @@ class TaskFMRIFeatureExtractor:
                 continue
 
             roi_ts = run.get("roi_timeseries")
+            if roi_ts is None and run.get("atlas_path") and run.get("brain_mask_path") and run.get("roi_ids"):
+                try:
+                    roi_ts, _ = extract_masked_roi_timeseries(
+                        bold_path=bold_path,
+                        brain_mask_path=run["brain_mask_path"],
+                        atlas_path=run["atlas_path"],
+                        roi_ids=run["roi_ids"],
+                        subject_id=subject_id,
+                        run_id=run_id,
+                        qc=self.qc,
+                        min_voxels_per_roi=int(run.get("min_voxels_per_roi", 1)),
+                    )
+                except Exception as exc:
+                    excluded.append({"subject_id": subject_id, "run_id": run_id, "reason": f"roi_masking_error: {exc}"})
+                    continue
+
             if roi_ts is None:
                 excluded.append({
                     "subject_id": subject_id,
                     "run_id": run_id,
-                    "reason": "roi_timeseries_extraction_requires_nilearn_derivatives",
+                    "reason": "roi_timeseries_or_atlas_mask_missing",
                 })
                 continue
 
