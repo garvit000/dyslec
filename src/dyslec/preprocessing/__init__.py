@@ -18,6 +18,7 @@ from dyslec.preprocessing.colab_mri import (
 )
 from dyslec.preprocessing.ds003126 import build_ds003126_eligibility_manifests
 from dyslec.preprocessing.etdd70 import ETDD70Preprocessor, is_appledouble_artifact
+from dyslec.preprocessing.mri_qc import MRIQCThresholds, MRIQualityController, QCFinding
 from dyslec.preprocessing.fmriprep_runner import (
     FMRIPrepSpec,
     PortableFMRIPrepBatchRunner,
@@ -34,8 +35,11 @@ __all__ = [
     "ETDD70Preprocessor",
     "FMRIPrepSpec",
     "HISTORICAL_MISSING_EVENT_RUNS",
+    "MRIQCThresholds",
+    "MRIQualityController",
     "ParticipantProcessingState",
     "PortableFMRIPrepBatchRunner",
+    "QCFinding",
     "StorageManager",
     "StorageSafetyError",
     "Taran2024Preprocessor",
