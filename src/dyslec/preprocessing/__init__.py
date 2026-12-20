@@ -27,6 +27,12 @@ from dyslec.preprocessing.kaggle_mri import (
     verify_openneuro_confirmation_gate,
 )
 from dyslec.preprocessing.mri_qc import MRIQCThresholds, MRIQualityController, QCFinding
+from dyslec.preprocessing.prompt10_mri import (
+    acquire_ds003126_pilot_subset,
+    package_bids_subset_for_nsg,
+    run_prompt10_stage1_and_stage2_audit,
+    verify_live_ds003126_metadata_and_tree,
+)
 from dyslec.preprocessing.fmriprep_runner import (
     FMRIPrepSpec,
     PortableFMRIPrepBatchRunner,
@@ -53,6 +59,7 @@ __all__ = [
     "StorageManager",
     "StorageSafetyError",
     "Taran2024Preprocessor",
+    "acquire_ds003126_pilot_subset",
     "assess_kaggle_storage_budget",
     "assess_mri_storage_budget",
     "audit_colab_runtime",
@@ -64,13 +71,16 @@ __all__ = [
     "check_container_runtime_feasibility",
     "discover_ds003126_dataset",
     "is_appledouble_artifact",
+    "package_bids_subset_for_nsg",
     "record_pilot_manifest",
     "run_bids_validator_subprocess",
     "run_kaggle_runtime_diagnostics",
+    "run_prompt10_stage1_and_stage2_audit",
     "select_eligible_participants",
     "select_pilot_participant",
     "verify_ds003126_checksums",
     "verify_fmriprep_subject_outputs",
+    "verify_live_ds003126_metadata_and_tree",
     "verify_openneuro_confirmation_gate",
     "validate_fmriprep_pilot_outputs",
     "validate_freesurfer_license",
