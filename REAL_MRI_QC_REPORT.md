@@ -1,6 +1,6 @@
-# Real MRI Quality-Control Report (`ds003126` v1.4.0 — Prompt 10)
+# Real MRI Quality-Control Report (`ds003126` v1.4.0 — Prompts 10–10B)
 
-**Date:** 2026-12-20 | **QC Module:** `MRIQualityController` (`src/dyslec/preprocessing/mri_qc.py`)
+**Updated:** 2026-12-20 | **QC Module:** `MRIQualityController` (`src/dyslec/preprocessing/mri_qc.py`) | **Prompt 10B Log:** `MRI_PROCESSING_LOGS/prompt10b_execution.jsonl`
 
 ---
 
@@ -17,4 +17,4 @@
   - `sub-047EPKL011049` (`ses-2 run-02`, `21.6 MB` — retains 2 valid runs)
   - `sub-047EPKL012017` (`ses-2 run-02`, `20.3 MB` — retains 2 valid runs)
   - `sub-047EPKL012071` (`ses-2 run-01`, `run-02`, `run-03` — `0/3` event runs -> **retained for `sMRI N=42`, excluded from `task-fMRI N=41`**)
-- **Derivative Visual/Motion QC Status (`Stage 3–5`):** **`NOT_EXECUTED (BLOCKED)`** — zero preprocessed derivatives exist yet, so zero `mean FD`, `DVARS`, or registration pass/fail values are reported.
+- **Derivative Visual/Motion QC Status (`Prompt 10 / 10B`):** **`NOT_EXECUTED`** (`BLOCKED` awaiting Brainlife `bl login` + pilot upload/job approvals) — zero preprocessed derivatives exist yet, so zero `mean FD`, `DVARS`, or registration pass/fail values are reported. Prespecified gates (`mean FD <= 0.5 mm`, outliers `<= 25.0%`) remain unchanged.

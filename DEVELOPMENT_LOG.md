@@ -153,3 +153,12 @@
 - Probed live endpoints (`2026-12-20`): `NSG-R` `/tool` (`200 OK`, `23` tools — no `FREESURF_EXPANSE` or `FMRIPREP` in active public REST tools), `Kaggle API` (`401`, no token), `Brainlife API` (`200 OK`, hosts `brainlife/app-freesurfer` `58c56d92e13a50849b258801` and `brainlife/app-fmriprep` `5c61c69f14027a01b14adcb3`; local `npm.CMD` available, `bl` & `.jwt` absent).
 - Added `NSGRestClient.list_public_tools()`, `BrainlifeClient`, and expanded `AntigravityExecutionController.check_infrastructure_availability()` (`local_system` CPU/RAM/disk/binaries/packages + FreeSurfer license check), plus `tests/unit/test_prompt10a_readiness.py` (`72 passed in 68.50s`).
 - Created `PROMPT_10A_READINESS_AND_AUTH_REPORT.md` documenting exact external auth prerequisites (`GitHub GCM/SSH`, `Brainlife` `bl login`, `Kaggle` `kaggle.json`, `FreeSurfer` `license.txt`) and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 15. Prompt 10B Session Log (2026-12-20) — GitHub Sync, Live Brainlife `app-fmriprep` Audit & Pilot Gate
+
+- Pushed local `main` (`d6ffc2d..7f264b5`) cleanly to `origin/main` using `git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin main` (avoiding Git HTTP/2 `HTTP 408` upload timeout) and updated `GitHubSyncClient.push_main()`.
+- Inspected live Brainlife apps and `brainlife/app-fmriprep` entrypoint: verified `5c61c69f14027a01b14adcb3` (`fMRIPrep - Volume Output`, `nipreps/fmriprep:24.1.1` on `quartz @ IU`/`slurm147`), caught legacy `58c56d92e13a50849b258801` deprecation in favor of `5fe1056057aacd480f2f8e48` (`Freesurfer 7.1.1`), and implemented `BrainlifeClient.build_fmriprep_job_config()` enforcing `aroma=False`.
+- Implemented `src/dyslec/preprocessing/prompt10b_mri.py` (`run_prompt10b_readiness_and_pilot_gate`) and `tests/unit/test_prompt10b_brainlife.py`; ran live readiness probe generating `MRI_PROCESSING_LOGS/prompt10b_execution.jsonl`, refreshing `MRI_PARTICIPANT_MANIFEST.csv`, and recording `derivatives_generated=False` / `status=BLOCKED` in `REAL_MRI_DERIVATIVES_MANIFEST.csv`.
+- Created `PROMPT_10B_FINAL_EXECUTION_REPORT.md` and updated `REAL_MRI_ACQUISITION_REPORT.md`, `REAL_MRI_PREPROCESSING_REPORT.md`, `REAL_MRI_QC_REPORT.md`, `REAL_MRI_PILOT_SUMMARY.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.

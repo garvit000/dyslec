@@ -1,18 +1,19 @@
-# Real MRI Acquisition Report (`ds003126` v1.4.0 — Prompt 10)
+# Real MRI Acquisition Report (`ds003126` v1.4.0 — Prompts 10–10B)
 
 **Research Title:** *Advancing Early Detection of Dyslexia by Leveraging AI and Neuroimaging for Enhanced Diagnosis*  
-**Date:** 2026-12-20 | **Execution Script:** [run_prompt10_pipeline.py](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/scripts/run_prompt10_pipeline.py) | **Audit Logs:** `MRI_PROCESSING_LOGS/`
+**Updated:** 2026-12-20 | **Execution Scripts:** [run_prompt10_pipeline.py](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/scripts/run_prompt10_pipeline.py), [prompt10b_mri.py](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/src/dyslec/preprocessing/prompt10b_mri.py) | **Audit Logs:** `MRI_PROCESSING_LOGS/`
 
 ---
 
-## 1. Stage 1 Infrastructure & Stage 2 Live OpenNeuro Verification
+## 1. Live Infrastructure & OpenNeuro Verification (Updated Prompt 10B)
 
 | Stage / Item | Status | Verified Facts Recorded on `2026-12-20` |
 | :--- | :---: | :--- |
-| **Stage 1: Remote Execution Auth (`Kaggle` & `NSG-R`)** | **`AUTHENTICATION_REQUIRED`** | `antigravity_controller.py doctor` confirmed `kaggle` & `nsg` credentials unconfigured (`kaggle_json=False`, `KAGGLE_USERNAME/KEY` unset, `NSG_USERNAME/PASSWORD/APP_KEY` unset) and `colab_automation=BLOCKED`. |
-| **Stage 1: Local Container Runtime (`Docker`/`Apptainer`)** | **`BLOCKED`** | `Docker 28.4.0` daemon inaccessible (`Access is denied`), `apptainer`/`singularity`/`fmriprep`/`FreeSurfer`/`ANTs`/`nilearn` absent, `13.77 GB` local free disk. |
-| **Stage 2: Live OpenNeuro `ds003126` API Inspection** | **`VERIFIED_AND_WORKING`** | Queried OpenNeuro CRN GraphQL + `dataset_description.json` + `participants.tsv` + `task-read_bold.json` + all `58` subject trees (`MRI_PROCESSING_LOGS/prompt10_ds003126_live_audit.json`). |
-| **Stage 2: Bulk / Pilot `.nii.gz` File Download** | **`BLOCKED / NOT_EXECUTED`** | Intentionally paused via `confirm_download=False` (`acquire_ds003126_pilot_subset`) because Stage 1 lacks an authenticated preprocessing target and local Windows disk has only `13.77 GB` free. |
+| **GitHub Synchronization (`origin/main`)** | **`EXECUTED`** | Synchronized local `main` (`7f264b5`) to `origin/main` via `HTTP/1.1` push (`ahead=0, behind=0`). |
+| **Brainlife Auth & Remote Compute (`app-fmriprep`)** | **`BLOCKED`** | Live Brainlife Warehouse confirmed `5c61c69f14027a01b14adcb3` (`fMRIPrep - Volume Output`, `nipreps/fmriprep:24.1.1`) and `5fe1056057aacd480f2f8e48` (`Freesurfer 7.1.1`), but `bl` CLI and `~/.config/brainlife.io/.jwt` / `BRAINLIFE_JWT` are absent (`AUTHENTICATION_REQUIRED`). |
+| **Kaggle & NSG-R Auth / Local Container Runtime** | **`BLOCKED`** | `kaggle` & `nsg` credentials unconfigured (`AUTHENTICATION_REQUIRED`); local Docker daemon inaccessible / `Apptainer`/`FreeSurfer`/`ANTs`/`nilearn` absent. |
+| **Live OpenNeuro `ds003126` Metadata & File-Tree Revalidation** | **`VERIFIED`** | Re-verified in Prompt 10B (`prompt10b_execution.jsonl`): CRN GraphQL + `dataset_description.json` + `participants.tsv` + `task-read_bold.json` + all `58` subject trees (`MRI_PARTICIPANT_MANIFEST.csv`). |
+| **Bulk / Pilot `.nii.gz` File Download & External Upload** | **`NOT_EXECUTED`** | Intentionally paused via `confirm_external_upload=False` because Brainlife authentication (`bl login`) and explicit upload approval are missing. **0 files transferred.** |
 
 ---
 

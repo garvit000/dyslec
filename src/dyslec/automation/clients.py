@@ -71,11 +71,20 @@ class GitHubSyncClient:
         if not git_bin:
             return {"status": "BLOCKED", "message": "git binary not found"}
         proc = subprocess.run(
-            [git_bin, "push", "origin", "main"],
+            [
+                git_bin,
+                "-c",
+                "http.version=HTTP/1.1",
+                "-c",
+                "http.postBuffer=524288000",
+                "push",
+                "origin",
+                "main",
+            ],
             cwd=self.repo_root,
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=120,
         )
         return {
             "status": "VERIFIED_AND_WORKING" if proc.returncode == 0 else "BLOCKED",
@@ -453,8 +462,9 @@ class BrainlifeClient:
 
     BASE_URL = "https://brainlife.io/api"
     MRI_APP_IDS: dict[str, str] = {
-        "freesurfer": "58c56d92e13a50849b258801",
-        "fmriprep": "5c61c69f14027a01b14adcb3",
+        "freesurfer": "5fe1056057aacd480f2f8e48",  # Active Freesurfer 7.1.1 (replaces deprecated 58c56d92e13a50849b258801)
+        "freesurfer_legacy_deprecated": "58c56d92e13a50849b258801",
+        "fmriprep": "5c61c69f14027a01b14adcb3",  # Active brainlife/app-fmriprep (nipreps/fmriprep:24.1.1)
     }
 
     def __init__(self, timeout_sec: int = 30) -> None:
@@ -492,6 +502,62 @@ class BrainlifeClient:
             "npm_available": npm_cli is not None,
             "credentials": _redact_secret_status(True, "brainlife_jwt_configured"),
             "mri_app_ids": self.MRI_APP_IDS,
+        }
+
+    def verify_live_jwt(self, jwt_path: str | Path | None = None) -> dict[str, Any]:
+        """Validate a configured Brainlife JWT against /auth/user without leaking token text."""
+        jwt = self._load_jwt(jwt_path)
+        if jwt is None:
+            return {"valid": False, "status": "AUTHENTICATION_REQUIRED"}
+        resp = requests.get(
+            f"{self.BASE_URL}/auth/user",
+            headers={"Authorization": f"Bearer {jwt}"},
+            timeout=self.timeout_sec,
+        )
+        if resp.status_code != 200:
+            return {"valid": False, "status": "AUTHENTICATION_REQUIRED", "http_status": resp.status_code}
+        user = resp.json()
+        return {
+            "valid": True,
+            "status": "VERIFIED",
+            "username": user.get("username"),
+            "scopes": list((user.get("scopes") or {}).keys()) if isinstance(user.get("scopes"), dict) else [],
+        }
+
+    def inspect_app(self, app_id: str = "5c61c69f14027a01b14adcb3") -> dict[str, Any]:
+        """Fetch live public Brainlife application metadata, deprecation, and HPC resources."""
+        resp = requests.get(f"{self.BASE_URL}/warehouse/app/{app_id}", timeout=self.timeout_sec)
+        resp.raise_for_status()
+        data = resp.json()
+        stats = data.get("stats") or {}
+        svc = stats.get("serviceinfo") or {}
+        return {
+            "app_id": data.get("_id", app_id),
+            "name": data.get("name"),
+            "removed": bool(data.get("removed", False)),
+            "deprecated_by": data.get("deprecated_by"),
+            "service": svc.get("service") or data.get("github"),
+            "success_rate_service_pct": round(float(svc.get("success_rate") or 0.0), 2),
+            "requested_runs": stats.get("requested"),
+            "resources": [r.get("name") for r in (stats.get("resources") or [])],
+            "config_keys": list((data.get("config") or {}).keys()),
+        }
+
+    @staticmethod
+    def build_fmriprep_job_config(
+        space: str = "MNI152NLin2009cAsym",
+        resolution: str = "2mm",
+        skip_bids_validation: bool = False,
+        aroma: bool = False,
+    ) -> dict[str, Any]:
+        """Construct validated config payload for brainlife/app-fmriprep (nipreps/fmriprep:24.1.1)."""
+        if aroma:
+            raise ValueError("aroma=True is unsupported in nipreps/fmriprep:24.1.1 (--use-aroma was removed).")
+        return {
+            "space": space,
+            "resolution": resolution,
+            "skipbidsvalidation": bool(skip_bids_validation),
+            "aroma": False,
         }
 
     def query_apps(self, limit: int = 200) -> list[dict[str, Any]]:

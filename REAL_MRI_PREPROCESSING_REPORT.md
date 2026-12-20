@@ -1,6 +1,6 @@
-# Real MRI Preprocessing Report (`ds003126` v1.4.0 — Prompt 10)
+# Real MRI Preprocessing Report (`ds003126` v1.4.0 — Prompts 10–10B)
 
-**Date:** 2026-12-20 | **Derivatives Ledger:** [REAL_MRI_DERIVATIVES_MANIFEST.csv](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/REAL_MRI_DERIVATIVES_MANIFEST.csv)
+**Updated:** 2026-12-20 | **Derivatives Ledger:** [REAL_MRI_DERIVATIVES_MANIFEST.csv](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/REAL_MRI_DERIVATIVES_MANIFEST.csv)
 
 ---
 
@@ -8,13 +8,13 @@
 
 | Pipeline Stage | Status | Exact Explanation |
 | :--- | :---: | :--- |
-| **Stage 3: Anatomical MRI Preprocessing (`T1w` Bias/Brain/Seg/Norm/FreeSurfer)** | **`BLOCKED`** | Cannot run `nipreps/fmriprep:24.1.1` / `FreeSurfer recon-all` locally (Docker daemon inaccessible, `Apptainer`/`FreeSurfer`/`ANTs` missing, `13.77 GB` free disk) or remotely (`NSG-R` & `Kaggle` credentials not configured). **0 subjects processed.** |
-| **Stage 4: Functional MRI Preprocessing (`BOLD` Motion/Slice/SDC/Reg/Confounds)** | **`BLOCKED`** | Same external container & credential blockers (`REAL_MRI_DERIVATIVES_MANIFEST.csv` records `derivatives_generated = False`). **0 runs processed.** |
+| **Brainlife `app-fmriprep` App & Container Audit (`5c61c69f14027a01b14adcb3`)** | **`VERIFIED`** | Live API + `brainlife/app-fmriprep/master/main` verified: `docker://nipreps/fmriprep:24.1.1` on `quartz @ IU` / `slurm147` (`ppn=16`, `walltime=9h`, `vmem=28gb`, `72.13%` service success rate); legacy FreeSurfer `58c56d92e13a50849b258801` is deprecated by `5fe1056057aacd480f2f8e48` (`Freesurfer 7.1.1`). |
+| **Anatomical & Functional Preprocessing (`T1w` + `BOLD` via Brainlife/HPC)** | **`NOT_EXECUTED`** (`BLOCKED`) | Cannot submit real `ds003126` jobs without `bl` CLI login (`~/.config/brainlife.io/.jwt` / `BRAINLIFE_JWT`), verified academic compute quota, and explicit external upload/submit approvals. **0 participants processed; 0 derivatives generated.** |
 
 ---
 
-## 2. Live Metadata Calibration Applied to Future Preprocessing Command
-By inspecting live `ds003126 v1.4.0` CRN metadata (`task-read_bold.json` & BIDS trees), two previously open preprocessing parameters are now resolved empirically:
-1. **`SliceTiming` Missing (`--ignore slicetiming` Required):** Root `task-read_bold.json` has `RepetitionTime = 2.34 s` and `dcmmeta_slice_dim = 2`, **without** a `SliceTiming` vector. Future `fMRIPrep 24.1.1` runs must pass `--ignore slicetiming` rather than fabricating slice timing offsets.
-2. **No `fmap/` Directory (`has_fmap_directory = False`), Phase-Encoding Present (`"j-"`, `TotalReadoutTime = 0.0409508 s`):** Direct fieldmap susceptibility distortion correction is impossible; future pilot runs on NSG/HPC will document either no-SDC or explicitly tested `--use-syn-sdc`.
-3. **Resumable BIDS Packaging Implemented:** `package_bids_subset_for_nsg()` (`src/dyslec/preprocessing/prompt10_mri.py`) and `AntigravityExecutionController.submit_nsg_job()` are ready to dispatch single-subject `.zip` archives once `NSG-R` + FreeSurfer `license.txt` are provided.
+## 2. Live Metadata & Brainlife App Calibration (`Prompt 10B` Guardrails)
+By inspecting live `ds003126 v1.4.0` CRN metadata (`task-read_bold.json` & BIDS trees) alongside `brainlife/app-fmriprep`:
+1. **`aroma=False` Enforced (`build_fmriprep_job_config`):** Upstream `app-fmriprep` invokes `nipreps/fmriprep:24.1.1`, which removed `--use-aroma`; setting `aroma=True` would crash execution and is blocked by `ValueError`.
+2. **`SliceTiming` & `fmap/` Calibration:** Root `task-read_bold.json` provides `RepetitionTime = 2.34 s`, `PhaseEncodingDirection = "j-"`, and `TotalReadoutTime = 0.0409508 s`, with **`SliceTiming` absent** and **`has_fmap_directory = False`** (upstream `app-fmriprep` runs `--use-syn-sdc` cleanly without fabricating slice timing or fieldmaps).
+3. **Resumable Local/Cloud Dispatch:** `BrainlifeClient` (`src/dyslec/automation/clients.py`), `run_prompt10b_readiness_and_pilot_gate()` (`src/dyslec/preprocessing/prompt10b_mri.py`), and `package_bids_subset_for_nsg()` stand ready without altering raw data or training models.
