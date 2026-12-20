@@ -13,5 +13,5 @@
   - Implemented `src/dyslec/automation/` (`AntigravityExecutionController`, `GitHubSyncClient`, `KaggleAPIClient`, `NSGRestClient`) + CLI (`scripts/antigravity_controller.py` `doctor` & `verify-etdd70`: **`VERIFIED_AND_WORKING`**).
   - Implemented missing BOLD-to-ROI masking & `S2` GM probability bridges (`src/dyslec/features/mri_roi_masker.py`) integrated into `TaskFMRIFeatureExtractor`.
   - **Zero unapproved remote jobs or downloads executed;** awaiting explicit `git push origin main` approval plus local Kaggle API & NSG-R environment credentials before live pilot dispatch.
-- **Track C (`taran_2024` Resting-State Connectivity):** **BLOCKED_PENDING_PERMISSION.** Guarded stub preserved.
+- **Track C (`taran_2024` & Prompt 9D Third Dataset Audit):** **`taran_2024` remains `BLOCKED_PENDING_PERMISSION`.** Prompt 9D API verification evaluated `10` candidates: identified `OpenNeuro ds005577` (`70` adults, `CC0`, `42.853 GB`) as primary adult MRI benchmark and `ds004786` (`40` adults, `CC0`, `31.683 GB`) as backup, while recommending **proceeding primarily with existing pediatric cohorts (`ETDD70` + `ds003126`)** because all verified open third candidates are adult or lack valid controls/labels/licences (`THIRD_DATASET_VERIFICATION_REPORT.md`).
 - **Legacy `model/` (`Confused-EEG`):** Preserved untouched.

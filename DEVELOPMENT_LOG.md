@@ -122,3 +122,15 @@
 - Implemented BOLD-to-ROI masking (`extract_masked_roi_timeseries`) and `S2` GM probability fallback (`extract_volumetric_gm_roi_summaries`) in `src/dyslec/features/mri_roi_masker.py`, wired cleanly into `TaskFMRIFeatureExtractor` and `mri_schemas.py` (`smri_gmprob_`).
 - Added integration/mocked lifecycle tests (`tests/unit/test_prompt9e_automation_and_masker.py`); full suite **`64 passed in 71.28s`** (`0` failures, `0` skipped) and `compileall` exit `0`.
 - Created `PROMPT_9E_EXECUTION_REPORT.md`, `ANTIGRAVITY_EXECUTION_CONTROLLER.md`, `EXTERNAL_SERVICE_INTEGRATION_REPORT.md`, `MRI_PIPELINE_READINESS.md`, `AUTOMATION_AND_AUTHENTICATION_STATUS.md`, `NEXT_EXECUTION_PLAN.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 12. Prompt 9D Session Log (2026-12-20) — Automated Third Dataset Discovery & Verification
+
+- Built metadata-only API verifier `scripts/verify_third_dataset_candidates.py` inspecting OpenNeuro CRN GraphQL + `participants.tsv`/`dataset_description.json`/`phenotype/`, Figshare REST v2, Zenodo REST, and Mendeley Data API with zero large raw downloads.
+- Audited `10` candidates (`THIRD_DATASET_CANDIDATES.csv`):
+  - **Primary (Exploratory Adult MRI Only):** `ds005577` (`v1.0.0`, `CC0`, `42.853 GB`, `70` adults `35 control / 35 dyslexia`, `17–37` yrs).
+  - **Backup (Exploratory Adult MRI Only):** `ds004786` (`v1.0.1`, `CC0`, `31.683 GB`, `40` adults `20 CTL / 20 DYS`, `20–29` yrs).
+  - **Rejected:** `ds006636` (`N=204`, `participants.tsv` has only `participant_id`, `0` phenotype files), `ds009097` (`N=15`, `0` controls), `ds005341` (`121.195 GB`, ambiguous `code` column), `ds003604` (`678.673 GB`, no dyslexia diagnosis col), Figshare `3521379` (`license=null` in API), `taran_2024` (`BLOCKED_PENDING_PERMISSION`), Mendeley `7j7n2r2zcm.3` (`0` files in API), Dyslexia Data Consortium (manual DUA gate).
+- Recommended proceeding primarily with the two verified pediatric datasets (`ETDD70` + `ds003126`) for early detection, reserving `ds005577` strictly for optional post-`ds003126` adult cross-cohort comparison.
+- Created `THIRD_DATASET_CANDIDATES.csv`, `THIRD_DATASET_VERIFICATION_REPORT.md`, `THIRD_DATASET_ACCESS_AND_LICENCE_REPORT.md`, `THIRD_DATASET_SCIENTIFIC_SUITABILITY.md`, `tests/unit/test_third_dataset_verification.py`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
