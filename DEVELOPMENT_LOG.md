@@ -134,3 +134,13 @@
   - **Rejected:** `ds006636` (`N=204`, `participants.tsv` has only `participant_id`, `0` phenotype files), `ds009097` (`N=15`, `0` controls), `ds005341` (`121.195 GB`, ambiguous `code` column), `ds003604` (`678.673 GB`, no dyslexia diagnosis col), Figshare `3521379` (`license=null` in API), `taran_2024` (`BLOCKED_PENDING_PERMISSION`), Mendeley `7j7n2r2zcm.3` (`0` files in API), Dyslexia Data Consortium (manual DUA gate).
 - Recommended proceeding primarily with the two verified pediatric datasets (`ETDD70` + `ds003126`) for early detection, reserving `ds005577` strictly for optional post-`ds003126` adult cross-cohort comparison.
 - Created `THIRD_DATASET_CANDIDATES.csv`, `THIRD_DATASET_VERIFICATION_REPORT.md`, `THIRD_DATASET_ACCESS_AND_LICENCE_REPORT.md`, `THIRD_DATASET_SCIENTIFIC_SUITABILITY.md`, `tests/unit/test_third_dataset_verification.py`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 13. Prompt 10 Session Log (2026-12-20) — Live OpenNeuro `ds003126` Audit & Preprocessing Gate
+
+- Ran Stage 1 infrastructure check (`antigravity_controller.py doctor`): GitHub `git.EXE` ready locally (`b0e6635`), Kaggle & NSG-R credentials unconfigured (`AUTHENTICATION_REQUIRED`), local Docker daemon inaccessible / `Apptainer`/`FreeSurfer`/`ANTs`/`nilearn` missing (`BLOCKED`, `13.77 GB` free disk).
+- Built `src/dyslec/preprocessing/prompt10_mri.py` and `scripts/run_prompt10_pipeline.py` to execute live OpenNeuro `ds003126 v1.4.0` CRN metadata & file-tree audit (`MRI_PROCESSING_LOGS/`) without downloading large `.nii.gz` files locally.
+- Verified live `ds003126 v1.4.0` (`CC0`, `3.839 GB`, `639` files): `58` participants (`22 TD`, `20 DL`, `16 SpD`), `58` T1w, `174` `ses-2` BOLD runs, `168` `_events.tsv` (`6` missing-events runs confirmed in `DL`), `has_fmap_directory=False`, `RepetitionTime=2.34 s`, `PhaseEncodingDirection="j-"`, `SliceTiming` absent (`--ignore slicetiming` required), pilot `sub-047EPKL011005` (`11` files, `68.36 MB`, trial types `["fixation", "pseudohomophone", "word"]`).
+- Recorded real participant inventory in `MRI_PARTICIPANT_MANIFEST.csv` and honest `derivatives_generated=False` ledger in `REAL_MRI_DERIVATIVES_MANIFEST.csv` (`BLOCKED` at Stage 3–5 awaiting remote container execution auth).
+- Created `REAL_MRI_ACQUISITION_REPORT.md`, `REAL_MRI_PREPROCESSING_REPORT.md`, `REAL_MRI_QC_REPORT.md`, `REAL_MRI_PILOT_SUMMARY.md`, `MRI_PROCESSING_LOGS/`, `tests/unit/test_prompt10_pipeline.py`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.

@@ -1,0 +1,177 @@
+{
+  "dataset_id": "ds003126",
+  "verified_tag": "1.4.0",
+  "dataset_name": "Reading-related functional activity in children with isolated\nspelling deficits and dyslexia",
+  "license": "CC0",
+  "dataset_doi": "doi:10.18112/openneuro.ds003126.v1.4.0",
+  "total_size_gb": 3.839,
+  "summary_total_files": 639,
+  "n_participants": 58,
+  "group_counts": {
+    "TD": 22,
+    "DL": 20,
+    "SpD": 16
+  },
+  "eligible_primary_smri": 42,
+  "eligible_primary_task_fmri": 41,
+  "eligible_exploratory_spd": 16,
+  "total_t1w": 58,
+  "total_bold": 174,
+  "total_events": 168,
+  "has_fmap_directory": false,
+  "non_subject_root_files": [
+    "CHANGES",
+    "README",
+    "dataset_description.json",
+    ".gitattributes",
+    "participants.json",
+    "participants.tsv",
+    "task-read_bold.json",
+    "task-read_events.json",
+    ".datalad"
+  ],
+  "root_task_read_bold_json": {
+    "AcquisitionMatrixPE": 64,
+    "AcquisitionNumber": 1,
+    "BandwidthPerPixelPhaseEncode": 24.038,
+    "BaseResolution": 64,
+    "BodyPartExamined": "HEAD",
+    "ConsistencyInfo": "N4_VD13A_LATEST_20120616",
+    "ConversionSoftware": "dcm2niix",
+    "ConversionSoftwareVersion": "v1.0.20181125  GCC6.3.0",
+    "DerivedVendorReportedEchoSpacing": 0.000650012,
+    "DeviceSerialNumber": "45250",
+    "DwellTime": 4.6e-06,
+    "EchoTime": 0.033,
+    "EchoTrainLength": 64,
+    "EffectiveEchoSpacing": 0.000650012,
+    "FlipAngle": 90,
+    "ImageType": [
+      "ORIGINAL",
+      "PRIMARY",
+      "M",
+      "ND",
+      "NORM",
+      "MOSAIC"
+    ],
+    "InPlanePhaseEncodingDirectionDICOM": "COL",
+    "InstitutionAddress": "Kopernikusstr._26_Graz_Graz_AT_8010",
+    "InstitutionName": "KFU",
+    "InstitutionalDepartmentName": "Department",
+    "MRAcquisitionType": "2D",
+    "MagneticFieldStrength": 3,
+    "Manufacturer": "Siemens",
+    "ManufacturersModelName": "Skyra",
+    "Modality": "MR",
+    "PartialFourier": 1,
+    "PatientPosition": "HFS",
+    "PercentPhaseFOV": 100,
+    "PhaseEncodingDirection": "j-",
+    "PhaseEncodingSteps": 64,
+    "PhaseResolution": 1,
+    "PixelBandwidth": 1700,
+    "ProcedureStepDescription": "KFU_Entw-Psy",
+    "PulseSequenceDetails": "%SiemensSeq%_ep2d_pace",
+    "ReceiveCoilName": "HeadNeck_20",
+    "ReconMatrixPE": 64,
+    "RepetitionTime": 2.34,
+    "ScanOptions": "FS",
+    "ScanningSequence": "EP",
+    "SequenceName": "_epfid2d1_64",
+    "SequenceVariant": "SK",
+    "SliceThickness": 3,
+    "SoftwareVersions": "syngo_MR_D13",
+    "SpacingBetweenSlices": 3.3,
+    "StationName": "FBMTMR1",
+    "TaskName": "read",
+    "TotalReadoutTime": 0.0409508,
+    "dcmmeta_reorient_transform": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        63.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "dcmmeta_slice_dim": 2,
+    "dcmmeta_version": 0.6,
+    "TaskDescription": "Overt single-item reading. On each trial one German letter string is shown in white on a black background, centred, in 70-point Arial, for 3 s, and the child reads it aloud into an MR-compatible microphone; a sound recording is armed at stimulus onset and runs for 5 s. The string is then replaced by a white central fixation point for a jittered interval of 2.0-6.0 s before the next item. Half the items in every run are correctly spelled German words (for example 'Sommer', 'Leiter', 'warm') and half are pseudohomophones - misspellings that are not real words but sound exactly like one when read aloud (for example 'Somma', 'Laiter', 'wahrm'). The two are matched item by item: the stimulus set is built from 60 base items, and within a given version of the task each base item is shown once in its word form and once in its pseudohomophone form, in two different runs, so that word and pseudohomophone trials are matched on phonology. A run begins with the scenario waiting for the first scanner trigger pulse, then 5 s of white fixation followed by 3 s of yellow fixation as a get-ready cue, so the first stimulus appears 8 s into the run; 40 trials follow, and the run closes with a further 3 s yellow plus 6 s white fixation. Each child completed three such runs in one session, 120 trials in total. There is no button response and nothing is scored online: the only record of what the child said is the per-trial audio file. Item order and jitter were fixed in advance rather than generated at runtime - three pseudorandomised versions were prepared (three runs each) and the version was hardcoded into the scenario before every run by editing the file it reads. Only versions 1 and 2 were ever used; version 3 was prepared but never presented to a participant. Which version a child received is recorded only in the Presentation logfile, not in the imaging data.",
+    "Instructions": "Not recoverable from the source code. The scenario contains no instruction screens - the only text it ever draws is the stimulus itself, and the children were instructed verbally before each run by the experimenter (the scanning protocol states only 'Die Kinder werden jeweils instruiert welcher Durchgang der Leseaufgabe bevorsteht' - the children are told which run of the reading task is coming next). Verifiable from the code: stimuli appear one at a time for 3 s in white 70-point Arial on black; a white fixation point marks the inter-trial interval and a yellow fixation point signals that trials are about to start; responses were spoken aloud into an MR microphone (FORMI-III) with no button box present.",
+    "StimulusPresentation": {
+      "SoftwareName": "Neurobehavioral Systems Presentation",
+      "SoftwareVersion": "not recorded in the scenario or logfiles",
+      "OperatingSystem": "not recorded in the scenario or logfiles",
+      "Code": "Stimuli were presented from the scenario KL01.sce; the pseudorandomisation was selected by editing the stimulus-list filename in the script before each run."
+    }
+  },
+  "missing_event_runs": [
+    {
+      "subject_id": "sub-047EPKL011041",
+      "group": "DL",
+      "run_id": "run-01",
+      "bold_rel_path": "sub-047EPKL011041/ses-2/func/sub-047EPKL011041_ses-2_task-read_run-01_bold.nii.gz",
+      "bold_size_bytes": 21522782
+    },
+    {
+      "subject_id": "sub-047EPKL011049",
+      "group": "DL",
+      "run_id": "run-02",
+      "bold_rel_path": "sub-047EPKL011049/ses-2/func/sub-047EPKL011049_ses-2_task-read_run-02_bold.nii.gz",
+      "bold_size_bytes": 21647153
+    },
+    {
+      "subject_id": "sub-047EPKL012017",
+      "group": "DL",
+      "run_id": "run-02",
+      "bold_rel_path": "sub-047EPKL012017/ses-2/func/sub-047EPKL012017_ses-2_task-read_run-02_bold.nii.gz",
+      "bold_size_bytes": 20253564
+    },
+    {
+      "subject_id": "sub-047EPKL012071",
+      "group": "DL",
+      "run_id": "run-01",
+      "bold_rel_path": "sub-047EPKL012071/ses-2/func/sub-047EPKL012071_ses-2_task-read_run-01_bold.nii.gz",
+      "bold_size_bytes": 21268734
+    },
+    {
+      "subject_id": "sub-047EPKL012071",
+      "group": "DL",
+      "run_id": "run-02",
+      "bold_rel_path": "sub-047EPKL012071/ses-2/func/sub-047EPKL012071_ses-2_task-read_run-02_bold.nii.gz",
+      "bold_size_bytes": 21322770
+    },
+    {
+      "subject_id": "sub-047EPKL012071",
+      "group": "DL",
+      "run_id": "run-03",
+      "bold_rel_path": "sub-047EPKL012071/ses-2/func/sub-047EPKL012071_ses-2_task-read_run-03_bold.nii.gz",
+      "bold_size_bytes": 21621506
+    }
+  ],
+  "pilot_subject": "sub-047EPKL011005",
+  "pilot_subset_file_count": 11,
+  "pilot_subset_mb": 68.36,
+  "pilot_trial_types_verified": [
+    "fixation",
+    "pseudohomophone",
+    "word"
+  ]
+}

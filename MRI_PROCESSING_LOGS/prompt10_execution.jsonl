@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-20T15:18:05.493856+00:00", "event": "infrastructure_check", "payload": {"git_head": "b0e6635", "free_gb": 13.765525817871094}}

@@ -1,0 +1,58 @@
+{
+  "github": {
+    "status": "VERIFIED_AND_WORKING",
+    "git_binary": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "branch": "main",
+    "head": "b0e6635",
+    "working_tree_clean": false,
+    "ahead_of_origin_main": 21,
+    "behind_origin_main": 0,
+    "gh_cli_available": false
+  },
+  "kaggle": {
+    "status": "AUTHENTICATION_REQUIRED",
+    "cli_path": null,
+    "credentials": {
+      "configured": false,
+      "source": "KAGGLE_USERNAME/KAGGLE_KEY or ~/.kaggle/kaggle.json"
+    },
+    "message": "Provide KAGGLE_USERNAME + KAGGLE_KEY env vars or ~/.kaggle/kaggle.json (never commit)."
+  },
+  "nsg": {
+    "status": "AUTHENTICATION_REQUIRED",
+    "credentials": {
+      "configured": false,
+      "source": "NSG_USERNAME, NSG_PASSWORD, NSG_APP_KEY"
+    },
+    "message": "Register an academic NSG-R account/app key and set env vars (never commit credentials)."
+  },
+  "local_container": {
+    "status": "BLOCKED",
+    "pilot_allowed": false,
+    "recommended_runtime": null,
+    "target_image": "nipreps/fmriprep:24.1.1",
+    "bind_probe_dir": ".",
+    "failure_or_status_reason": "No working Docker daemon or Apptainer/Singularity runtime detected in the active environment. Standard Google Colab cannot run Docker containers; execute on an Ubuntu Cloud VM (Docker) or Linux HPC (Apptainer).",
+    "probes": {
+      "docker": {
+        "binary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "version": "Docker version 28.4.0, build d8eb465",
+        "daemon_accessible": false,
+        "stderr_tail": "error during connect: Get \"http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/info\": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+      },
+      "apptainer": {
+        "binary": null,
+        "usable": false
+      },
+      "singularity": {
+        "binary": null,
+        "usable": false
+      }
+    }
+  },
+  "local_free_disk_gb": 13.77,
+  "colab_automation": {
+    "status": "BLOCKED",
+    "reason": "Google Colab Free lacks an official zero-cost headless job API without manual browser interaction or paid GCP."
+  }
+}
