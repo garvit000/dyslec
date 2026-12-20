@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import platform
 import shutil
 import time
 from dataclasses import asdict, dataclass, field
@@ -10,9 +12,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from dyslec.automation.clients import GitHubSyncClient, KaggleAPIClient, NSGRestClient
+from dyslec.automation.clients import (
+    BrainlifeClient,
+    GitHubSyncClient,
+    KaggleAPIClient,
+    NSGRestClient,
+)
 from dyslec.datasets.downloader import compute_file_checksum
-from dyslec.preprocessing.colab_mri import check_container_runtime_feasibility
+from dyslec.preprocessing.colab_mri import (
+    _detect_total_ram_gb,
+    _installed_package_versions,
+    check_container_runtime_feasibility,
+)
 from dyslec.preprocessing.storage import StorageManager
 
 
@@ -50,6 +61,7 @@ class AntigravityExecutionController:
         self.github = GitHubSyncClient(self.repo_root)
         self.kaggle = KaggleAPIClient()
         self.nsg = NSGRestClient()
+        self.brainlife = BrainlifeClient()
         self.storage = StorageManager(
             protected_paths=[self.repo_root / "src", self.repo_root / "outputs" / "experiments"],
             allowed_temp_dirs=[self.repo_root / "outputs" / "automation" / "tmp"],
@@ -85,13 +97,34 @@ class AntigravityExecutionController:
         git_state = self.github.inspect_sync_state()
         kaggle_auth = self.kaggle.check_auth_and_cli()
         nsg_auth = self.nsg.check_auth()
+        brainlife_auth = self.brainlife.check_auth_and_cli()
         container = check_container_runtime_feasibility("24.1.1", scratch_dir=self.repo_root)
         free_gb = self.storage.get_free_disk_gb(self.repo_root)
+        fs_lic_present = bool(
+            os.environ.get("FS_LICENSE")
+            or (self.repo_root / "environments" / "freesurfer_license.txt").exists()
+        )
+        neuro_bins = {
+            b: shutil.which(b)
+            for b in ("fmriprep", "recon-all", "antsRegistration", "bet", "bids-validator")
+        }
+        pkgs = _installed_package_versions(("nibabel", "nilearn", "pybids", "dipy", "nipype", "kaggle"))
 
         report = {
             "github": git_state,
             "kaggle": kaggle_auth,
             "nsg": nsg_auth,
+            "brainlife": brainlife_auth,
+            "freesurfer_license_configured": fs_lic_present,
+            "local_system": {
+                "os_platform": platform.platform(),
+                "python_version": platform.python_version(),
+                "cpu_count": os.cpu_count(),
+                "ram_total_gb": _detect_total_ram_gb(),
+                "free_disk_gb": round(free_gb, 2),
+                "neuroimaging_binaries": neuro_bins,
+                "packages": pkgs,
+            },
             "local_container": container,
             "local_free_disk_gb": round(free_gb, 2),
             "colab_automation": {

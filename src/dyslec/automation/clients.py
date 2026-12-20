@@ -301,6 +301,13 @@ class NSGRestClient:
             "base_url": self.base_url,
         }
 
+    def list_public_tools(self) -> list[str]:
+        """Query live public NSG-R /tool XML registry to verify actual supported tool IDs."""
+        resp = requests.get(f"{self.base_url}/tool", timeout=self.timeout_sec)
+        resp.raise_for_status()
+        root = ET.fromstring(resp.text)
+        return sorted(el.text.strip() for el in root.findall(".//toolId") if el.text)
+
     @staticmethod
     def parse_job_status_xml(xml_text: str) -> dict[str, Any]:
         """Parse NSG-R XML jobstatus payload for terminalStage, failed, selfUri, resultsUri, and poll interval."""
@@ -439,3 +446,61 @@ class NSGRestClient:
             part.replace(target)
             saved.append(target)
         return saved
+
+
+class BrainlifeClient:
+    """Official Brainlife.io REST API / CLI client for zero-cost fMRIPrep & FreeSurfer apps."""
+
+    BASE_URL = "https://brainlife.io/api"
+    MRI_APP_IDS: dict[str, str] = {
+        "freesurfer": "58c56d92e13a50849b258801",
+        "fmriprep": "5c61c69f14027a01b14adcb3",
+    }
+
+    def __init__(self, timeout_sec: int = 30) -> None:
+        self.timeout_sec = timeout_sec
+
+    @staticmethod
+    def _load_jwt(jwt_path: str | Path | None = None) -> str | None:
+        env_jwt = os.environ.get("BRAINLIFE_JWT", "").strip()
+        if env_jwt:
+            return env_jwt
+        cfg = Path(jwt_path) if jwt_path else (Path.home() / ".config" / "brainlife.io" / ".jwt")
+        if cfg.exists():
+            val = cfg.read_text(encoding="utf-8").strip()
+            if val:
+                return val
+        return None
+
+    def check_auth_and_cli(self, jwt_path: str | Path | None = None) -> dict[str, Any]:
+        """Inspect Brainlife JWT token and Node/CLI availability without exposing secrets."""
+        jwt = self._load_jwt(jwt_path)
+        bl_cli = shutil.which("bl")
+        npm_cli = shutil.which("npm")
+        if jwt is None:
+            return {
+                "status": "AUTHENTICATION_REQUIRED",
+                "bl_cli_path": bl_cli,
+                "npm_available": npm_cli is not None,
+                "credentials": _redact_secret_status(False, "BRAINLIFE_JWT or ~/.config/brainlife.io/.jwt (via 'bl login')"),
+                "mri_app_ids": self.MRI_APP_IDS,
+                "message": "Install Brainlife CLI via npm ('npm install -g brainlife') and run 'bl login --ttl 7'.",
+            }
+        return {
+            "status": "IMPLEMENTED_AND_TESTED",
+            "bl_cli_path": bl_cli,
+            "npm_available": npm_cli is not None,
+            "credentials": _redact_secret_status(True, "brainlife_jwt_configured"),
+            "mri_app_ids": self.MRI_APP_IDS,
+        }
+
+    def query_apps(self, limit: int = 200) -> list[dict[str, Any]]:
+        """Query Brainlife warehouse app registry via public REST API."""
+        resp = requests.get(
+            f"{self.BASE_URL}/warehouse/app",
+            params={"limit": limit},
+            timeout=self.timeout_sec,
+        )
+        resp.raise_for_status()
+        return resp.json().get("apps", [])
+

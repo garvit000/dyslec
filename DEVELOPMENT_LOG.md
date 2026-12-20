@@ -144,3 +144,12 @@
 - Verified live `ds003126 v1.4.0` (`CC0`, `3.839 GB`, `639` files): `58` participants (`22 TD`, `20 DL`, `16 SpD`), `58` T1w, `174` `ses-2` BOLD runs, `168` `_events.tsv` (`6` missing-events runs confirmed in `DL`), `has_fmap_directory=False`, `RepetitionTime=2.34 s`, `PhaseEncodingDirection="j-"`, `SliceTiming` absent (`--ignore slicetiming` required), pilot `sub-047EPKL011005` (`11` files, `68.36 MB`, trial types `["fixation", "pseudohomophone", "word"]`).
 - Recorded real participant inventory in `MRI_PARTICIPANT_MANIFEST.csv` and honest `derivatives_generated=False` ledger in `REAL_MRI_DERIVATIVES_MANIFEST.csv` (`BLOCKED` at Stage 3–5 awaiting remote container execution auth).
 - Created `REAL_MRI_ACQUISITION_REPORT.md`, `REAL_MRI_PREPROCESSING_REPORT.md`, `REAL_MRI_QC_REPORT.md`, `REAL_MRI_PILOT_SUMMARY.md`, `MRI_PROCESSING_LOGS/`, `tests/unit/test_prompt10_pipeline.py`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 14. Prompt 10A Session Log (2026-12-20) — Live Endpoint Probes, Brainlife Discovery & Auth Gate
+
+- Verified `main` cleanly (`db53889`, `ecb6f60`) and all `6` `ETDD70` SHA-256 digests unchanged (`match=True`).
+- Probed live endpoints (`2026-12-20`): `NSG-R` `/tool` (`200 OK`, `23` tools — no `FREESURF_EXPANSE` or `FMRIPREP` in active public REST tools), `Kaggle API` (`401`, no token), `Brainlife API` (`200 OK`, hosts `brainlife/app-freesurfer` `58c56d92e13a50849b258801` and `brainlife/app-fmriprep` `5c61c69f14027a01b14adcb3`; local `npm.CMD` available, `bl` & `.jwt` absent).
+- Added `NSGRestClient.list_public_tools()`, `BrainlifeClient`, and expanded `AntigravityExecutionController.check_infrastructure_availability()` (`local_system` CPU/RAM/disk/binaries/packages + FreeSurfer license check), plus `tests/unit/test_prompt10a_readiness.py` (`72 passed in 68.50s`).
+- Created `PROMPT_10A_READINESS_AND_AUTH_REPORT.md` documenting exact external auth prerequisites (`GitHub GCM/SSH`, `Brainlife` `bl login`, `Kaggle` `kaggle.json`, `FreeSurfer` `license.txt`) and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
