@@ -171,3 +171,14 @@
 - Extended `BrainlifeClient` (`inspect_account_eligibility()`, `run_bl_cli()`) and built `src/dyslec/preprocessing/prompt10c_mri.py` + `scripts/run_prompt10c_pilot.py` + `tests/unit/test_prompt10c_pilot.py`.
 - Ran `scripts/run_prompt10c_pilot.py`: re-verified `sub-047EPKL011005` (`11` files, `68.36 MB`), `12.79 GB` free local storage (`storage_ok=True`), `app-fmriprep` (`5c61c69f14027a01b14adcb3`, `aroma=False`), and preserved QC thresholds (`mean FD <= 0.5 mm`, outliers `<= 25%`); stopped safely at `BLOCKED` (`MRI_PROCESSING_LOGS/prompt10c_execution.jsonl`) because `bl` CLI, Brainlife JWT, account eligibility, `--project-id`, and explicit upload/job authorizations are not yet provided.
 - Created `PROMPT_10C_PILOT_EXECUTION_REPORT.md` and updated `REAL_MRI_ACQUISITION_REPORT.md`, `REAL_MRI_PREPROCESSING_REPORT.md`, `REAL_MRI_QC_REPORT.md`, `REAL_MRI_PILOT_SUMMARY.md`, `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+
+---
+
+## 17. Prompt 10C-PRE Session Log (2026-12-22) — New Laptop Migration & Environment Restoration
+
+- Audited migrated Windows 11 laptop (`12` CPUs, `15.70 GB` RAM, `RTX 4050 6141 MiB`, `63.24 GB` free disk, `Python 3.13.12`, `Git 2.53.0`, `gh` logged in as `garvit000`, `npm` present; Docker/WSL2 Linux distro/Brainlife CLI/Kaggle JSON/NSG env vars/FreeSurfer licence absent).
+- Verified `main` cleanly synced at `59ccb55` (`0` ahead, `0` behind `origin/main`, zero hardcoded old-laptop paths in `src/`/`configs/`/`scripts/`).
+- Created gitignored `.venv` and installed `[ml,dev]` + `nibabel`, `nilearn`, `requests`; diagnosed `scikit-learn 1.10.0` (`penalty=` removal) & `nilearn 0.14.1` incompatibility, pinned `.venv` to `scikit-learn==1.7.2` + `nilearn==0.13.1`.
+- Verified `compileall` exit `0`, `.venv` `pytest` **`75 passed, 2 skipped, 1 failed`** (`test_bold_mask_atlas_bridge_and_s2_gm_fallback` fails due to `nilearn 0.13.1` `NiftiLabelsMasker.labels_` including background `0` in `mri_roi_masker.py:63`), `ETDD70` raw `6/6` SHA-256, `ds003126` pilot `11/11` SHA-256, and `verify-etdd70` `0/6` (gitignored `outputs/experiments/` pending transfer from old laptop).
+- Created `NEW_LAPTOP_SETUP_REPORT.md`, `NEW_LAPTOP_AUTHENTICATION_STATUS.md`, `NEW_LAPTOP_MISSING_FILES.md`, `PROMPT_10C_READINESS_REPORT.md`, and updated `PROJECT_STATUS.md`, `DEVELOPMENT_LOG.md`.
+- Stopped before executing Prompt 10C.

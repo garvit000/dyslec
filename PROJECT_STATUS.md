@@ -1,16 +1,16 @@
 # Project Status
 
 **Repository:** `https://github.com/garvit000/dyslec`  
-**Updated:** 2026-12-20  
+**Updated:** 2026-12-22 (New Laptop Migration — Prompt 10C-PRE)  
 **Research Title:** *Advancing Early Detection of Dyslexia by Leveraging AI and Neuroimaging for Enhanced Diagnosis*
 
 ---
 
 ## 1. Three-Track Status Summary
 
-- **Track A (`ETDD70` Complementary Child Eye-Tracking):** **FROZEN & VALIDATED (Prompts 7A, 8A, 8B, 8C Complete).** `E4` nested model selection `0.8345 ± 0.1517` Bal. Acc (`0.8286` pooled, `0.9050` fold-mean ROC-AUC); fixed `E4` `LogisticRegression` `0.8762 ± 0.0877`; `T4` primary contributor (`38.1–38.9%` SHAP share); `20`-perm pilot `p=0.0476` (confirmatory `1,000` perms deferred to HPC/cloud).
-- **Track B (`ds003126` Primary Child Neuroimaging):** **Prompt 10C Pilot Authorization & Pre-Flight Verification Complete (`BLOCKED` at Brainlife Auth & Explicit Upload/Submit Gate).**
-  - Re-verified live Brainlife `app-fmriprep` (`5c61c69f14027a01b14adcb3`, `nipreps/fmriprep:24.1.1`, `aroma=False`) and OpenNeuro `ds003126 v1.4.0` pilot `sub-047EPKL011005` (`11` expected files, `68.36 MB`, `12.79 GB` free local disk, `storage_ok=True`).
-  - Added `BrainlifeClient.inspect_account_eligibility()`, `prompt10c_mri.py`, and `scripts/run_prompt10c_pilot.py`; real pilot execution remains **`NOT_EXECUTED`** (`0` participants processed, `0` derivatives generated, `cohort_scaleup_authorized=False`) awaiting `npm install -g brainlife` + `bl login --ttl 7`, `--project-id`, and explicit upload/job confirmations ([PROMPT_10C_PILOT_EXECUTION_REPORT.md](file:///C:/Users/Alankriti%20Rastogi/Desktop/dyslexia/dyslec/PROMPT_10C_PILOT_EXECUTION_REPORT.md)).
-- **Track C (`taran_2024` & Prompt 9D Third Dataset Audit):** **`taran_2024` remains `BLOCKED_PENDING_PERMISSION`.** Prompt 9D API verification evaluated `10` candidates: identified `OpenNeuro ds005577` (`70` adults, `CC0`, `42.853 GB`) as primary adult MRI benchmark and `ds004786` (`40` adults, `CC0`, `31.683 GB`) as backup, while recommending **proceeding primarily with existing pediatric cohorts (`ETDD70` + `ds003126`)** because all verified open third candidates are adult or lack valid controls/labels/licences (`THIRD_DATASET_VERIFICATION_REPORT.md`).
+- **Track A (`ETDD70` Complementary Child Eye-Tracking):** **COMPLETED ON OLD LAPTOP (Prompts 7A, 8A, 8B, 8C); `outputs/experiments/` TRANSFER REQUIRED ON NEW LAPTOP.** Raw (`6/6` SHA-256) and processed/feature tables (`data/processed/etdd70/`) are verified present locally; the `6` frozen `outputs/experiments/etdd70_prompt{7a,8a,8b}/` artifacts (`verify-etdd70`) are gitignored and must be copied from the old laptop without retraining.
+- **Track B (`ds003126` Primary Child Neuroimaging):** **New Laptop `.venv` & Raw BIDS Restored (`59ccb55`); Prompt 10C `BLOCKED` at Brainlife Auth & Explicit Upload/Submit Gate.**
+  - Raw `ds003126 v1.4.0` (`642` files, `3.84 GB`) and pilot `sub-047EPKL011005` (`11/11` SHA-256 verified) are present locally with `63.24 GB` free disk (`Windows 11`, `12` CPUs, `15.70 GB` RAM, `RTX 4050`).
+  - Real pilot execution remains **`NOT_EXECUTED`** (`0` participants processed, `0` derivatives generated, `cohort_scaleup_authorized=False`) awaiting `npm install -g brainlife`, `bl login --ttl 7`, `--project-id`, and explicit upload/job confirmations.
+- **Track C (`taran_2024` & Prompt 9D Third Dataset Audit):** **`taran_2024` remains `BLOCKED_PENDING_PERMISSION`.** Prompt 9D identified `ds005577` (`70` adults) and `ds004786` (`40` adults) as optional adult-only exploratory candidates while prioritising existing pediatric cohorts (`ETDD70` + `ds003126`).
 - **Legacy `model/` (`Confused-EEG`):** Preserved untouched.
