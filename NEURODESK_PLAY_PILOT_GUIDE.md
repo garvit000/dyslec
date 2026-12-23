@@ -23,16 +23,18 @@
    bash ~/neurodesk_pilot_fmriprep.sh
    ```
    The script automatically:
-   - Fetches the **exact 11 pilot BIDS files (`~68.36 MB`) + root BIDS metadata** directly from OpenNeuro `ds003126` v1.4.0 (`CC0` public domain) — no slow manual browser upload of `.nii.gz` files needed.
-   - Loads `fmriprep/24.1.1` (or falls back to the available Neurodesk `fmriprep` module).
-   - Runs conservative volume-only `fMRIPrep` (`--fs-no-reconall --output-spaces MNI152NLin2009cAsym:res-2 --nprocs 2 --omp-nthreads 2 --mem-mb 8000 --notrack --skip-bids-validation`) with **slice-timing correction enabled** (all three pilot BOLD run JSONs contain verified 34-slice descending `SliceTiming` arrays for `TR = 2.34 s`).
-   - Verifies `sub-047EPKL011005.html` and packages outputs into `~/dyslec_pilot/sub-047EPKL011005_fmriprep_pilot.tar.gz`.
+   - Verifies/creates a writable FreeSurfer subjects directory (`~/freesurfer-subjects-dir`), exports `SUBJECTS_DIR`, and passes `--fs-subjects-dir`.
+   - Reuses already-downloaded BIDS files in `~/dyslec_pilot/bids` and isolates outputs in version-scoped directories (`derivatives/fmriprep-25.2.8/` and `work/fmriprep-25.2.8/`) so incomplete `24.1.1` runs cannot mix with `25.2.8`.
+   - Fetches any missing files from the **exact 11 pilot BIDS files (`~68.36 MB`) + root BIDS metadata** directly from OpenNeuro `ds003126` v1.4.0 (`CC0` public domain).
+   - Loads **`fmriprep/25.2.8`** (LTS, unflagged) and refuses to silently fall back to flagged `24.1.1`.
+   - Runs conservative volume-only `fMRIPrep` (`--fs-subjects-dir "${SUBJECTS_DIR}" --fs-no-reconall --output-spaces MNI152NLin2009cAsym:res-2 --nprocs 2 --omp-nthreads 2 --mem-mb 8000 --notrack --skip-bids-validation`) with **slice-timing correction enabled** (all three pilot BOLD run JSONs contain verified 34-slice descending `SliceTiming` arrays for `TR = 2.34 s`).
+   - Verifies `sub-047EPKL011005.html` and packages outputs into `~/dyslec_pilot/sub-047EPKL011005_fmriprep-25.2.8_pilot.tar.gz`.
 
 ---
 
 ## 3. Bring Pilot Derivatives Back Locally
 
-1. Download `~/dyslec_pilot/sub-047EPKL011005_fmriprep_pilot.tar.gz` from Neurodesk Play **before 30 days of inactivity** (Neurodesk purges inactive storage).
+1. Download `~/dyslec_pilot/sub-047EPKL011005_fmriprep-25.2.8_pilot.tar.gz` from Neurodesk Play **before 30 days of inactivity** (Neurodesk purges inactive storage).
 2. Extract it locally into `data/processed/ds003126/fmriprep_pilot/` (gitignored).
 3. Tell Antigravity when it is downloaded so we can run the real quantitative `MRIQualityController` check (`mean FD <= 0.5 mm`, outliers `<= 25%`) and generate the real pilot QC report.
 

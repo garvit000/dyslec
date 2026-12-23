@@ -2,14 +2,17 @@ environment_id: "neurodesk_play"
 platform: "neurodesk_play_browser_cloud"
 url: "https://play.neurodesk.org"
 raw_data_dir: "~/dyslec_pilot/bids"
-processed_data_dir: "~/dyslec_pilot/derivatives"
+processed_data_dir: "~/dyslec_pilot/derivatives/fmriprep-25.2.8"
 manifests_dir: "~/dyslec_pilot/manifests"
 outputs_dir: "~/dyslec_pilot/outputs"
-temp_work_dir: "~/dyslec_pilot/work"
+temp_work_dir: "~/dyslec_pilot/work/fmriprep-25.2.8"
+fs_subjects_dir: "~/freesurfer-subjects-dir"
 min_free_disk_gb: 5.0
 max_cpus: 2
 max_ram_gb: 8.0
-fmriprep_version: "24.1.1"
+fmriprep_version: "25.2.8"
+fmriprep_flagged_versions_excluded:
+  - "24.1.1" # Flagged in nipreps/fmriprep/.versions.json (precomputed FreeSurfer BOLD-Anat coregistration bug)
 pilot_subject: "sub-047EPKL011005"
 output_spaces:
   - "MNI152NLin2009cAsym:res-2"
@@ -17,4 +20,4 @@ fs_no_reconall: true
 slice_timing_correction: true # All 3 pilot run JSONs contain verified 34-slice descending SliceTiming (TR=2.34s)
 skip_bids_validation: true
 allow_cloud_upload: false # Public CC0 ds003126 pilot fetched directly from OpenNeuro CRN snapshot 1.4.0
-notes: "Zero-budget alternative to Brainlife.io using GitHub login. Suitable for single-subject pilot (--fs-no-reconall) within shared cloud resource limits; 30-day inactivity purge applies."
+notes: "Zero-budget alternative to Brainlife.io using GitHub login. Uses unflagged fMRIPrep 25.2.8 LTS with version-isolated derivatives/work dirs and explicit SUBJECTS_DIR / --fs-subjects-dir. 30-day inactivity purge applies."
