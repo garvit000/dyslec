@@ -14,7 +14,7 @@ pilot_subject: "sub-047EPKL011005"
 output_spaces:
   - "MNI152NLin2009cAsym:res-2"
 fs_no_reconall: true
-ignore_steps:
-  - "slicetiming"
+slice_timing_correction: true # All 3 pilot run JSONs contain verified 34-slice descending SliceTiming (TR=2.34s)
+skip_bids_validation: true
 allow_cloud_upload: false # Public CC0 ds003126 pilot fetched directly from OpenNeuro CRN snapshot 1.4.0
 notes: "Zero-budget alternative to Brainlife.io using GitHub login. Suitable for single-subject pilot (--fs-no-reconall) within shared cloud resource limits; 30-day inactivity purge applies."

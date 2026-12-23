@@ -27,7 +27,9 @@ mkdir -p "${BIDS_DIR}/${SUB_DIR}/ses-1/anat" \
          "${DERIV_DIR}" \
          "${WORK_DIR}"
 
-echo "=== Free disk space before download ==="
+echo "=== Neurodesk host resources (CPU / RAM / disk) ==="
+nproc 2>/dev/null || true
+free -h 2>/dev/null || true
 df -h "${HOME}"
 
 fetch_file() {
@@ -67,19 +69,18 @@ elif ! command -v fmriprep >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "=== Running fMRIPrep pilot (${SUB_DIR}, volume-only --fs-no-reconall) ==="
+echo "=== Running fMRIPrep pilot (${SUB_DIR}, STC enabled, volume-only --fs-no-reconall) ==="
 fmriprep "${BIDS_DIR}" "${DERIV_DIR}" participant \
   --participant-label "${SUB}" \
   --fs-license-file "${FS_LICENSE}" \
   --fs-no-reconall \
   --output-spaces MNI152NLin2009cAsym:res-2 \
-  --ignore slicetiming \
   --nprocs 2 \
   --omp-nthreads 2 \
   --mem-mb 8000 \
   --work-dir "${WORK_DIR}" \
   --notrack \
-  --skip_bids_validation
+  --skip-bids-validation
 
 echo "=== Verifying pilot outputs ==="
 ls -lh "${DERIV_DIR}/${SUB_DIR}.html"

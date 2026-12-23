@@ -31,3 +31,9 @@ Thumbs.db
 # Stage 4+ raw/processed data, manifests, and experiment outputs
 data/
 outputs/
+
+# FreeSurfer licences and local credential files (never commit)
+license.txt
+freesurfer_license.txt
+.freesurfer/
+*.jwt
