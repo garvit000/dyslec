@@ -1,0 +1,20 @@
+environment_id: "neurodesk_play"
+platform: "neurodesk_play_browser_cloud"
+url: "https://play.neurodesk.org"
+raw_data_dir: "~/dyslec_pilot/bids"
+processed_data_dir: "~/dyslec_pilot/derivatives"
+manifests_dir: "~/dyslec_pilot/manifests"
+outputs_dir: "~/dyslec_pilot/outputs"
+temp_work_dir: "~/dyslec_pilot/work"
+min_free_disk_gb: 5.0
+max_cpus: 2
+max_ram_gb: 8.0
+fmriprep_version: "24.1.1"
+pilot_subject: "sub-047EPKL011005"
+output_spaces:
+  - "MNI152NLin2009cAsym:res-2"
+fs_no_reconall: true
+ignore_steps:
+  - "slicetiming"
+allow_cloud_upload: false # Public CC0 ds003126 pilot fetched directly from OpenNeuro CRN snapshot 1.4.0
+notes: "Zero-budget alternative to Brainlife.io using GitHub login. Suitable for single-subject pilot (--fs-no-reconall) within shared cloud resource limits; 30-day inactivity purge applies."
