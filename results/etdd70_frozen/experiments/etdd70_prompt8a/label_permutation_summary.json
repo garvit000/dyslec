@@ -1,0 +1,17 @@
+{
+  "n_valid_permutations": 20,
+  "n_failed_permutations": 0,
+  "observed_outer_bal_acc": 0.8345238095238097,
+  "observed_pooled_bal_acc": 0.8285714285714285,
+  "empirical_p_outer_bal_acc": 0.047619047619047616,
+  "empirical_p_pooled_bal_acc": 0.047619047619047616,
+  "null_outer_mean": 0.48299999999999993,
+  "null_outer_std": 0.05987929609957455,
+  "null_outer_min": 0.4019047619047619,
+  "null_outer_max": 0.6092857142857143,
+  "null_outer_q95": 0.5969377705627705,
+  "n_null_ge_observed_outer": 0,
+  "mean_runtime_per_perm_sec": 3974.724,
+  "total_runtime_sec": 79494.488,
+  "null_plot": "outputs\\experiments\\etdd70_prompt8a\\plots\\label_permutation_null_distribution.png"
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "etdd70_prompt7a_main",
+  "experiment_id": "etdd70_prompt7a",
+  "dataset_id": "etdd70",
+  "status": "completed",
+  "random_seed": 42,
+  "git_commit": "d6ffc2d",
+  "created_at_utc": "2026-12-18T15:18:45.000404+00:00",
+  "finished_at_utc": "2026-12-18T15:25:40.247297+00:00",
+  "error": null,
+  "artifacts": {
+    "config_snapshot": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\config_snapshot.yaml",
+    "split_manifest": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\split_manifest.json",
+    "experiment_results": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\experiment_results.csv",
+    "fold_metrics": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\fold_metrics.csv",
+    "hyperparameter_search_results": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\hyperparameter_search_results.csv",
+    "oof_predictions": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\oof_predictions.csv",
+    "overfitting_assessment": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\overfitting_assessment.csv",
+    "reproducibility_manifest": "outputs\\experiments\\etdd70_prompt7a\\etdd70\\etdd70_prompt7a_main\\reproducibility_manifest.json"
+  }
+}

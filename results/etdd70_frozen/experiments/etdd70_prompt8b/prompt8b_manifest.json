@@ -1,0 +1,22 @@
+{
+  "experiment_id": "etdd70_prompt8b",
+  "git_commit_base": "c941d40",
+  "random_seed": 42,
+  "prompt8a_status": "not_executed_pending",
+  "elapsed_sec": 630.042,
+  "outputs_consumed_mb": 1.446,
+  "remaining_free_disk_gb": 17.38,
+  "n_baseline_variants": 6,
+  "n_task_ablation_rows": 42,
+  "n_feature_reduction_rows": 36,
+  "n_sensitivity_rows": 28,
+  "n_learning_curve_rows": 12,
+  "n_calibration_rows": 8,
+  "plots": {
+    "baseline_vs_advanced": "outputs\\experiments\\etdd70_prompt8b\\plots\\baseline_vs_advanced_e4.png",
+    "task_ablation": "outputs\\experiments\\etdd70_prompt8b\\plots\\task_ablation_comparison.png",
+    "feature_reduction": "outputs\\experiments\\etdd70_prompt8b\\plots\\feature_reduction_comparison.png",
+    "learning_curves": "outputs\\experiments\\etdd70_prompt8b\\plots\\learning_curves_e4.png",
+    "calibration_curves": "outputs\\experiments\\etdd70_prompt8b\\plots\\calibration_curves_e4.png"
+  }
+}

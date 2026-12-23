@@ -1,13 +1,14 @@
 # Prompt 10D — Final GitHub Research Results Preservation Report
 
 **Date:** 2026-12-24 | **Branch:** `main` | **Pre-Mirror Pushed Commit:** `cbd1e00` (`59ccb55..cbd1e00` fast-forward push verified)  
-**Mirror Directory:** `results/etdd70_frozen/` | **SHA-256 Manifest:** `results/etdd70_frozen/SHA256_MANIFEST.csv`
+**Mirror Directory:** `results/etdd70_frozen/` (mirrors `outputs/<rel>` at `results/etdd70_frozen/<rel>` so `.gitignore`'s unanchored `outputs/` rule remains unchanged) | **SHA-256 Manifest:** `results/etdd70_frozen/SHA256_MANIFEST.csv`
 
 ---
 
 ## 1. Published Mirror Summary
 
 - **Total Published Research Files:** **`97` files (`7,265,114` bytes / `6.929 MB`)** + `SHA256_MANIFEST.csv` (`97` rows) = **`98` tracked files** under `results/etdd70_frozen/`.
+- **Gitignore Note:** Commit `1b9c4a0` initially committed only `PROMPT_10D_GITHUB_PRESERVATION_AUDIT.md`, `PROMPT_10D_GITHUB_PRESERVATION_REPORT.md`, and `results/etdd70_frozen/SHA256_MANIFEST.csv` because `.gitignore` contains an unanchored `outputs/` rule that matched `results/etdd70_frozen/outputs/`. Rather than modifying `.gitignore` or rewriting history, the mirrored subdirectories were placed directly under `results/etdd70_frozen/` (`datasets/`, `experiments/`, `features/`, `preprocessing/`), preserving each file's original `outputs/...` path in `SHA256_MANIFEST.csv` (`source_path`) and committed as a follow-up fast-forward commit.
 - **Originals Preserved Unchanged:** `outputs/`, `data/`, `.gitignore`, and all `150` `.joblib` pipelines remain completely untouched and excluded from Git.
 - **Privacy, Secret & Licensing Scan:**
   - Secret/token/private-key/email scan across all text/JSON/CSV/YAML candidates: **`0` hits**.

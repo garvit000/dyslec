@@ -1,0 +1,428 @@
+{
+  "openneuro": [
+    {
+      "dataset_id": "ds006636",
+      "accessible": true,
+      "tag": "1.4.0",
+      "name": "Morphological Awareness in Readers With and Without Dyslexia",
+      "license": "CC0",
+      "doi": "doi:10.18112/openneuro.ds006636.v1.4.0",
+      "size_gb": 57.933,
+      "total_files": 1960,
+      "summary_n_subjects": 204,
+      "modalities": [
+        "mri"
+      ],
+      "tasks": [
+        "Auditory Morphology",
+        "Visual Morphology"
+      ],
+      "participants_tsv_audit": {
+        "non_subject_root_files": [
+          "CHANGES",
+          "dataset_description.json",
+          ".gitattributes",
+          "participants.tsv",
+          "task-AM_events.tsv",
+          "task-VM_events.tsv",
+          ".datalad",
+          "derivatives"
+        ],
+        "phenotype_files": [],
+        "n_rows_participants_tsv": 204,
+        "columns": [
+          "participant_id"
+        ]
+      }
+    },
+    {
+      "dataset_id": "ds005577",
+      "accessible": true,
+      "tag": "1.0.0",
+      "name": "Functional and structural differences in adults with dyslexia",
+      "license": "CC0",
+      "doi": "doi:10.18112/openneuro.ds005577.v1.0.0",
+      "size_gb": 42.853,
+      "total_files": 1414,
+      "summary_n_subjects": 70,
+      "modalities": [
+        "mri"
+      ],
+      "tasks": [
+        "covert letter fluency task",
+        "lexical decision task",
+        "visual rhyme decision task",
+        "read",
+        "rhyme",
+        "wgen"
+      ],
+      "participants_tsv_audit": {
+        "non_subject_root_files": [
+          "CHANGES",
+          "README",
+          "dataset_description.json",
+          ".gitattributes",
+          "participants.json",
+          "participants.tsv",
+          "task-read_bold.json",
+          "task-read_events.json",
+          "task-read_events.tsv",
+          "task-rhyme_bold.json",
+          "task-rhyme_events.json",
+          "task-rhyme_events.tsv",
+          "task-wgen_bold.json",
+          "task-wgen_events.json",
+          "task-wgen_events.tsv",
+          ".datalad",
+          "sourcedata"
+        ],
+        "phenotype_files": [],
+        "n_rows_participants_tsv": 70,
+        "columns": [
+          "participant_id",
+          "group",
+          "age",
+          "sex",
+          "handedness"
+        ],
+        "counts_group": {
+          "control": 35,
+          "dyslexia": 35
+        },
+        "age_min": 17.0,
+        "age_max": 37.0,
+        "age_mean": 23.33
+      }
+    },
+    {
+      "dataset_id": "ds004786",
+      "accessible": true,
+      "tag": "1.0.1",
+      "name": "MorphoSem",
+      "license": "CC0",
+      "doi": "doi:10.18112/openneuro.ds004786.v1.0.1",
+      "size_gb": 31.683,
+      "total_files": 1169,
+      "summary_n_subjects": 40,
+      "modalities": [
+        "mri"
+      ],
+      "tasks": [
+        "localizerpinel",
+        "morphosem",
+        "morphosemnoimage"
+      ],
+      "participants_tsv_audit": {
+        "non_subject_root_files": [
+          "CHANGES",
+          "README",
+          "dataset_description.json",
+          ".gitattributes",
+          "participants.json",
+          "participants.tsv",
+          ".datalad",
+          "code",
+          "sourcedata"
+        ],
+        "phenotype_files": [],
+        "n_rows_participants_tsv": 40,
+        "columns": [
+          "participant_id",
+          "sex",
+          "age",
+          "group"
+        ],
+        "age_min": 20.0,
+        "age_max": 29.0,
+        "age_mean": 23.2,
+        "counts_group": {
+          "CTL": 20,
+          "DYS": 20
+        }
+      }
+    },
+    {
+      "dataset_id": "ds005341",
+      "accessible": true,
+      "tag": "2.3.0",
+      "name": "PREDYS",
+      "license": "CC0",
+      "doi": "doi:10.18112/openneuro.ds005341.v2.3.0",
+      "size_gb": 121.195,
+      "total_files": 4419,
+      "summary_n_subjects": 49,
+      "modalities": [
+        "mri"
+      ],
+      "tasks": [
+        "WordReading",
+        "StatisticalLearning",
+        "ArchiLocalizer"
+      ],
+      "participants_tsv_audit": {
+        "non_subject_root_files": [
+          "CHANGES",
+          "README",
+          "dataset_description.json",
+          ".gitattributes",
+          "participants.json",
+          "participants.tsv",
+          ".datalad",
+          "code",
+          "derivatives",
+          "sourcedata"
+        ],
+        "phenotype_files": [],
+        "n_rows_participants_tsv": 49,
+        "columns": [
+          "participant_id",
+          "sex",
+          "age",
+          "code"
+        ],
+        "age_min": 19.0,
+        "age_max": 31.0,
+        "age_mean": 22.78
+      }
+    },
+    {
+      "dataset_id": "ds009097",
+      "accessible": true,
+      "tag": "1.0.0",
+      "name": "Resting-state EEG of children with developmental dyslexia before and after 60 sessions of Auto Train Brain neurofeedback and multisensory learning",
+      "license": "CC0",
+      "doi": "doi:10.18112/openneuro.ds009097.v1.0.0",
+      "size_gb": 0.012,
+      "total_files": 90,
+      "summary_n_subjects": 15,
+      "modalities": [
+        "eeg"
+      ],
+      "tasks": [
+        "rest"
+      ],
+      "participants_tsv_audit": {
+        "non_subject_root_files": [
+          "CHANGES",
+          "README",
+          "dataset_description.json",
+          ".gitattributes",
+          "datacite.yml",
+          "participants.json",
+          "participants.tsv",
+          ".datalad",
+          "code",
+          "derivatives"
+        ],
+        "phenotype_files": [],
+        "n_rows_participants_tsv": 15,
+        "columns": [
+          "participant_id",
+          "group",
+          "sessions_available"
+        ],
+        "counts_group": {
+          "dyslexia": 15
+        }
+      }
+    },
+    {
+      "dataset_id": "ds003604",
+      "accessible": true,
+      "tag": "1.0.7",
+      "name": "A longitudinal neuroimaging dataset on language processing in children ages 5, 7, and 9 years old",
+      "license": "CC0",
+      "doi": "doi:10.18112/openneuro.ds003604.v1.0.7",
+      "size_gb": 678.673,
+      "total_files": 16634,
+      "summary_n_subjects": 322,
+      "modalities": [
+        "mri"
+      ],
+      "tasks": [
+        "Grammaticality Task",
+        "Sound Task",
+        "Plausability Task",
+        "Meaning Task"
+      ],
+      "participants_tsv_audit": {
+        "non_subject_root_files": [
+          "CHANGES",
+          "README",
+          "dataset_description.json",
+          ".bidsignore",
+          ".gitattributes",
+          "participants.json",
+          "participants.tsv",
+          "task-Gram_bold.json",
+          "task-Gram_events.json",
+          "task-Phon_bold.json",
+          "task-Phon_events.json",
+          "task-Plaus_bold.json",
+          "task-Plaus_events.json",
+          "task-Sem_bold.json",
+          "task-Sem_events.json",
+          ".datalad",
+          "code",
+          "derivatives",
+          "phenotype",
+          "stimuli"
+        ],
+        "phenotype_files": [
+          "adhd-rs.json",
+          "celf-5.json",
+          "ctopp-2.json",
+          "delv.json",
+          "gfta.json",
+          "kbit.json",
+          "wj-iii.json",
+          "ses-5",
+          "ses-7",
+          "ses-9"
+        ],
+        "n_rows_participants_tsv": 322,
+        "columns": [
+          "participant_id",
+          "birthdate",
+          "sex",
+          "handedness_ses-5",
+          "handedness_ses-7",
+          "handedness_ses-9",
+          "ses-5_date_ST",
+          "ses-7_date_ST",
+          "ses-9_date_ST",
+          "ses-5_grade",
+          "ses-7_grade",
+          "ses-9_grade"
+        ]
+      }
+    }
+  ],
+  "figshare_benfatto_2016": {
+    "collection_id": 3521379,
+    "accessible": true,
+    "title": "Screening for Dyslexia Using Eye Tracking During Reading",
+    "doi": "10.6084/m9.figshare.c.3521379.v1",
+    "n_articles": 1,
+    "article_details": [
+      {
+        "id": 4204824,
+        "title": "Recording Data",
+        "license": {
+          "value": null,
+          "name": null,
+          "url": null
+        },
+        "doi": "10.6084/m9.figshare.4204824.v1",
+        "files": [
+          {
+            "name": "Recording Data.zip",
+            "size_bytes": 3744901
+          }
+        ]
+      }
+    ],
+    "total_mb": 3.57
+  },
+  "zenodo_search": [
+    {
+      "zenodo_id": 17513247,
+      "doi": "10.5281/zenodo.17513247",
+      "title": "ETDD70: Eye-Tracking Dyslexia Dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "n_files": 6,
+      "total_mb": 148.69
+    },
+    {
+      "zenodo_id": 14852659,
+      "doi": "10.5281/zenodo.14852659",
+      "title": "Synthetic Dyslexia Handwriting Dataset (YOLO-Format)",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "n_files": 1,
+      "total_mb": 120.53
+    },
+    {
+      "zenodo_id": 5361049,
+      "doi": "10.5281/zenodo.5361049",
+      "title": "dataset VHSS+AVG vs Tachidino treatment of dyslexia",
+      "access_right": "restricted",
+      "license": null,
+      "n_files": 0,
+      "total_mb": 0.0
+    },
+    {
+      "zenodo_id": 17094810,
+      "doi": "10.5281/zenodo.17094810",
+      "title": "All Countries' Dataset",
+      "access_right": "restricted",
+      "license": "cc-by-4.0",
+      "n_files": 0,
+      "total_mb": 0.0
+    },
+    {
+      "zenodo_id": 19935250,
+      "doi": "10.5281/zenodo.19935250",
+      "title": "Dyslexia, Diagnosis, and Disability Discourse: A Case Study of Academic Advisers in Higher Education",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "n_files": 1,
+      "total_mb": 0.49
+    },
+    {
+      "zenodo_id": 7820168,
+      "doi": "10.5281/zenodo.7820168",
+      "title": "Dataset of code metrics - Extension",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "n_files": 2,
+      "total_mb": 1177.87
+    },
+    {
+      "zenodo_id": 11373251,
+      "doi": "10.5281/zenodo.11373251",
+      "title": "Dataset",
+      "access_right": "restricted",
+      "license": "cc-by-4.0",
+      "n_files": 0,
+      "total_mb": 0.0
+    },
+    {
+      "zenodo_id": 5361479,
+      "doi": "10.5281/zenodo.5361479",
+      "title": "Dataset on follow-up results of Tachidino treatment of dyslexia",
+      "access_right": "restricted",
+      "license": null,
+      "n_files": 0,
+      "total_mb": 0.0
+    },
+    {
+      "zenodo_id": 25017834,
+      "doi": "10.5281/zenodo.25017834",
+      "title": "INNOVATIVE  APPROACHES TO TEACHING ENGLISH TO STUDENTS WITH SIGNS OF DYSLEXIA: TOWARDS AN INCLUSIVE AND MULTISENSORY PEDAGOGY",
+      "access_right": "open",
+      "license": null,
+      "n_files": 1,
+      "total_mb": 0.37
+    },
+    {
+      "zenodo_id": 15080493,
+      "doi": "10.5281/zenodo.15080493",
+      "title": "data",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "n_files": 8,
+      "total_mb": 43742.38
+    }
+  ],
+  "mendeley_ld_eeg": {
+    "dataset_id": "7j7n2r2zcm",
+    "accessible": true,
+    "name": null,
+    "doi": null,
+    "license": null,
+    "n_files": 0,
+    "total_mb": 0.0
+  }
+}

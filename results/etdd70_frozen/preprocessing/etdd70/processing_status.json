@@ -1,0 +1,702 @@
+{
+  "1003": {
+    "subject_id": "1003",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:01.809443+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1009": {
+    "subject_id": "1009",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:17.165554+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1016": {
+    "subject_id": "1016",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:02.257365+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1019": {
+    "subject_id": "1019",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:02.718619+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1021": {
+    "subject_id": "1021",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:17.596088+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1033": {
+    "subject_id": "1033",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:03.159032+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1038": {
+    "subject_id": "1038",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:18.165285+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1040": {
+    "subject_id": "1040",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:03.633527+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1058": {
+    "subject_id": "1058",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:04.049252+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1065": {
+    "subject_id": "1065",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:04.581505+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1073": {
+    "subject_id": "1073",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:04.986342+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1075": {
+    "subject_id": "1075",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:05.422702+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1082": {
+    "subject_id": "1082",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:18.718380+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1090": {
+    "subject_id": "1090",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:05.821926+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1095": {
+    "subject_id": "1095",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:06.244432+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1109": {
+    "subject_id": "1109",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:06.605401+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1113": {
+    "subject_id": "1113",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:19.185803+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1115": {
+    "subject_id": "1115",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:19.592387+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1134": {
+    "subject_id": "1134",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:20.062145+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1145": {
+    "subject_id": "1145",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:06.988347+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1160": {
+    "subject_id": "1160",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:07.410305+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1166": {
+    "subject_id": "1166",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:20.549402+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1169": {
+    "subject_id": "1169",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:07.813633+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1174": {
+    "subject_id": "1174",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:20.969786+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1186": {
+    "subject_id": "1186",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:08.261793+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1187": {
+    "subject_id": "1187",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:08.730212+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1189": {
+    "subject_id": "1189",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:09.197074+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1209": {
+    "subject_id": "1209",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:09.621078+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1235": {
+    "subject_id": "1235",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:10.063943+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1254": {
+    "subject_id": "1254",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:10.519433+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1255": {
+    "subject_id": "1255",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:10.968275+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1257": {
+    "subject_id": "1257",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:11.391192+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1258": {
+    "subject_id": "1258",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:11.879408+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1263": {
+    "subject_id": "1263",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:12.305885+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1271": {
+    "subject_id": "1271",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:12.751956+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1274": {
+    "subject_id": "1274",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:13.189712+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1284": {
+    "subject_id": "1284",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:13.627212+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1300": {
+    "subject_id": "1300",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:21.496407+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1312": {
+    "subject_id": "1312",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:21.968873+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1314": {
+    "subject_id": "1314",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:14.017645+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1318": {
+    "subject_id": "1318",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:14.510407+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1322": {
+    "subject_id": "1322",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:14.956214+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1345": {
+    "subject_id": "1345",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:15.411152+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1349": {
+    "subject_id": "1349",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:22.385072+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1350": {
+    "subject_id": "1350",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:22.908641+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1377": {
+    "subject_id": "1377",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:15.846296+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1380": {
+    "subject_id": "1380",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:16.275695+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1398": {
+    "subject_id": "1398",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:16.721361+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1405": {
+    "subject_id": "1405",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:23.396496+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1417": {
+    "subject_id": "1417",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:23.796500+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1421": {
+    "subject_id": "1421",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:24.325729+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1459": {
+    "subject_id": "1459",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:24.889129+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1476": {
+    "subject_id": "1476",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:25.402408+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1571": {
+    "subject_id": "1571",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:25.865772+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1582": {
+    "subject_id": "1582",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:26.311315+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1591": {
+    "subject_id": "1591",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:26.811883+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1626": {
+    "subject_id": "1626",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:27.251075+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1693": {
+    "subject_id": "1693",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:27.755534+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1729": {
+    "subject_id": "1729",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:28.587460+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1744": {
+    "subject_id": "1744",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:29.089757+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1760": {
+    "subject_id": "1760",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:29.466894+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1858": {
+    "subject_id": "1858",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:30.096747+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1859": {
+    "subject_id": "1859",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:30.736336+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1869": {
+    "subject_id": "1869",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:31.158639+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1879": {
+    "subject_id": "1879",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:31.596279+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1903": {
+    "subject_id": "1903",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:32.181316+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1913": {
+    "subject_id": "1913",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:32.724482+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1929": {
+    "subject_id": "1929",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:33.425510+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1993": {
+    "subject_id": "1993",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:34.029512+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  },
+  "1996": {
+    "subject_id": "1996",
+    "status": "completed",
+    "updated_at_utc": "2026-12-17T19:03:34.523486+00:00",
+    "error": null,
+    "metadata": {
+      "tasks_complete": 3,
+      "max_missing_gaze_pct": 0.0
+    }
+  }
+}

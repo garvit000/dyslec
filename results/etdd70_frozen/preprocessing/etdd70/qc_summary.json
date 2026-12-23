@@ -1,0 +1,32 @@
+{
+  "dataset_id": "etdd70",
+  "n_participants_total": 70,
+  "n_participants_eligible": 70,
+  "n_participants_excluded": 0,
+  "class_counts_eligible": {
+    "non-dyslexic": 35,
+    "dyslexic": 35
+  },
+  "appledouble_audit": {
+    "appledouble_files_found": 841,
+    "appledouble_magic_verified": 841
+  },
+  "real_csvs_processed": 840,
+  "total_exact_duplicates_found": 0,
+  "total_invalid_rows_found": 0,
+  "max_raw_missing_gaze_pct_observed": 0.0,
+  "cleaned_parquet_files": [
+    "data\\processed\\etdd70\\T1_Syllables\\raw_cleaned.parquet",
+    "data\\processed\\etdd70\\T1_Syllables\\fixations_cleaned.parquet",
+    "data\\processed\\etdd70\\T1_Syllables\\saccades_cleaned.parquet",
+    "data\\processed\\etdd70\\T1_Syllables\\metrics_cleaned.parquet",
+    "data\\processed\\etdd70\\T4_Meaningful_Text\\raw_cleaned.parquet",
+    "data\\processed\\etdd70\\T4_Meaningful_Text\\fixations_cleaned.parquet",
+    "data\\processed\\etdd70\\T4_Meaningful_Text\\saccades_cleaned.parquet",
+    "data\\processed\\etdd70\\T4_Meaningful_Text\\metrics_cleaned.parquet",
+    "data\\processed\\etdd70\\T5_Pseudo_Text\\raw_cleaned.parquet",
+    "data\\processed\\etdd70\\T5_Pseudo_Text\\fixations_cleaned.parquet",
+    "data\\processed\\etdd70\\T5_Pseudo_Text\\saccades_cleaned.parquet",
+    "data\\processed\\etdd70\\T5_Pseudo_Text\\metrics_cleaned.parquet"
+  ]
+}

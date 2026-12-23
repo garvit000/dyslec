@@ -1,0 +1,93 @@
+{
+  "dataset_id": "etdd70",
+  "n_participants": 70,
+  "unique_subject_ids": 70,
+  "class_distribution": {
+    "non-dyslexic": 35,
+    "dyslexic": 35
+  },
+  "n_features_per_task": {
+    "T1_Syllables": 33,
+    "T4_Meaningful_Text": 33,
+    "T5_Pseudo_Text": 33
+  },
+  "n_features_combined_3task": 99,
+  "n_features_contrasts": 4,
+  "n_features_combined_total": 103,
+  "n_features_qc_pupil_separate": 12,
+  "feature_to_participant_ratio_per_task": 0.471,
+  "feature_to_participant_ratio_combined": 1.471,
+  "forbidden_feature_hits": [],
+  "non_numeric_columns": [],
+  "infinite_value_columns": {},
+  "missing_value_columns": {},
+  "constant_columns": [
+    "T1_n_between_line_regress_trial",
+    "T4_n_between_line_regress_trial",
+    "T5_n_between_line_regress_trial"
+  ],
+  "high_collinear_pairs_ge_098_count": 26,
+  "high_collinear_pairs_sample": [
+    {
+      "feature_a": "T1_n_sacc_trial",
+      "feature_b": "T1_n_fix_trial",
+      "abs_r": 1.0
+    },
+    {
+      "feature_a": "T1_dwell_time_trial_ms",
+      "feature_b": "T1_sum_fix_dur_ms",
+      "abs_r": 0.9989
+    },
+    {
+      "feature_a": "T1_n_within_line_regress_trial",
+      "feature_b": "T1_n_regress_trial",
+      "abs_r": 1.0
+    },
+    {
+      "feature_a": "T1_subline_mean_dwell_ms",
+      "feature_b": "T1_sum_fix_dur_ms",
+      "abs_r": 0.999
+    },
+    {
+      "feature_a": "T1_subline_mean_dwell_ms",
+      "feature_b": "T1_dwell_time_trial_ms",
+      "abs_r": 0.9995
+    },
+    {
+      "feature_a": "T1_line_mean_dwell_ms",
+      "feature_b": "T1_sum_fix_dur_ms",
+      "abs_r": 0.9986
+    },
+    {
+      "feature_a": "T1_line_mean_dwell_ms",
+      "feature_b": "T1_dwell_time_trial_ms",
+      "abs_r": 0.9996
+    },
+    {
+      "feature_a": "T1_line_mean_dwell_ms",
+      "feature_b": "T1_subline_mean_dwell_ms",
+      "abs_r": 0.9998
+    },
+    {
+      "feature_a": "T4_n_sacc_trial",
+      "feature_b": "T4_n_fix_trial",
+      "abs_r": 1.0
+    },
+    {
+      "feature_a": "T4_dwell_time_trial_ms",
+      "feature_b": "T4_sum_fix_dur_ms",
+      "abs_r": 0.9996
+    }
+  ],
+  "execution_time_sec": 43.388,
+  "peak_traced_memory_mb": 1096.02,
+  "saved_feature_files": [
+    "data\\processed\\etdd70\\features\\etdd70_labels.parquet",
+    "data\\processed\\etdd70\\features\\etdd70_features_T1_Syllables.parquet",
+    "data\\processed\\etdd70\\features\\etdd70_features_T4_Meaningful_Text.parquet",
+    "data\\processed\\etdd70\\features\\etdd70_features_T5_Pseudo_Text.parquet",
+    "data\\processed\\etdd70\\features\\etdd70_features_combined_3task.parquet",
+    "data\\processed\\etdd70\\features\\etdd70_features_combined_with_contrasts.parquet",
+    "data\\processed\\etdd70\\features\\etdd70_qc_pupil_separate.parquet"
+  ]
+}

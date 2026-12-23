@@ -1,0 +1,24 @@
+{
+  "n_total_participants": 58,
+  "primary_smri_eligible": 42,
+  "primary_smri_by_group": {
+    "TD": 22,
+    "DL": 20
+  },
+  "primary_task_fmri_eligible": 41,
+  "primary_task_fmri_by_group": {
+    "TD": 22,
+    "DL": 19
+  },
+  "exploratory_spd_smri_eligible": 16,
+  "exploratory_spd_task_fmri_eligible": 16,
+  "total_bold_runs": 174,
+  "eligible_bold_runs": 168,
+  "excluded_bold_runs": 6,
+  "t1w_orientations": [
+    "RAS"
+  ],
+  "bold_orientations": [
+    "LAS"
+  ]
+}

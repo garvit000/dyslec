@@ -1,0 +1,116 @@
+feature_name,task,category,unit,role,description
+T1_n_fix_trial,T1_Syllables,fixation,count,primary_predictive,Author-supplied total fixation count in trial
+T1_sum_fix_dur_ms,T1_Syllables,fixation,ms,primary_predictive,Author-supplied sum of fixation durations in trial
+T1_mean_fix_dur_ms,T1_Syllables,fixation,ms,primary_predictive,Author-supplied mean fixation duration in trial
+T1_median_fix_dur_ms,T1_Syllables,fixation,ms,primary_predictive,Median of fixation duration_ms across trial fixations
+T1_std_fix_dur_ms,T1_Syllables,fixation,ms,primary_predictive,Sample SD (ddof=1) of fixation duration_ms
+T1_q90_fix_dur_ms,T1_Syllables,fixation,ms,primary_predictive,90th percentile of fixation duration_ms
+T1_fix_rate_hz,T1_Syllables,fixation,fixations/s,primary_predictive,n_fix_trial divided by raw recording duration ((t_max - t_min)/1e6 s)
+T1_mean_fix_disp_x,T1_Syllables,fixation,deg/px_unit,primary_predictive,Mean horizontal fixation dispersion (disp_x)
+T1_mean_fix_disp_y,T1_Syllables,fixation,deg/px_unit,primary_predictive,Mean vertical fixation dispersion (disp_y)
+T1_n_sacc_trial,T1_Syllables,saccade,count,primary_predictive,Author-supplied total saccade count in trial
+T1_mean_sacc_dur_ms,T1_Syllables,saccade,ms,primary_predictive,Author-supplied mean saccade duration in trial
+T1_median_sacc_dur_ms,T1_Syllables,saccade,ms,primary_predictive,Median saccade duration_ms across trial saccades
+T1_mean_sacc_ampl_px,T1_Syllables,saccade,px,primary_predictive,Author-supplied mean saccade amplitude in trial
+T1_median_sacc_ampl_px,T1_Syllables,saccade,px,primary_predictive,Median saccade ampl across trial saccades
+T1_std_sacc_ampl_px,T1_Syllables,saccade,px,primary_predictive,Sample SD (ddof=1) of saccade ampl
+T1_mean_sacc_avg_vel,T1_Syllables,saccade,px/s,primary_predictive,Mean saccade avg_vel across trial saccades
+T1_mean_sacc_peak_vel,T1_Syllables,saccade,px/s,primary_predictive,Mean saccade peak_vel across trial saccades
+T1_backward_sacc_prop,T1_Syllables,saccade,"proportion [0,1]",primary_predictive,Fraction of saccades with end_x - start_x < 0
+T1_ratio_progress_regress,T1_Syllables,saccade,ratio,primary_predictive,Author-supplied progressive-to-regressive ratio
+T1_dwell_time_trial_ms,T1_Syllables,reading_aoi,ms,primary_predictive,Author-supplied total trial dwell/reading duration
+T1_n_regress_trial,T1_Syllables,reading_aoi,count,primary_predictive,Author-supplied total regressions in trial
+T1_n_within_line_regress_trial,T1_Syllables,reading_aoi,count,primary_predictive,Author-supplied within-line regressions
+T1_n_between_line_regress_trial,T1_Syllables,reading_aoi,count,primary_predictive,Author-supplied between-line regressions
+T1_subline_mean_dwell_ms,T1_Syllables,reading_aoi,ms,primary_predictive,Mean dwell_time_aoi over aoi_kind == 'subline'
+T1_subline_mean_first_fix_dur_ms,T1_Syllables,reading_aoi,ms,primary_predictive,Mean first_fix_dur_aoi over visited subline AOIs
+T1_subline_mean_first_visit_dwell_ms,T1_Syllables,reading_aoi,ms,primary_predictive,Mean dwell_time_first_visit_aoi over subline AOIs
+T1_subline_mean_rereading_dwell_ms,T1_Syllables,reading_aoi,ms,primary_predictive,Mean dwell_time_rereading_aoi over subline AOIs
+T1_subline_mean_revisits,T1_Syllables,reading_aoi,count/AOI,primary_predictive,Mean n_revisits_aoi over subline AOIs
+T1_subline_skipped_prop,T1_Syllables,reading_aoi,"proportion [0,1]",primary_predictive,Mean skipped_aoi across subline AOIs
+T1_line_mean_dwell_ms,T1_Syllables,reading_aoi,ms,primary_predictive,Mean dwell_time_aoi over aoi_kind == 'line'
+T1_line_mean_rereading_dwell_ms,T1_Syllables,reading_aoi,ms,primary_predictive,Mean dwell_time_rereading_aoi over line AOIs
+T1_line_mean_revisits,T1_Syllables,reading_aoi,count/line,primary_predictive,Mean n_revisits_aoi over line AOIs
+T1_reading_speed_aoi_per_sec,T1_Syllables,reading_aoi,AOIs/s,primary_predictive,n_subline_aois divided by (dwell_time_trial_ms / 1000)
+T1_qc_zero_gaze_both_pct,T1_Syllables,qc_pupil,%,qc_only_separate,Percentage of raw samples with zero-encoded gaze in both eyes
+T1_qc_valid_pupil_pct,T1_Syllables,qc_pupil,%,qc_only_separate,Percentage of raw samples with pupil_left > 0 and pupil_right > 0
+T1_pupil_left_valid_mean,T1_Syllables,qc_pupil,mm_device_units,qc_only_separate,Mean left pupil over pupil_left > 0 samples
+T1_pupil_right_valid_mean,T1_Syllables,qc_pupil,mm_device_units,qc_only_separate,Mean right pupil over pupil_right > 0 samples
+T4_n_fix_trial,T4_Meaningful_Text,fixation,count,primary_predictive,Author-supplied total fixation count in trial
+T4_sum_fix_dur_ms,T4_Meaningful_Text,fixation,ms,primary_predictive,Author-supplied sum of fixation durations in trial
+T4_mean_fix_dur_ms,T4_Meaningful_Text,fixation,ms,primary_predictive,Author-supplied mean fixation duration in trial
+T4_median_fix_dur_ms,T4_Meaningful_Text,fixation,ms,primary_predictive,Median of fixation duration_ms across trial fixations
+T4_std_fix_dur_ms,T4_Meaningful_Text,fixation,ms,primary_predictive,Sample SD (ddof=1) of fixation duration_ms
+T4_q90_fix_dur_ms,T4_Meaningful_Text,fixation,ms,primary_predictive,90th percentile of fixation duration_ms
+T4_fix_rate_hz,T4_Meaningful_Text,fixation,fixations/s,primary_predictive,n_fix_trial divided by raw recording duration ((t_max - t_min)/1e6 s)
+T4_mean_fix_disp_x,T4_Meaningful_Text,fixation,deg/px_unit,primary_predictive,Mean horizontal fixation dispersion (disp_x)
+T4_mean_fix_disp_y,T4_Meaningful_Text,fixation,deg/px_unit,primary_predictive,Mean vertical fixation dispersion (disp_y)
+T4_n_sacc_trial,T4_Meaningful_Text,saccade,count,primary_predictive,Author-supplied total saccade count in trial
+T4_mean_sacc_dur_ms,T4_Meaningful_Text,saccade,ms,primary_predictive,Author-supplied mean saccade duration in trial
+T4_median_sacc_dur_ms,T4_Meaningful_Text,saccade,ms,primary_predictive,Median saccade duration_ms across trial saccades
+T4_mean_sacc_ampl_px,T4_Meaningful_Text,saccade,px,primary_predictive,Author-supplied mean saccade amplitude in trial
+T4_median_sacc_ampl_px,T4_Meaningful_Text,saccade,px,primary_predictive,Median saccade ampl across trial saccades
+T4_std_sacc_ampl_px,T4_Meaningful_Text,saccade,px,primary_predictive,Sample SD (ddof=1) of saccade ampl
+T4_mean_sacc_avg_vel,T4_Meaningful_Text,saccade,px/s,primary_predictive,Mean saccade avg_vel across trial saccades
+T4_mean_sacc_peak_vel,T4_Meaningful_Text,saccade,px/s,primary_predictive,Mean saccade peak_vel across trial saccades
+T4_backward_sacc_prop,T4_Meaningful_Text,saccade,"proportion [0,1]",primary_predictive,Fraction of saccades with end_x - start_x < 0
+T4_ratio_progress_regress,T4_Meaningful_Text,saccade,ratio,primary_predictive,Author-supplied progressive-to-regressive ratio
+T4_dwell_time_trial_ms,T4_Meaningful_Text,reading_aoi,ms,primary_predictive,Author-supplied total trial dwell/reading duration
+T4_n_regress_trial,T4_Meaningful_Text,reading_aoi,count,primary_predictive,Author-supplied total regressions in trial
+T4_n_within_line_regress_trial,T4_Meaningful_Text,reading_aoi,count,primary_predictive,Author-supplied within-line regressions
+T4_n_between_line_regress_trial,T4_Meaningful_Text,reading_aoi,count,primary_predictive,Author-supplied between-line regressions
+T4_subline_mean_dwell_ms,T4_Meaningful_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_aoi over aoi_kind == 'subline'
+T4_subline_mean_first_fix_dur_ms,T4_Meaningful_Text,reading_aoi,ms,primary_predictive,Mean first_fix_dur_aoi over visited subline AOIs
+T4_subline_mean_first_visit_dwell_ms,T4_Meaningful_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_first_visit_aoi over subline AOIs
+T4_subline_mean_rereading_dwell_ms,T4_Meaningful_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_rereading_aoi over subline AOIs
+T4_subline_mean_revisits,T4_Meaningful_Text,reading_aoi,count/AOI,primary_predictive,Mean n_revisits_aoi over subline AOIs
+T4_subline_skipped_prop,T4_Meaningful_Text,reading_aoi,"proportion [0,1]",primary_predictive,Mean skipped_aoi across subline AOIs
+T4_line_mean_dwell_ms,T4_Meaningful_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_aoi over aoi_kind == 'line'
+T4_line_mean_rereading_dwell_ms,T4_Meaningful_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_rereading_aoi over line AOIs
+T4_line_mean_revisits,T4_Meaningful_Text,reading_aoi,count/line,primary_predictive,Mean n_revisits_aoi over line AOIs
+T4_reading_speed_aoi_per_sec,T4_Meaningful_Text,reading_aoi,AOIs/s,primary_predictive,n_subline_aois divided by (dwell_time_trial_ms / 1000)
+T4_qc_zero_gaze_both_pct,T4_Meaningful_Text,qc_pupil,%,qc_only_separate,Percentage of raw samples with zero-encoded gaze in both eyes
+T4_qc_valid_pupil_pct,T4_Meaningful_Text,qc_pupil,%,qc_only_separate,Percentage of raw samples with pupil_left > 0 and pupil_right > 0
+T4_pupil_left_valid_mean,T4_Meaningful_Text,qc_pupil,mm_device_units,qc_only_separate,Mean left pupil over pupil_left > 0 samples
+T4_pupil_right_valid_mean,T4_Meaningful_Text,qc_pupil,mm_device_units,qc_only_separate,Mean right pupil over pupil_right > 0 samples
+T5_n_fix_trial,T5_Pseudo_Text,fixation,count,primary_predictive,Author-supplied total fixation count in trial
+T5_sum_fix_dur_ms,T5_Pseudo_Text,fixation,ms,primary_predictive,Author-supplied sum of fixation durations in trial
+T5_mean_fix_dur_ms,T5_Pseudo_Text,fixation,ms,primary_predictive,Author-supplied mean fixation duration in trial
+T5_median_fix_dur_ms,T5_Pseudo_Text,fixation,ms,primary_predictive,Median of fixation duration_ms across trial fixations
+T5_std_fix_dur_ms,T5_Pseudo_Text,fixation,ms,primary_predictive,Sample SD (ddof=1) of fixation duration_ms
+T5_q90_fix_dur_ms,T5_Pseudo_Text,fixation,ms,primary_predictive,90th percentile of fixation duration_ms
+T5_fix_rate_hz,T5_Pseudo_Text,fixation,fixations/s,primary_predictive,n_fix_trial divided by raw recording duration ((t_max - t_min)/1e6 s)
+T5_mean_fix_disp_x,T5_Pseudo_Text,fixation,deg/px_unit,primary_predictive,Mean horizontal fixation dispersion (disp_x)
+T5_mean_fix_disp_y,T5_Pseudo_Text,fixation,deg/px_unit,primary_predictive,Mean vertical fixation dispersion (disp_y)
+T5_n_sacc_trial,T5_Pseudo_Text,saccade,count,primary_predictive,Author-supplied total saccade count in trial
+T5_mean_sacc_dur_ms,T5_Pseudo_Text,saccade,ms,primary_predictive,Author-supplied mean saccade duration in trial
+T5_median_sacc_dur_ms,T5_Pseudo_Text,saccade,ms,primary_predictive,Median saccade duration_ms across trial saccades
+T5_mean_sacc_ampl_px,T5_Pseudo_Text,saccade,px,primary_predictive,Author-supplied mean saccade amplitude in trial
+T5_median_sacc_ampl_px,T5_Pseudo_Text,saccade,px,primary_predictive,Median saccade ampl across trial saccades
+T5_std_sacc_ampl_px,T5_Pseudo_Text,saccade,px,primary_predictive,Sample SD (ddof=1) of saccade ampl
+T5_mean_sacc_avg_vel,T5_Pseudo_Text,saccade,px/s,primary_predictive,Mean saccade avg_vel across trial saccades
+T5_mean_sacc_peak_vel,T5_Pseudo_Text,saccade,px/s,primary_predictive,Mean saccade peak_vel across trial saccades
+T5_backward_sacc_prop,T5_Pseudo_Text,saccade,"proportion [0,1]",primary_predictive,Fraction of saccades with end_x - start_x < 0
+T5_ratio_progress_regress,T5_Pseudo_Text,saccade,ratio,primary_predictive,Author-supplied progressive-to-regressive ratio
+T5_dwell_time_trial_ms,T5_Pseudo_Text,reading_aoi,ms,primary_predictive,Author-supplied total trial dwell/reading duration
+T5_n_regress_trial,T5_Pseudo_Text,reading_aoi,count,primary_predictive,Author-supplied total regressions in trial
+T5_n_within_line_regress_trial,T5_Pseudo_Text,reading_aoi,count,primary_predictive,Author-supplied within-line regressions
+T5_n_between_line_regress_trial,T5_Pseudo_Text,reading_aoi,count,primary_predictive,Author-supplied between-line regressions
+T5_subline_mean_dwell_ms,T5_Pseudo_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_aoi over aoi_kind == 'subline'
+T5_subline_mean_first_fix_dur_ms,T5_Pseudo_Text,reading_aoi,ms,primary_predictive,Mean first_fix_dur_aoi over visited subline AOIs
+T5_subline_mean_first_visit_dwell_ms,T5_Pseudo_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_first_visit_aoi over subline AOIs
+T5_subline_mean_rereading_dwell_ms,T5_Pseudo_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_rereading_aoi over subline AOIs
+T5_subline_mean_revisits,T5_Pseudo_Text,reading_aoi,count/AOI,primary_predictive,Mean n_revisits_aoi over subline AOIs
+T5_subline_skipped_prop,T5_Pseudo_Text,reading_aoi,"proportion [0,1]",primary_predictive,Mean skipped_aoi across subline AOIs
+T5_line_mean_dwell_ms,T5_Pseudo_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_aoi over aoi_kind == 'line'
+T5_line_mean_rereading_dwell_ms,T5_Pseudo_Text,reading_aoi,ms,primary_predictive,Mean dwell_time_rereading_aoi over line AOIs
+T5_line_mean_revisits,T5_Pseudo_Text,reading_aoi,count/line,primary_predictive,Mean n_revisits_aoi over line AOIs
+T5_reading_speed_aoi_per_sec,T5_Pseudo_Text,reading_aoi,AOIs/s,primary_predictive,n_subline_aois divided by (dwell_time_trial_ms / 1000)
+T5_qc_zero_gaze_both_pct,T5_Pseudo_Text,qc_pupil,%,qc_only_separate,Percentage of raw samples with zero-encoded gaze in both eyes
+T5_qc_valid_pupil_pct,T5_Pseudo_Text,qc_pupil,%,qc_only_separate,Percentage of raw samples with pupil_left > 0 and pupil_right > 0
+T5_pupil_left_valid_mean,T5_Pseudo_Text,qc_pupil,mm_device_units,qc_only_separate,Mean left pupil over pupil_left > 0 samples
+T5_pupil_right_valid_mean,T5_Pseudo_Text,qc_pupil,mm_device_units,qc_only_separate,Mean right pupil over pupil_right > 0 samples
+contrast_T5_vs_T4_mean_fix_dur_ratio,cross_task_contrast,task_contrast,ratio,optional_contrast,T5_mean_fix_dur_ms / T4_mean_fix_dur_ms
+contrast_T5_vs_T4_reading_speed_ratio,cross_task_contrast,task_contrast,ratio,optional_contrast,T5_reading_speed_aoi_per_sec / T4_reading_speed_aoi_per_sec
+contrast_T5_vs_T4_backward_sacc_diff,cross_task_contrast,task_contrast,difference,optional_contrast,T5_backward_sacc_prop - T4_backward_sacc_prop
+contrast_T1_vs_T4_mean_fix_dur_ratio,cross_task_contrast,task_contrast,ratio,optional_contrast,T1_mean_fix_dur_ms / T4_mean_fix_dur_ms
