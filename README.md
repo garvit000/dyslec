@@ -1,76 +1,54 @@
 # Dyslec
 
-## What is Dyslec
-Dyslec is an open-source project made for analysis of our research on *Advancing Early Detection of Dyslexia by Leveraging AI and Neuroimaging for Enhanced Diagnosis*.
+**Umbrella Research Title:** *Advancing Early Detection of Dyslexia by Leveraging AI and Neuroimaging for Enhanced Diagnosis*
 
-The working pipeline in this repository is the **EEG confusion classifier**: a fully-connected Keras network trained on the Confused-EEG dataset. The eye-tracking, handwriting, and fMRI directories hold dataset documentation and exploratory scripts for planned work.
+**Dyslec** is an open, modular, leakage-resistant 8-layer research framework (`src/dyslec/`) for evaluating pediatric dyslexia screening across **independent** eye-tracking and neuroimaging cohorts.
 
-## Datasets
-Datasets are **not** included in this repository (they are large and separately licensed). Download them and extract into the paths below:
+---
 
-| Dataset | Source | Extract to |
-| --- | --- | --- |
-| EEG Confusion Data | [Kaggle](https://www.kaggle.com/datasets/wanghaohan/confused-eeg) | `model/datasets/eeg/` |
-| ETDD70 Eye-Tracking | [Zenodo](https://doi.org/10.5281/zenodo.13332134) | `model/datasets/eye-tracking/` |
+## Project Status (December 25, 2026)
 
-The EEG pipeline requires exactly these two files:
+| Component / Dataset | Status | Summary |
+|---|---|---|
+| **`ETDD70` Eye-Tracking (`n = 70`)** | **Completed & Frozen** | `5 × 3` nested CV across 6 model families, 20-perm full nested-selection null, SHAP/held-out permutation XAI, ablations, calibration, bootstrap CIs & Holm tests. `E4` Logistic Regression: **outer ROC-AUC `0.9384 ± 0.0806`**, pooled OOF AUC **`0.9184`**, accuracy **`0.8714`**, **preliminary** 20-perm **`p = 0.0476`**. Frozen mirror in [`results/etdd70_frozen/`](results/etdd70_frozen/). |
+| **`ds003126 v1.4.0` MRI Pilot (`sub-047EPKL011005`)** | **Preprocessing Pass / Motion QC Fail** | Genuine Neurodesk Play **`fMRIPrep 25.2.8`** pilot completed (`No errors to report!`, slice-timing correction applied on `3/3` runs, `1.636 GiB`). Motion QC failed prespecified limits (`mean FD <= 0.5 mm`, `FD > 0.5 mm <= 25%`) on `3/3` runs (`31.01% / 48.06% / 52.46%` outliers). |
+| **`ds003126` `MRIQC 22.0.6` Screening (`n = 58`)** | **Completed** | Public `OpenNeuroDerivatives/ds003126-mriqc` (`CC0`, `58/58` matched; `v1.1.0` proxy source). Mean `fd_mean`: `DL 0.664`, `SpD 0.637`, `TD 0.558 mm`. |
+| **`Prompt 11C` (`sub-047EPKL014062`, `TD`)** | **Preflight Complete / Pending Execution** | `11/11` BIDS SHA-256 verified; `sub-047EPKL012074` (`DL`) queued after `TD` review. |
+| **Full-Cohort `ds003126` ML & Multimodal Fusion** | **Not Completed** | Pending dedicated storage (`~65.4 GiB` needed vs. `46.67 GB` free locally). Disjoint cohorts — no participant-level fusion is claimed. |
+| **`taran_2024` rs-fMRI Connectivity** | **Blocked (`BLOCKED_PENDING_PERMISSION`)** | Retained in registry; no participant data downloaded. |
+| **Legacy `model/` (`Confused-EEG`)** | **Preserved & Isolated** | Original adult cognitive-confusion Keras classifier (`SubjectID`/`VideoID` present); **not** a dyslexia biomarker. |
+
+---
+
+## Final Deliverables
+
+- **Research Paper:** [FINAL_RESEARCH_PAPER.md](FINAL_RESEARCH_PAPER.md)
+- **Results Summary & Figures:** [FINAL_RESULTS_SUMMARY.md](FINAL_RESULTS_SUMMARY.md)
+- **Presentation Deck (Marp):** [FINAL_PRESENTATION.md](FINAL_PRESENTATION.md)
+- **Reproducibility & Checklist:** [REPRODUCIBILITY_AND_SUBMISSION_CHECKLIST.md](REPRODUCIBILITY_AND_SUBMISSION_CHECKLIST.md)
+- **Pilot & Cohort Reports:** [PROMPT_10G_MRI_PILOT_QC_REPORT.md](PROMPT_10G_MRI_PILOT_QC_REPORT.md), [PROMPT_11A_MRI_COHORT_PREPROCESSING_PLAN.md](PROMPT_11A_MRI_COHORT_PREPROCESSING_PLAN.md), [PROMPT_11B_MRIQC_AND_BATCH_REPORT.md](PROMPT_11B_MRIQC_AND_BATCH_REPORT.md)
+
+---
+
+## Quick Verification
+
+```powershell
+.\.venv\Scripts\python.exe scripts/antigravity_controller.py verify-etdd70
+.\.venv\Scripts\python.exe -m compileall -q src scripts tests
+.\.venv\Scripts\python.exe -m pytest tests/unit -q --tb=no
+```
+
+*(Raw datasets, MRI archives, FreeSurfer `license.txt`, and local `outputs/` are strictly gitignored. See [REPRODUCIBILITY_AND_SUBMISSION_CHECKLIST.md](REPRODUCIBILITY_AND_SUBMISSION_CHECKLIST.md) for full setup details.)*
+
+---
+
+## Repository Layout
+
 ```text
-model/datasets/eeg/EEG_data.csv
-model/datasets/eeg/demographic_info.csv
+src/dyslec/        # 8-layer modular ML, QC, preprocessing, XAI, and reporting package
+scripts/           # Controlled acquisition, Neurodesk fMRIPrep 25.2.8 runners, integrity controller
+configs/           # Dataset, preprocessing, experiment, and environment YAML configs
+results/etdd70_frozen/  # 97 SHA-256-verified frozen ETDD70 research artifacts + manifest
+tests/             # Unit and integration tests
+model/             # Preserved legacy Confused-EEG pipeline (separate from dyslexia experiments)
 ```
-
-## Getting Started
-
-### 1. Install dependencies
-```bash
-cd model
-pip install -r requirements.txt
-```
-`nilearn`/`nibabel` are only needed for the optional fMRI viewer, and `pytest` only for the tests.
-
-### 2. Run inference
-A pre-trained model (`dyslexia_model.h5`) is committed, so you can predict without training. From the `model` directory:
-```bash
-python run.py                  # score a random sample from the dataset
-python run.py --sample 328     # score a specific row
-python run.py --seed 42        # reproducible random sample
-python run.py --features 6 51 14493 1071485 35687 180000 8695 26390 41 21219 7 75667 11 25
-```
-`--features` takes the 14 raw values in the order printed by the script, and is the only mode that works without the dataset present.
-
-> **Note**: `run.py` works around Keras version drift (the `quantization_config` and `renorm` arguments that older saved models carry) by stripping those arguments at load time, so it is not tied to one TensorFlow version.
-
-### 3. Train from scratch
-```bash
-python train.py
-```
-This writes:
-- `dyslexia_model.h5` — the trained network
-- `scaler.joblib` and `features.json` — the fitted `StandardScaler` and feature order, which `run.py` loads so inference scales inputs exactly as training did
-- `plots/accuracy.png` and `plots/loss.png` — training curves
-
-The scaler is fit on the **training split only**, so validation and test statistics do not leak into training. Current held-out test accuracy is ~94.5%.
-
-If you train with an older checkpoint and no `scaler.joblib` is present, `run.py` warns and refits a scaler on the full dataset as a fallback — re-run `train.py` to remove the warning.
-
-### 4. Run the tests
-```bash
-python -m pytest test_model.py
-```
-Tests skip automatically when the model or dataset is missing.
-
-## Repository layout
-```text
-model/
-  train.py        # trains the EEG classifier, saves model + scaler + plots
-  run.py          # inference CLI
-  test_model.py   # smoke tests for the pipeline
-  view_fmri.py    # optional standalone fMRI scan viewer
-  eeg-analysis-of-confusion-for-dyslexia-diagnosis.{py,ipynb}
-                  # original exploratory Kaggle notebook and its export
-  datasets/       # dataset docs; data itself is gitignored
-```
-
-## Caveats
-- `SubjectID` and `VideoID` are used as input features. They carry real signal on this dataset but are identifiers, not physiological measurements, so accuracy here will not transfer directly to unseen subjects or videos.
-- The exploratory notebook (`eeg-analysis-of-confusion-for-dyslexia-diagnosis.py`) is kept for reference and reflects the original Kaggle environment; `train.py` is the maintained path.
