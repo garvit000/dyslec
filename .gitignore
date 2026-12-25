@@ -37,3 +37,8 @@ license.txt
 freesurfer_license.txt
 .freesurfer/
 *.jwt
+
+# Downloaded MRI archives and checksum sidecars (never commit)
+*.tar.gz
+*.tar.gz.sha256
+*.sha256
