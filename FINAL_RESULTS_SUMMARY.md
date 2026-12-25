@@ -13,8 +13,9 @@
 | **`ds003126` MRI Pilot (`sub-047EPKL011005`)** | **`PREPROCESSING PASS / MOTION QC FAIL`** | Genuine Neurodesk **`fMRIPrep 25.2.8`** (`No errors to report!`, STC applied on `3/3` runs, `1.636 GiB` archive). Prespecified motion QC failed on `3/3` runs (`31.01% / 48.06% / 52.46%` FD `> 0.5 mm`). |
 | **`ds003126` `MRIQC` Screening (`n = 58`)** | **`COMPLETED`** | Public `MRIQC 22.0.6` (`CC0`, `58/58` matched). Mean `fd_mean`: `DL 0.664`, `SpD 0.637`, `TD 0.558 mm`. |
 | **`Prompt 11C` (`sub-047EPKL014062`, `TD`)** | **`PREFLIGHT COMPLETE / EXECUTION PENDING`** | `11/11` BIDS SHA-256 verified; `sub-047EPKL012074` (`DL`) queued behind it. |
-| **Full-Cohort `ds003126` ML & Multimodal Fusion** | **`NOT COMPLETED`** | Uncompleted due to local disk constraint (`46.67 GB` free vs. `~65.4 GiB` needed) and disjoint cohorts (no fusion claimed). |
-| **`taran_2024` rs-fMRI Connectivity** | **`BLOCKED_PENDING_PERMISSION`** | Zero participant data downloaded. |
+| **Full-Cohort `ds003126` ML & Multimodal Fusion** | **`NOT COMPLETED`** | `ds003126` is a preprocessing/QC feasibility component only. No participant-level fusion between `ETDD70`, `ds003126`, and handwriting has been completed. |
+| **Handwriting Analysis** | **`PROPOSED / FUTURE WORK`** | Stub only (`model/datasets/hand-writing/data.yaml`); no model trained. Audited synthetic dataset (`Zenodo 14852659`) uses character-level labels (`Normal`/`Reversal`/`Corrected`), unsuitable for clinical screening. See [HANDWRITING_COMPONENT_AUDIT.md](HANDWRITING_COMPONENT_AUDIT.md). |
+| **`taran_2024` rs-fMRI Connectivity** | **`REMOVED FROM ACTIVE SCOPE`** | Historical `BLOCKED_PENDING_PERMISSION` & leakage audit retained for provenance ([PROMPT_12_TARAN_AUDIT_AND_DECISION.md](PROMPT_12_TARAN_AUDIT_AND_DECISION.md)); zero participant data downloaded. |
 | **Legacy `model/` (`Confused-EEG`)** | **`ISOLATED & PRESERVED`** | Adult cognitive-confusion baseline untouched. |
 
 ---

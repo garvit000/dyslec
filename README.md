@@ -14,8 +14,9 @@
 | **`ds003126 v1.4.0` MRI Pilot (`sub-047EPKL011005`)** | **Preprocessing Pass / Motion QC Fail** | Genuine Neurodesk Play **`fMRIPrep 25.2.8`** pilot completed (`No errors to report!`, slice-timing correction applied on `3/3` runs, `1.636 GiB`). Motion QC failed prespecified limits (`mean FD <= 0.5 mm`, `FD > 0.5 mm <= 25%`) on `3/3` runs (`31.01% / 48.06% / 52.46%` outliers). |
 | **`ds003126` `MRIQC 22.0.6` Screening (`n = 58`)** | **Completed** | Public `OpenNeuroDerivatives/ds003126-mriqc` (`CC0`, `58/58` matched; `v1.1.0` proxy source). Mean `fd_mean`: `DL 0.664`, `SpD 0.637`, `TD 0.558 mm`. |
 | **`Prompt 11C` (`sub-047EPKL014062`, `TD`)** | **Preflight Complete / Pending Execution** | `11/11` BIDS SHA-256 verified; `sub-047EPKL012074` (`DL`) queued after `TD` review. |
-| **Full-Cohort `ds003126` ML & Multimodal Fusion** | **Not Completed** | Pending dedicated storage (`~65.4 GiB` needed vs. `46.67 GB` free locally). Disjoint cohorts — no participant-level fusion is claimed. |
-| **`taran_2024` rs-fMRI Connectivity** | **Blocked (`BLOCKED_PENDING_PERMISSION`)** | Retained in registry; no participant data downloaded. |
+| **Full-Cohort `ds003126` ML & Multimodal Fusion** | **Not Completed** | `ds003126` is a preprocessing/QC feasibility component only. No participant-level fusion between `ETDD70`, `ds003126`, and handwriting has been completed. |
+| **Handwriting Analysis** | **Proposed Future Work** | Placeholder stub only (`model/datasets/hand-writing/data.yaml`); no model trained. Audited synthetic dataset (`Zenodo 14852659`) uses character-level labels (`Normal`/`Reversal`/`Corrected`), not diagnosed child-level labels. See [HANDWRITING_COMPONENT_AUDIT.md](HANDWRITING_COMPONENT_AUDIT.md). |
+| **`taran_2024` rs-fMRI Connectivity** | **Removed from Active Scope** | Historical `BLOCKED_PENDING_PERMISSION` & leakage audit retained for provenance ([PROMPT_12_TARAN_AUDIT_AND_DECISION.md](PROMPT_12_TARAN_AUDIT_AND_DECISION.md)); zero participant data downloaded. |
 | **Legacy `model/` (`Confused-EEG`)** | **Preserved & Isolated** | Original adult cognitive-confusion Keras classifier (`SubjectID`/`VideoID` present); **not** a dyslexia biomarker. |
 
 ---

@@ -28,12 +28,13 @@ paginate: true
 
 | Dataset | Status | Cohort | Notes |
 |---|---|---|---|
-| **`ETDD70`** (`CC-BY-4.0`) | **Completed & Frozen** | `70` children (`35/35`) | `250 Hz`, 3 reading tasks (`T1`, `T4`, `T5`); `841` AppleDouble `._*` excluded |
-| **`ds003126 v1.4.0`** (`CC0`) | **Pilot + `MRIQC` Done** | `58` children (`22 TD / 20 DL / 16 SpD`) | `3.839 GB` BIDS; `174/174` BOLD have `SliceTiming`; cohort ML **pending** |
-| **`taran_2024`** | **Blocked** | Pending licence | Zero participant data downloaded |
+| **`ETDD70`** (`CC-BY-4.0`) | **Completed & Validated** | `70` children (`35/35`) | Primary completed classification benchmark; `841` AppleDouble `._*` excluded |
+| **`ds003126 v1.4.0`** (`CC0`) | **Preprocessing & QC Feasibility** | `58` children (`22 TD / 20 DL / 16 SpD`) | `fMRIPrep 25.2.8` pilot + `MRIQC 22.0.6`; **not** a completed MRI classifier |
+| **Handwriting** | **Proposed Future Work** | No local dataset | Stub only; synthetic `Zenodo 14852659` has character-level labels (unsuitable for clinical screening) |
+| **`taran_2024`** | **Removed from Active Scope** | Zero data downloaded | Historical `BLOCKED_PENDING_PERMISSION` & leakage audit kept for provenance |
 | **`Confused-EEG` (`model/`)** | **Legacy / Isolated** | Adult MOOC learners | Confusion task, **not** dyslexia |
 
-*No participant-level multimodal fusion is claimed between disjoint cohorts.*
+*No participant-level fusion between `ETDD70`, `ds003126`, and handwriting has been completed.*
 
 ---
 
@@ -136,9 +137,10 @@ Top `E4` Logistic Regression drivers align directly with reading neuroscience:
 
 ## 10. Limitations & Future Work
 
-- Full-cohort `ds003126` task-fMRI/sMRI preprocessing, GLM/ROI extraction, and ML classification are **uncompleted**.
-- `taran_2024` remains **`BLOCKED_PENDING_PERMISSION`**.
-- **No participant-level eye-tracking/fMRI fusion** (disjoint cohorts).
+- Full-cohort `ds003126` task-fMRI/sMRI classification is **uncompleted** (feasibility & QC only).
+- `taran_2024` is **removed from active scope** (historical audit retained for provenance).
+- **Handwriting** is **proposed future work only** (no model trained; synthetic `Zenodo 14852659` rejected as character-level).
+- **No participant-level fusion** between `ETDD70`, `ds003126`, and handwriting has been completed.
 - `ETDD70` has `n = 70` (wide 95% CIs, moderate fold-rank stability); requires multi-site/multi-language external validation.
 - Research benchmark only — **not** a clinically validated diagnostic tool.
 
@@ -147,5 +149,5 @@ Top `E4` Logistic Regression drivers align directly with reading neuroscience:
 ## 11. Reproducibility & Final Takeaway
 
 - **Frozen Mirror on GitHub:** `results/etdd70_frozen/` (`97` artifacts + `SHA256_MANIFEST.csv`, `6/6` protected checksums verified).
-- **Safe Regression Tests:** `compileall` exit `0`; `pytest tests/unit` **`77 passed, 1 known nilearn 0.13.1 compatibility failure`**.
+- **Safe Regression Tests:** `compileall` exit `0`; `pytest tests/unit` **`78 passed in 37.07s`** (`0` failed, `0` skipped, after `c765d06` `nilearn` fix).
 - **Core Takeaway:** Simple, leakage-resistant, reading-science-aligned models outperform overparameterized pipelines on small pediatric cohorts—and honest QC gates are essential before scaling neuroimaging compute.
