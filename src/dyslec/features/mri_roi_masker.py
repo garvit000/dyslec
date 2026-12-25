@@ -59,11 +59,27 @@ def extract_masked_roi_timeseries(
         masked_atlas_img = nib.Nifti1Image(masked_atlas.astype(np.int32), atlas_img.affine)
         masker = NiftiLabelsMasker(labels_img=masked_atlas_img, standardize=False, detrend=False)
         ts_raw = masker.fit_transform(bold_img)
-        label_order = [int(lbl) for lbl in masker.labels_]
+        label_order = [int(lbl) for lbl in masker.labels_ if int(lbl) != masker.background_label]
         col_map = {lbl: ts_raw[:, idx] for idx, lbl in enumerate(label_order)}
         missing_rois = [rid for rid in roi_ids if rid not in col_map]
         if missing_rois:
-            raise ValueError(f"ROI IDs absent after brain masking ({subject_id} {run_id}): {missing_rois}")
+            if qc is not None:
+                for rid in missing_rois:
+                    qc.add_finding(
+                        QCFinding(
+                            subject_id=subject_id,
+                            stage_or_file=f"{run_id}:roi_{rid}",
+                            severity="ERROR",
+                            code="EMPTY_OR_SMALL_ROI_MASK",
+                            description=f"ROI {rid} has only 0 in-brain voxels (< {min_voxels_per_roi}).",
+                            recommended_action="Inspect BOLD-to-MNI registration and brain mask coverage.",
+                            eligibility_impact="exclude_run",
+                        )
+                    )
+            raise ValueError(
+                f"ROI {missing_rois} has 0 (< {min_voxels_per_roi}) voxels inside brain mask "
+                f"({subject_id} {run_id})."
+            )
         ts = np.column_stack([col_map[rid] for rid in roi_ids])
         voxel_counts = {str(rid): int(np.sum((atlas_data == rid) & brain_mask)) for rid in roi_ids}
         backend = "nilearn_NiftiLabelsMasker"
